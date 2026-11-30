@@ -1,6 +1,6 @@
 {
   "name": "@flexprice/sdk",
-  "version": "2.1.53-dev.16",
+  "version": "2.1.53-dev.17",
   "author": "FlexPrice",
   "engines": {
     "node": ">=18"
@@ -49,5 +49,5 @@
   "dependencies": {
     "zod": "^3.25.65 || ^4.0.0"
   },
-  "flexpriceCommit": "d1549ac75672d675d3cc29e546384ab9364cb666"
+  "flexpriceCommit": "f1bceefdd3b396ce3fd1f1872a1dd693a3932d27"
 }

@@ -1,6 +1,6 @@
 # ResumeSubscriptionRequest
 
-Resumes a paused subscription now. The billing anchor is kept, so the first period runs from the resume time to the next billing date.
+Resumes a paused subscription now. No invoice is raised: the period's invoice carries on and is billed at the period end.
 
 ## Example Usage
 
@@ -12,7 +12,6 @@ let value: ResumeSubscriptionRequest = {};
 
 ## Fields
 
-| Field                                                              | Type                                                               | Required                                                           | Description                                                        |
-| ------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------ |
-| `metadata`                                                         | Record<string, *string*>                                           | :heavy_minus_sign:                                                 | Metadata merged into the pause<br/>@Example {"resumed_by": "admin"} |
-| `prorationBehavior`                                                | [models.ProrationBehavior](../../sdk/models/proration-behavior.md) | :heavy_minus_sign:                                                 | N/A                                                                |
+| Field                                                           | Type                                                            | Required                                                        | Description                                                     |
+| --------------------------------------------------------------- | --------------------------------------------------------------- | --------------------------------------------------------------- | --------------------------------------------------------------- |
+| `metadata`                                                      | Record<string, *string*>                                        | :heavy_minus_sign:                                              | Metadata merged into the pause<br/>@Example {"resumed_by": "admin"} |

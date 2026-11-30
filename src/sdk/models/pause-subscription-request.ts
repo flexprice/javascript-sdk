@@ -10,7 +10,7 @@ import {
 } from "./proration-behavior.js";
 
 /**
- * Pauses an active subscription now. Usage and arrear fixed charges up to the pause are billed on a closing invoice.
+ * Pauses an active subscription now. No invoice is raised: the period keeps its one invoice, billed at the period end or at the cancellation. Usage is billed for the time the subscription was active, and fixed charges for the paused days follow proration_behavior.
  */
 export type PauseSubscriptionRequest = {
   /**
@@ -20,6 +20,14 @@ export type PauseSubscriptionRequest = {
    * @Example {"requested_by": "customer", "channel": "support_ticket"}
    */
   metadata?: { [k: string]: string } | undefined;
+  /**
+   * PauseGracePeriodDays cancels the subscription if it is not resumed within these days.
+   *
+   * @remarks
+   * @Description Must not go past the current period end. When omitted, the pause_grace_period_days of the subscription_config setting is used, capped at the period end, and without it the subscription is cancelled at the current period end if it is still paused.
+   * @Example 15
+   */
+  pauseGracePeriodDays?: number | undefined;
   prorationBehavior?: ProrationBehavior | undefined;
   /**
    * Reason for pausing the subscription
@@ -34,6 +42,7 @@ export type PauseSubscriptionRequest = {
 /** @internal */
 export type PauseSubscriptionRequest$Outbound = {
   metadata?: { [k: string]: string } | undefined;
+  pause_grace_period_days?: number | undefined;
   proration_behavior?: string | undefined;
   reason?: string | undefined;
 };
@@ -45,11 +54,13 @@ export const PauseSubscriptionRequest$outboundSchema: z.ZodMiniType<
 > = z.pipe(
   z.object({
     metadata: z.optional(z.record(z.string(), z.string())),
+    pauseGracePeriodDays: z.optional(z.int()),
     prorationBehavior: z.optional(ProrationBehavior$outboundSchema),
     reason: z.optional(z.string()),
   }),
   z.transform((v) => {
     return remap$(v, {
+      pauseGracePeriodDays: "pause_grace_period_days",
       prorationBehavior: "proration_behavior",
     });
   }),

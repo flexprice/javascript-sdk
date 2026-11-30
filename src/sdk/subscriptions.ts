@@ -529,7 +529,7 @@ export class Subscriptions extends ClientSDK {
    * Pause subscription
    *
    * @remarks
-   * Use when a customer stops temporarily. Pauses an active subscription now: usage and arrear fixed charges up to the pause are billed on a closing invoice, and every paused period after it gets a $0 skipped invoice.
+   * Use when a customer stops temporarily. Pauses an active subscription now without raising an invoice.
    */
   async pauseSubscription(
     id: string,
@@ -548,7 +548,7 @@ export class Subscriptions extends ClientSDK {
    * Resume subscription
    *
    * @remarks
-   * Use when a paused customer comes back. Resumes a paused subscription now on its existing billing anchor: the first period runs from the resume to the next billing date and its advance charges are invoiced at once.
+   * Use when a paused customer comes back. Resumes a paused subscription now without raising an invoice: its scheduled cancellation is removed and the period's invoice is billed at the period end.
    */
   async resumeSubscription(
     id: string,
