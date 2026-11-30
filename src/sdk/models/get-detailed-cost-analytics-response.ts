@@ -18,6 +18,10 @@ export type GetDetailedCostAnalyticsResponse = {
    * Cost analytics array (flattened from nested structure)
    */
   costAnalytics?: Array<CostAnalyticItem> | undefined;
+  /**
+   * CostUnavailableReason is set when cost could not be calculated; cost, margin and ROI are then zero.
+   */
+  costUnavailableReason?: string | undefined;
   currency?: string | undefined;
   endTime?: Date | undefined;
   /**
@@ -51,6 +55,7 @@ export const GetDetailedCostAnalyticsResponse$inboundSchema: z.ZodMiniType<
 > = z.pipe(
   z.object({
     cost_analytics: types.optional(z.array(CostAnalyticItem$inboundSchema)),
+    cost_unavailable_reason: types.optional(types.string()),
     currency: types.optional(types.string()),
     end_time: types.optional(types.date()),
     margin: types.optional(types.string()),
@@ -64,6 +69,7 @@ export const GetDetailedCostAnalyticsResponse$inboundSchema: z.ZodMiniType<
   z.transform((v) => {
     return remap$(v, {
       "cost_analytics": "costAnalytics",
+      "cost_unavailable_reason": "costUnavailableReason",
       "end_time": "endTime",
       "margin_percent": "marginPercent",
       "roi_percent": "roiPercent",
