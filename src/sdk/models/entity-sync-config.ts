@@ -3,9 +3,14 @@
  */
 
 import * as z from "zod/v4-mini";
+import { remap as remap$ } from "../../lib/primitives.js";
 import { safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
+import {
+  OutboundOptions,
+  OutboundOptions$inboundSchema,
+} from "./outbound-options.js";
 import { SDKValidationError } from "./sdk-validation-error.js";
 
 export type EntitySyncConfig = {
@@ -17,16 +22,25 @@ export type EntitySyncConfig = {
    * Outbound from FlexPrice to external provider
    */
   outbound?: boolean | undefined;
+  outboundOptions?: OutboundOptions | undefined;
 };
 
 /** @internal */
 export const EntitySyncConfig$inboundSchema: z.ZodMiniType<
   EntitySyncConfig,
   unknown
-> = z.object({
-  inbound: types.optional(types.boolean()),
-  outbound: types.optional(types.boolean()),
-});
+> = z.pipe(
+  z.object({
+    inbound: types.optional(types.boolean()),
+    outbound: types.optional(types.boolean()),
+    outbound_options: types.optional(OutboundOptions$inboundSchema),
+  }),
+  z.transform((v) => {
+    return remap$(v, {
+      "outbound_options": "outboundOptions",
+    });
+  }),
+);
 
 export function entitySyncConfigFromJSON(
   jsonString: string,
