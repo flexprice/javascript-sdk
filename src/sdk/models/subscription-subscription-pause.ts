@@ -9,6 +9,10 @@ import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { PauseMode, PauseMode$inboundSchema } from "./pause-mode.js";
 import { PauseStatus, PauseStatus$inboundSchema } from "./pause-status.js";
+import {
+  ProrationBehavior,
+  ProrationBehavior$inboundSchema,
+} from "./proration-behavior.js";
 import { ResumeMode, ResumeMode$inboundSchema } from "./resume-mode.js";
 import { SDKValidationError } from "./sdk-validation-error.js";
 import { Status, Status$inboundSchema } from "./status.js";
@@ -43,6 +47,11 @@ export type SubscriptionSubscriptionPause = {
    */
   pauseStart?: Date | undefined;
   pauseStatus?: PauseStatus | undefined;
+  prorationBehavior?: ProrationBehavior | undefined;
+  /**
+   * ProrationCreditApplied is set once this pause's paused share of advance fixed charges is credited.
+   */
+  prorationCreditApplied?: boolean | undefined;
   /**
    * Reason is the reason for pausing
    */
@@ -79,6 +88,8 @@ export const SubscriptionSubscriptionPause$inboundSchema: z.ZodMiniType<
     pause_mode: types.optional(PauseMode$inboundSchema),
     pause_start: types.optional(types.date()),
     pause_status: types.optional(PauseStatus$inboundSchema),
+    proration_behavior: types.optional(ProrationBehavior$inboundSchema),
+    proration_credit_applied: types.optional(types.boolean()),
     reason: types.optional(types.string()),
     resume_mode: types.optional(ResumeMode$inboundSchema),
     resumed_at: types.optional(types.date()),
@@ -99,6 +110,8 @@ export const SubscriptionSubscriptionPause$inboundSchema: z.ZodMiniType<
       "pause_mode": "pauseMode",
       "pause_start": "pauseStart",
       "pause_status": "pauseStatus",
+      "proration_behavior": "prorationBehavior",
+      "proration_credit_applied": "prorationCreditApplied",
       "resume_mode": "resumeMode",
       "resumed_at": "resumedAt",
       "subscription_id": "subscriptionId",

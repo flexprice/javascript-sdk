@@ -3,14 +3,9 @@
  */
 
 import * as z from "zod/v4-mini";
-import { remap as remap$ } from "../../lib/primitives.js";
-import {
-  ProrationBehavior,
-  ProrationBehavior$outboundSchema,
-} from "./proration-behavior.js";
 
 /**
- * Resumes a paused subscription now. The billing anchor is kept, so the first period runs from the resume time to the next billing date.
+ * Resumes a paused subscription now. No invoice is raised: the period's invoice carries on and is billed at the period end.
  */
 export type ResumeSubscriptionRequest = {
   /**
@@ -20,30 +15,20 @@ export type ResumeSubscriptionRequest = {
    * @Example {"resumed_by": "admin"}
    */
   metadata?: { [k: string]: string } | undefined;
-  prorationBehavior?: ProrationBehavior | undefined;
 };
 
 /** @internal */
 export type ResumeSubscriptionRequest$Outbound = {
   metadata?: { [k: string]: string } | undefined;
-  proration_behavior?: string | undefined;
 };
 
 /** @internal */
 export const ResumeSubscriptionRequest$outboundSchema: z.ZodMiniType<
   ResumeSubscriptionRequest$Outbound,
   ResumeSubscriptionRequest
-> = z.pipe(
-  z.object({
-    metadata: z.optional(z.record(z.string(), z.string())),
-    prorationBehavior: z.optional(ProrationBehavior$outboundSchema),
-  }),
-  z.transform((v) => {
-    return remap$(v, {
-      prorationBehavior: "proration_behavior",
-    });
-  }),
-);
+> = z.object({
+  metadata: z.optional(z.record(z.string(), z.string())),
+});
 
 export function resumeSubscriptionRequestToJSON(
   resumeSubscriptionRequest: ResumeSubscriptionRequest,

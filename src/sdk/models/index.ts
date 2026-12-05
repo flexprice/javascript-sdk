@@ -579,6 +579,7 @@ export * from "./modify-subscription-params.js";
 export * from "./modify-subscription-type.js";
 export * from "./on-existing-entity-policy.js";
 export * from "./on-pending-schedule-policy.js";
+export * from "./outbound-options.js";
 export * from "./override-entitlement-request.js";
 export * from "./override-line-item-request.js";
 export * from "./pagination-response.js";
