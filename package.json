@@ -1,6 +1,6 @@
 {
   "name": "@flexprice/sdk",
-  "version": "2.1.55",
+  "version": "2.1.56",
   "author": "FlexPrice",
   "engines": {
     "node": ">=18"
