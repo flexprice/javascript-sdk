@@ -16,6 +16,7 @@ export const ListPaymentsStatus = {
   Published: "published",
   Deleted: "deleted",
   Archived: "archived",
+  Suppressed: "suppressed",
 } as const;
 export type ListPaymentsStatus = ClosedEnum<typeof ListPaymentsStatus>;
 

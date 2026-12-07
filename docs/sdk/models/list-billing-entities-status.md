@@ -11,5 +11,5 @@ let value: ListBillingEntitiesStatus = "published";
 ## Values
 
 ```typescript
-"published" | "deleted" | "archived"
+"published" | "deleted" | "archived" | "suppressed"
 ```

@@ -11,5 +11,5 @@ let value: GetWalletTransactionsStatus = "published";
 ## Values
 
 ```typescript
-"published" | "deleted" | "archived"
+"published" | "deleted" | "archived" | "suppressed"
 ```
