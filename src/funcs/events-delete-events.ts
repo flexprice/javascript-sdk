@@ -30,7 +30,7 @@ import { Result } from "../types/fp.js";
  * Delete events
  *
  * @remarks
- * Hard-deletes ingested events and the meter usage they produced for the named customers and period, optionally narrowed by feature or by exact event id. Refused when anything in scope has already been invoiced. Irreversible.
+ * Hard-deletes ingested events and the meter usage they produced for the named customers and period, optionally narrowed by feature or by exact event id. Irreversible. The deletion is asynchronous: a 202 only means the request was accepted and queued, and a schedule that runs every 30 minutes picks it up; pickup can take longer behind other requests. Poll GET /events/delete/{request_id} for the outcome. Synchronous refusals are an invalid request, a marketplace customer, an already invoiced period, a manually edited draft invoice in the period, a deletion already in progress, and replicated ClickHouse. A request with more than 1,000,000 events (TOO_MANY_EVENTS) or an event shared with a meter outside the request (MULTIPLE_METERS_PER_EVENT) is accepted, then surfaces as FAILED with a failure_reason.
  */
 export function eventsDeleteEvents(
   client: FlexpriceCore,
@@ -38,7 +38,7 @@ export function eventsDeleteEvents(
   options?: RequestOptions,
 ): APIPromise<
   Result<
-    models.DeleteEventsResponseResponse,
+    models.DeleteEventsResponse,
     | models.ErrorsErrorResponse
     | FlexPriceError
     | ResponseValidationError
@@ -64,7 +64,7 @@ async function $do(
 ): Promise<
   [
     Result<
-      models.DeleteEventsResponseResponse,
+      models.DeleteEventsResponse,
       | models.ErrorsErrorResponse
       | FlexPriceError
       | ResponseValidationError
@@ -147,7 +147,7 @@ async function $do(
   };
 
   const [result] = await M.match<
-    models.DeleteEventsResponseResponse,
+    models.DeleteEventsResponse,
     | models.ErrorsErrorResponse
     | FlexPriceError
     | ResponseValidationError
@@ -158,10 +158,7 @@ async function $do(
     | UnexpectedClientError
     | SDKValidationError
   >(
-    M.json(200, models.DeleteEventsResponseResponse$inboundSchema, {
-      hdrs: true,
-      key: "Result",
-    }),
+    M.json(202, models.DeleteEventsResponse$inboundSchema),
     M.jsonErr([400, 403, 409], models.ErrorsErrorResponse$inboundSchema),
     M.jsonErr(500, models.ErrorsErrorResponse$inboundSchema),
     M.fail("4XX"),

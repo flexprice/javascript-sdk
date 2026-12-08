@@ -10,8 +10,7 @@ import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "./sdk-validation-error.js";
 
 export type DeleteEventsResponse = {
-  deletedEvents?: number | undefined;
-  deletedMeterUsageRows?: number | undefined;
+  requestId?: string | undefined;
 };
 
 /** @internal */
@@ -20,13 +19,11 @@ export const DeleteEventsResponse$inboundSchema: z.ZodMiniType<
   unknown
 > = z.pipe(
   z.object({
-    deleted_events: types.optional(types.number()),
-    deleted_meter_usage_rows: types.optional(types.number()),
+    request_id: types.optional(types.string()),
   }),
   z.transform((v) => {
     return remap$(v, {
-      "deleted_events": "deletedEvents",
-      "deleted_meter_usage_rows": "deletedMeterUsageRows",
+      "request_id": "requestId",
     });
   }),
 );
