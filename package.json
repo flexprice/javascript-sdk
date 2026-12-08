@@ -49,6 +49,6 @@
   "dependencies": {
     "zod": "^3.25.65 || ^4.0.0"
   },
-  "flexpriceCommit": "25570ce5b84dd16dd38c9d880bff8bf94fa87d37",
+  "flexpriceCommit": "698905cf197fa3b4e2c9dba7a0becc1e2583b590",
   "flexpriceSdkHash": "ce545557d430acaf45db690596f31489cb0ed2fe3294f3cf0b5e8cac80ed385d"
 }
