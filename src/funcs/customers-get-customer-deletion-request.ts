@@ -30,7 +30,7 @@ import { Result } from "../types/fp.js";
  * Get customer deletion request
  *
  * @remarks
- * Use when checking the open deletion request of a customer.
+ * Use when checking the open deletion request of a customer. Requires Super Admin access; service-account credentials are rejected.
  */
 export function customersGetCustomerDeletionRequest(
   client: FlexpriceCore,
@@ -171,7 +171,7 @@ async function $do(
     M.json(200, models.CustomerDeletionRequestResponse$inboundSchema),
     M.jsonErr([400, 404], models.ErrorsErrorResponse$inboundSchema),
     M.jsonErr(500, models.ErrorsErrorResponse$inboundSchema),
-    M.fail("4XX"),
+    M.fail([403, "4XX"]),
     M.fail("5XX"),
   )(response, req, { extraFields: responseFields });
   if (!result.ok) {

@@ -6,6 +6,7 @@
 
 * [updateCustomer](#updatecustomer) - Update customer
 * [createCustomer](#createcustomer) - Create customer
+* [listCustomerDeletionRequests](#listcustomerdeletionrequests) - List customer deletion requests
 * [getCustomerByExternalId](#getcustomerbyexternalid) - Get customer by external ID
 * [getCustomerDeletionRequestByExternalID](#getcustomerdeletionrequestbyexternalid) - Get customer deletion request by external ID
 * [getCustomerEntitlementsByExternalID](#getcustomerentitlementsbyexternalid) - Get customer entitlements by external ID
@@ -172,6 +173,77 @@ run();
 | models.ErrorsErrorResponse | 500                        | application/json           |
 | models.SDKError            | 4XX, 5XX                   | \*/\*                      |
 
+## listCustomerDeletionRequests
+
+Use when reviewing deletion requests across customers, including suppressed customers. Requires Super Admin access; service-account credentials are rejected. Lists the current environment only.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="listCustomerDeletionRequests" method="get" path="/customers/deletion-requests" -->
+```typescript
+import { Flexprice } from "@flexprice/sdk";
+
+const flexprice = new Flexprice({
+  apiKeyAuth: "<YOUR_API_KEY_HERE>",
+});
+
+async function run() {
+  const result = await flexprice.customers.listCustomerDeletionRequests();
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { FlexpriceCore } from "@flexprice/sdk/core.js";
+import { customersListCustomerDeletionRequests } from "@flexprice/sdk/funcs/customers-list-customer-deletion-requests.js";
+
+// Use `FlexpriceCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const flexprice = new FlexpriceCore({
+  apiKeyAuth: "<YOUR_API_KEY_HERE>",
+});
+
+async function run() {
+  const res = await customersListCustomerDeletionRequests(flexprice);
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("customersListCustomerDeletionRequests failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [models.ListCustomerDeletionRequestsRequest](../../sdk/models/list-customer-deletion-requests-request.md)                                                                      | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[models.ListCustomerDeletionRequestsResponse](../../sdk/models/list-customer-deletion-requests-response.md)\>**
+
+### Errors
+
+| Error Type                 | Status Code                | Content Type               |
+| -------------------------- | -------------------------- | -------------------------- |
+| models.ErrorsErrorResponse | 400                        | application/json           |
+| models.ErrorsErrorResponse | 500                        | application/json           |
+| models.SDKError            | 4XX, 5XX                   | \*/\*                      |
+
 ## getCustomerByExternalId
 
 Use when resolving a customer by your app's id (e.g. from your user table). Ideal for integrations that key by external id.
@@ -245,7 +317,7 @@ run();
 
 ## getCustomerDeletionRequestByExternalID
 
-Use when checking the open deletion request of a customer by your own customer id.
+Use when checking the open deletion request of a customer by your own customer id. Requires Super Admin access; service-account credentials are rejected.
 
 ### Example Usage
 
@@ -815,7 +887,7 @@ run();
 
 ## getCustomerDeletionRequest
 
-Use when checking the open deletion request of a customer.
+Use when checking the open deletion request of a customer. Requires Super Admin access; service-account credentials are rejected.
 
 ### Example Usage
 

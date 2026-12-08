@@ -15,6 +15,7 @@ import { customersGetCustomerUpcomingGrants } from "../funcs/customers-get-custo
 import { customersGetCustomerUsageSummary } from "../funcs/customers-get-customer-usage-summary.js";
 import { customersGetCustomer } from "../funcs/customers-get-customer.js";
 import { customersGetSubscriptionsForCustomer } from "../funcs/customers-get-subscriptions-for-customer.js";
+import { customersListCustomerDeletionRequests } from "../funcs/customers-list-customer-deletion-requests.js";
 import { customersListCustomerPaymentIntegrations } from "../funcs/customers-list-customer-payment-integrations.js";
 import { customersListCustomerPaymentMethods } from "../funcs/customers-list-customer-payment-methods.js";
 import { customersQueryCustomer } from "../funcs/customers-query-customer.js";
@@ -63,6 +64,23 @@ export class Customers extends ClientSDK {
   }
 
   /**
+   * List customer deletion requests
+   *
+   * @remarks
+   * Use when reviewing deletion requests across customers, including suppressed customers. Requires Super Admin access; service-account credentials are rejected. Lists the current environment only.
+   */
+  async listCustomerDeletionRequests(
+    request?: models.ListCustomerDeletionRequestsRequest | undefined,
+    options?: RequestOptions,
+  ): Promise<models.ListCustomerDeletionRequestsResponse> {
+    return unwrapAsync(customersListCustomerDeletionRequests(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Get customer by external ID
    *
    * @remarks
@@ -83,7 +101,7 @@ export class Customers extends ClientSDK {
    * Get customer deletion request by external ID
    *
    * @remarks
-   * Use when checking the open deletion request of a customer by your own customer id.
+   * Use when checking the open deletion request of a customer by your own customer id. Requires Super Admin access; service-account credentials are rejected.
    */
   async getCustomerDeletionRequestByExternalID(
     externalId: string,
@@ -223,7 +241,7 @@ export class Customers extends ClientSDK {
    * Get customer deletion request
    *
    * @remarks
-   * Use when checking the open deletion request of a customer.
+   * Use when checking the open deletion request of a customer. Requires Super Admin access; service-account credentials are rejected.
    */
   async getCustomerDeletionRequest(
     id: string,

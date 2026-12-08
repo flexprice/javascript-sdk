@@ -30,7 +30,7 @@ import { Result } from "../types/fp.js";
  * Get customer deletion request by external ID
  *
  * @remarks
- * Use when checking the open deletion request of a customer by your own customer id.
+ * Use when checking the open deletion request of a customer by your own customer id. Requires Super Admin access; service-account credentials are rejected.
  */
 export function customersGetCustomerDeletionRequestByExternalID(
   client: FlexpriceCore,
@@ -176,7 +176,7 @@ async function $do(
     M.json(200, models.CustomerDeletionRequestResponse$inboundSchema),
     M.jsonErr([400, 404], models.ErrorsErrorResponse$inboundSchema),
     M.jsonErr(500, models.ErrorsErrorResponse$inboundSchema),
-    M.fail("4XX"),
+    M.fail([403, "4XX"]),
     M.fail("5XX"),
   )(response, req, { extraFields: responseFields });
   if (!result.ok) {

@@ -556,6 +556,8 @@ export * from "./list-coupon-associations-response.js";
 export * from "./list-coupons-response.js";
 export * from "./list-credit-grant-applications-response.js";
 export * from "./list-credit-grants-response.js";
+export * from "./list-customer-deletion-requests-op.js";
+export * from "./list-customer-deletion-requests-response.js";
 export * from "./list-customer-payment-integrations-op.js";
 export * from "./list-customer-payment-methods-op.js";
 export * from "./list-customers-response.js";
