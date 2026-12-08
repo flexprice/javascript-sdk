@@ -14,6 +14,7 @@
 ## listScheduledTasks
 
 Use when listing or managing scheduled tasks in an admin UI. Returns all exports, including those without a connection; supports filtering and pagination.
+report and analytics_view rows omit source_config when the caller lacks analytics read access.
 
 ### Example Usage
 
@@ -88,6 +89,8 @@ Use when setting up recurring data exports or other scheduled jobs. Ideal for re
 connection_id is optional. Without it the export is written to a Flexprice-managed bucket (managed_copy=true) and downloaded from the console; job_config may then only set export_metadata_fields and compression. job_config is required when connection_id is set.
 interval is hourly, daily, weekly, monthly or manual; 15MIN, 30MIN and custom are retired and rejected; a pre-existing export may still report one. Clients should tolerate new values. schedule ({hour, minute, day_of_week 0 (Sunday) to 6 (Saturday), day_of_month 1-28, timezone}) is required for weekly and monthly, optional for hourly and daily, and not allowed for manual; timezone is an IANA name and is required inside schedule. Weekly schedules require day_of_week and monthly schedules require day_of_month; each is rejected for other intervals. A schedule time that daylight saving skips or repeats in its timezone (for example 02:30 or 01:30 America/Los_Angeles) is rejected for daily, weekly and monthly exports.
 Window = the previous full period before the scheduled time, in the schedule's timezone; weekly = the previous full ISO week (Monday 00:00 to the following Monday 00:00) whatever day_of_week is, so a Sunday run covers the week that ended six days earlier; monthly = previous calendar month; manual = previous UTC day unless a window is given.
+entity_type report or analytics_view exports a predefined report or a saved view and requires source_config ({report_key, report_params} for report, {view_id} for analytics_view); source_config is rejected for other entity types and cannot be changed later. Clients should tolerate new entity_type values.
+Report sources allow interval daily, weekly, monthly or manual; schedule is required unless manual. The window is the period before the scheduled time's date in the schedule's timezone, as whole UTC days (a Dec 1 00:30 Asia/Kolkata monthly run covers November UTC), and a custom run window must be whole UTC days and its end is exclusive (Nov 1 to Nov 10 excludes Nov 10). A timeseries report grain (or the report's default grain) may not be coarser than the interval: week or month on daily and month on weekly are rejected. export_metadata_fields is not allowed. These exports also need analytics read access.
 
 ### Example Usage
 
@@ -101,7 +104,7 @@ const flexprice = new Flexprice({
 
 async function run() {
   const result = await flexprice.scheduledTasks.createScheduledTask({
-    entityType: "credit_usage",
+    entityType: "usage_analytics",
     interval: "weekly",
   });
 
@@ -127,7 +130,7 @@ const flexprice = new FlexpriceCore({
 
 async function run() {
   const res = await scheduledTasksCreateScheduledTask(flexprice, {
-    entityType: "credit_usage",
+    entityType: "usage_analytics",
     interval: "weekly",
   });
   if (res.ok) {
@@ -165,6 +168,7 @@ run();
 ## getScheduledTask
 
 Use when you need to load a single scheduled task (e.g. to show details in a UI or check its configuration).
+report and analytics_view exports need analytics read access; without it this returns 403.
 
 ### Example Usage
 
@@ -229,7 +233,7 @@ run();
 
 | Error Type                 | Status Code                | Content Type               |
 | -------------------------- | -------------------------- | -------------------------- |
-| models.ErrorsErrorResponse | 400, 404                   | application/json           |
+| models.ErrorsErrorResponse | 400, 403, 404              | application/json           |
 | models.ErrorsErrorResponse | 500                        | application/json           |
 | models.SDKError            | 4XX, 5XX                   | \*/\*                      |
 
@@ -382,6 +386,7 @@ run();
 Use when you need to run a scheduled export immediately (e.g. on-demand report or catch-up). Supports optional custom time range.
 Without a requested time range, manual exports and exports with a schedule omit start_time and end_time from the response; other exports return the calculated range.
 Returns 400 when the export is paused (enabled is false); turn it on first.
+A custom window's end_time is exclusive: a window from Nov 1 to Nov 10 excludes Nov 10.
 
 ### Example Usage
 

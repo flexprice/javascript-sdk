@@ -11,6 +11,10 @@ import {
   ExportSchedule,
   ExportSchedule$inboundSchema,
 } from "./export-schedule.js";
+import {
+  ExportSourceConfig,
+  ExportSourceConfig$inboundSchema,
+} from "./export-source-config.js";
 import { S3JobConfig, S3JobConfig$inboundSchema } from "./s3-job-config.js";
 import {
   ScheduledTaskEntityType,
@@ -34,6 +38,7 @@ export type ScheduledTaskResponse = {
   managedCopy?: boolean | undefined;
   name?: string | undefined;
   schedule?: ExportSchedule | undefined;
+  sourceConfig?: ExportSourceConfig | undefined;
   status?: string | undefined;
   tenantId?: string | undefined;
   updatedAt?: Date | undefined;
@@ -56,6 +61,7 @@ export const ScheduledTaskResponse$inboundSchema: z.ZodMiniType<
     managed_copy: types.optional(types.boolean()),
     name: types.optional(types.string()),
     schedule: types.optional(ExportSchedule$inboundSchema),
+    source_config: types.optional(ExportSourceConfig$inboundSchema),
     status: types.optional(types.string()),
     tenant_id: types.optional(types.string()),
     updated_at: types.optional(types.date()),
@@ -68,6 +74,7 @@ export const ScheduledTaskResponse$inboundSchema: z.ZodMiniType<
       "environment_id": "environmentId",
       "job_config": "jobConfig",
       "managed_copy": "managedCopy",
+      "source_config": "sourceConfig",
       "tenant_id": "tenantId",
       "updated_at": "updatedAt",
     });

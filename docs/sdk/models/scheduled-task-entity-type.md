@@ -13,5 +13,5 @@ let value: ScheduledTaskEntityType = "credit_topups";
 ## Values
 
 ```typescript
-"events" | "invoice" | "credit_topups" | "wallet_debits" | "wallet_ledger" | "credit_usage" | "usage_analytics" | "revenue_facts" | Unrecognized<string>
+"events" | "invoice" | "credit_topups" | "wallet_debits" | "wallet_ledger" | "credit_usage" | "usage_analytics" | "revenue_facts" | "report" | "analytics_view" | Unrecognized<string>
 ```

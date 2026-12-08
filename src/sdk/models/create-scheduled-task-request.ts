@@ -10,6 +10,11 @@ import {
   ExportSchedule$outboundSchema,
 } from "./export-schedule.js";
 import {
+  ExportSourceConfig,
+  ExportSourceConfig$Outbound,
+  ExportSourceConfig$outboundSchema,
+} from "./export-source-config.js";
+import {
   S3JobConfig,
   S3JobConfig$Outbound,
   S3JobConfig$outboundSchema,
@@ -31,6 +36,7 @@ export type CreateScheduledTaskRequest = {
   jobConfig?: S3JobConfig | undefined;
   name?: string | undefined;
   schedule?: ExportSchedule | undefined;
+  sourceConfig?: ExportSourceConfig | undefined;
 };
 
 /** @internal */
@@ -42,6 +48,7 @@ export type CreateScheduledTaskRequest$Outbound = {
   job_config?: S3JobConfig$Outbound | undefined;
   name?: string | undefined;
   schedule?: ExportSchedule$Outbound | undefined;
+  source_config?: ExportSourceConfig$Outbound | undefined;
 };
 
 /** @internal */
@@ -57,12 +64,14 @@ export const CreateScheduledTaskRequest$outboundSchema: z.ZodMiniType<
     jobConfig: z.optional(S3JobConfig$outboundSchema),
     name: z.optional(z.string()),
     schedule: z.optional(ExportSchedule$outboundSchema),
+    sourceConfig: z.optional(ExportSourceConfig$outboundSchema),
   }),
   z.transform((v) => {
     return remap$(v, {
       connectionId: "connection_id",
       entityType: "entity_type",
       jobConfig: "job_config",
+      sourceConfig: "source_config",
     });
   }),
 );

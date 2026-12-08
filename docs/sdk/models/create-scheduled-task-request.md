@@ -6,7 +6,7 @@
 import { CreateScheduledTaskRequest } from "@flexprice/sdk/sdk/models";
 
 let value: CreateScheduledTaskRequest = {
-  entityType: "wallet_ledger",
+  entityType: "credit_usage",
   interval: "daily",
 };
 ```
@@ -22,3 +22,4 @@ let value: CreateScheduledTaskRequest = {
 | `jobConfig`                                                                      | [models.S3JobConfig](../../sdk/models/s3-job-config.md)                          | :heavy_minus_sign:                                                               | N/A                                                                              |
 | `name`                                                                           | *string*                                                                         | :heavy_minus_sign:                                                               | N/A                                                                              |
 | `schedule`                                                                       | [models.ExportSchedule](../../sdk/models/export-schedule.md)                     | :heavy_minus_sign:                                                               | N/A                                                                              |
+| `sourceConfig`                                                                   | [models.ExportSourceConfig](../../sdk/models/export-source-config.md)            | :heavy_minus_sign:                                                               | N/A                                                                              |

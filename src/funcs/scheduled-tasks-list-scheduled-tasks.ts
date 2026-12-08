@@ -31,6 +31,7 @@ import { Result } from "../types/fp.js";
  *
  * @remarks
  * Use when listing or managing scheduled tasks in an admin UI. Returns all exports, including those without a connection; supports filtering and pagination.
+ * report and analytics_view rows omit source_config when the caller lacks analytics read access.
  */
 export function scheduledTasksListScheduledTasks(
   client: FlexpriceCore,
