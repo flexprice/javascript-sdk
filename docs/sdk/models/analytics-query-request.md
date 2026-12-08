@@ -8,7 +8,7 @@ import { AnalyticsQueryRequest } from "@flexprice/sdk/sdk/models";
 let value: AnalyticsQueryRequest = {
   definition: {
     metrics: [
-      "invoice_total",
+      "total_receivables",
     ],
     shape: "breakdown",
   },

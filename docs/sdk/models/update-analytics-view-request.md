@@ -10,7 +10,7 @@ let value: UpdateAnalyticsViewRequest = {
   body: {
     definition: {
       metrics: [
-        "invoice_total",
+        "total_receivables",
       ],
       shape: "breakdown",
     },

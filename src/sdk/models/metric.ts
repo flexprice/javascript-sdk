@@ -20,6 +20,13 @@ export const Metric = {
   CreditTopups: "credit_topups",
   NetBilling: "net_billing",
   ActiveCustomers: "active_customers",
+  CheckoutSessions: "checkout_sessions",
+  CheckoutConversionRate: "checkout_conversion_rate",
+  Payments: "payments",
+  PaymentVolume: "payment_volume",
+  PaymentsCollected: "payments_collected",
+  PaymentFailures: "payment_failures",
+  Refunds: "refunds",
 } as const;
 export type Metric = OpenEnum<typeof Metric>;
 

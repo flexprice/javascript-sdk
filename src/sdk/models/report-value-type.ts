@@ -10,6 +10,7 @@ export const ReportValueType = {
   Money: "money",
   Count: "count",
   Days: "days",
+  Percent: "percent",
 } as const;
 export type ReportValueType = OpenEnum<typeof ReportValueType>;
 
