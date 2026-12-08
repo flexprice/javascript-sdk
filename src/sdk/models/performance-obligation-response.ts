@@ -27,6 +27,7 @@ import { SDKValidationError } from "./sdk-validation-error.js";
 import { Status, Status$inboundSchema } from "./status.js";
 
 export type PerformanceObligationResponse = {
+  allocatedAmount?: string | undefined;
   amortizationMethod?: AmortizationMethod | undefined;
   associations?: Array<PerformanceObligationAssociationResponse> | undefined;
   contractId?: string | undefined;
@@ -34,6 +35,7 @@ export type PerformanceObligationResponse = {
   id?: string | undefined;
   name?: string | undefined;
   pobStatus?: PerformanceObligationStatus | undefined;
+  productId?: string | undefined;
   recognitionMethod?: RecognitionMethod | undefined;
   serviceEnd?: Date | undefined;
   serviceStart?: Date | undefined;
@@ -47,6 +49,7 @@ export const PerformanceObligationResponse$inboundSchema: z.ZodMiniType<
   unknown
 > = z.pipe(
   z.object({
+    allocated_amount: types.optional(types.string()),
     amortization_method: types.optional(AmortizationMethod$inboundSchema),
     associations: types.optional(
       z.array(PerformanceObligationAssociationResponse$inboundSchema),
@@ -56,6 +59,7 @@ export const PerformanceObligationResponse$inboundSchema: z.ZodMiniType<
     id: types.optional(types.string()),
     name: types.optional(types.string()),
     pob_status: types.optional(PerformanceObligationStatus$inboundSchema),
+    product_id: types.optional(types.string()),
     recognition_method: types.optional(RecognitionMethod$inboundSchema),
     service_end: types.optional(types.date()),
     service_start: types.optional(types.date()),
@@ -64,10 +68,12 @@ export const PerformanceObligationResponse$inboundSchema: z.ZodMiniType<
   }),
   z.transform((v) => {
     return remap$(v, {
+      "allocated_amount": "allocatedAmount",
       "amortization_method": "amortizationMethod",
       "contract_id": "contractId",
       "created_at": "createdAt",
       "pob_status": "pobStatus",
+      "product_id": "productId",
       "recognition_method": "recognitionMethod",
       "service_end": "serviceEnd",
       "service_start": "serviceStart",

@@ -7,6 +7,7 @@
 * [queryContract](#querycontract) - Query contracts
 * [uploadContract](#uploadcontract) - Upload contract
 * [getContract](#getcontract) - Get contract
+* [completeContractDraft](#completecontractdraft) - Complete draft contract
 * [getContractReview](#getcontractreview) - Get contract review
 * [saveContractReviewStep](#savecontractreviewstep) - Save contract review step
 
@@ -213,6 +214,108 @@ run();
 | Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `id`                                                                                                                                                                           | *string*                                                                                                                                                                       | :heavy_check_mark:                                                                                                                                                             | Contract ID                                                                                                                                                                    |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[models.ContractResponse](../../sdk/models/contract-response.md)\>**
+
+### Errors
+
+| Error Type                 | Status Code                | Content Type               |
+| -------------------------- | -------------------------- | -------------------------- |
+| models.ErrorsErrorResponse | 400, 404                   | application/json           |
+| models.ErrorsErrorResponse | 500                        | application/json           |
+| models.SDKError            | 4XX, 5XX                   | \*/\*                      |
+
+## completeContractDraft
+
+Use after reviewing a draft contract. Creates its subscription from the charges, and the given performance obligations, as drafts. With activate true, also activates the subscription; the contract and its performance obligations follow it.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="completeContractDraft" method="post" path="/contracts/{id}/complete-draft" -->
+```typescript
+import { Flexprice } from "@flexprice/sdk";
+
+const flexprice = new Flexprice({
+  apiKeyAuth: "<YOUR_API_KEY_HERE>",
+});
+
+async function run() {
+  const result = await flexprice.contracts.completeContractDraft("<id>", {
+    charges: [
+      {
+        billingTerms: [
+          {
+            kind: "once",
+            valueType: "fixed",
+          },
+        ],
+      },
+    ],
+    currency: "Baht",
+    termEnd: new Date("2024-06-25T03:04:12.725Z"),
+    termStart: new Date("2024-10-25T19:15:07.262Z"),
+    timezone: "Asia/Bahrain",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { FlexpriceCore } from "@flexprice/sdk/core.js";
+import { contractsCompleteContractDraft } from "@flexprice/sdk/funcs/contracts-complete-contract-draft.js";
+
+// Use `FlexpriceCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const flexprice = new FlexpriceCore({
+  apiKeyAuth: "<YOUR_API_KEY_HERE>",
+});
+
+async function run() {
+  const res = await contractsCompleteContractDraft(flexprice, "<id>", {
+    charges: [
+      {
+        billingTerms: [
+          {
+            kind: "once",
+            valueType: "fixed",
+          },
+        ],
+      },
+    ],
+    currency: "Baht",
+    termEnd: new Date("2024-06-25T03:04:12.725Z"),
+    termStart: new Date("2024-10-25T19:15:07.262Z"),
+    timezone: "Asia/Bahrain",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("contractsCompleteContractDraft failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `id`                                                                                                                                                                           | *string*                                                                                                                                                                       | :heavy_check_mark:                                                                                                                                                             | Contract ID                                                                                                                                                                    |
+| `body`                                                                                                                                                                         | [models.CompleteDraftRequest](../../sdk/models/complete-draft-request.md)                                                                                                      | :heavy_check_mark:                                                                                                                                                             | Customer, products, charges, performance obligations and activation                                                                                                            |
 | `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
 | `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
 | `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
