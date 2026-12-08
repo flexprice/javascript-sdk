@@ -30,7 +30,7 @@ import { Result } from "../types/fp.js";
  * List scheduled tasks
  *
  * @remarks
- * Use when listing or managing scheduled tasks in an admin UI. Returns a list; supports filtering by status, type, and pagination.
+ * Use when listing or managing scheduled tasks in an admin UI. Returns all exports, including those without a connection; supports filtering and pagination.
  */
 export function scheduledTasksListScheduledTasks(
   client: FlexpriceCore,

@@ -3,14 +3,23 @@
  */
 
 import * as z from "zod/v4-mini";
+import {
+  ExportSchedule,
+  ExportSchedule$Outbound,
+  ExportSchedule$outboundSchema,
+} from "./export-schedule.js";
 
 export type UpdateScheduledTaskRequest = {
-  enabled: boolean;
+  enabled?: boolean | undefined;
+  name?: string | undefined;
+  schedule?: ExportSchedule | undefined;
 };
 
 /** @internal */
 export type UpdateScheduledTaskRequest$Outbound = {
-  enabled: boolean;
+  enabled?: boolean | undefined;
+  name?: string | undefined;
+  schedule?: ExportSchedule$Outbound | undefined;
 };
 
 /** @internal */
@@ -18,7 +27,9 @@ export const UpdateScheduledTaskRequest$outboundSchema: z.ZodMiniType<
   UpdateScheduledTaskRequest$Outbound,
   UpdateScheduledTaskRequest
 > = z.object({
-  enabled: z.boolean(),
+  enabled: z.optional(z.boolean()),
+  name: z.optional(z.string()),
+  schedule: z.optional(ExportSchedule$outboundSchema),
 });
 
 export function updateScheduledTaskRequestToJSON(

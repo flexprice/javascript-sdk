@@ -5,6 +5,11 @@
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../../lib/primitives.js";
 import {
+  ExportSchedule,
+  ExportSchedule$Outbound,
+  ExportSchedule$outboundSchema,
+} from "./export-schedule.js";
+import {
   S3JobConfig,
   S3JobConfig$Outbound,
   S3JobConfig$outboundSchema,
@@ -19,20 +24,24 @@ import {
 } from "./scheduled-task-interval.js";
 
 export type CreateScheduledTaskRequest = {
-  connectionId: string;
+  connectionId?: string | undefined;
   enabled?: boolean | undefined;
   entityType: ScheduledTaskEntityType;
   interval: ScheduledTaskInterval;
-  jobConfig: S3JobConfig;
+  jobConfig?: S3JobConfig | undefined;
+  name?: string | undefined;
+  schedule?: ExportSchedule | undefined;
 };
 
 /** @internal */
 export type CreateScheduledTaskRequest$Outbound = {
-  connection_id: string;
+  connection_id?: string | undefined;
   enabled?: boolean | undefined;
   entity_type: string;
   interval: string;
-  job_config: S3JobConfig$Outbound;
+  job_config?: S3JobConfig$Outbound | undefined;
+  name?: string | undefined;
+  schedule?: ExportSchedule$Outbound | undefined;
 };
 
 /** @internal */
@@ -41,11 +50,13 @@ export const CreateScheduledTaskRequest$outboundSchema: z.ZodMiniType<
   CreateScheduledTaskRequest
 > = z.pipe(
   z.object({
-    connectionId: z.string(),
+    connectionId: z.optional(z.string()),
     enabled: z.optional(z.boolean()),
     entityType: ScheduledTaskEntityType$outboundSchema,
     interval: ScheduledTaskInterval$outboundSchema,
-    jobConfig: S3JobConfig$outboundSchema,
+    jobConfig: z.optional(S3JobConfig$outboundSchema),
+    name: z.optional(z.string()),
+    schedule: z.optional(ExportSchedule$outboundSchema),
   }),
   z.transform((v) => {
     return remap$(v, {

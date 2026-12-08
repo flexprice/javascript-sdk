@@ -31,6 +31,8 @@ import { Result } from "../types/fp.js";
  *
  * @remarks
  * Use when you need to run a scheduled export immediately (e.g. on-demand report or catch-up). Supports optional custom time range.
+ * Without a requested time range, manual exports and exports with a schedule omit start_time and end_time from the response; other exports return the calculated range.
+ * Returns 400 when the export is paused (enabled is false); turn it on first.
  */
 export function scheduledTasksTriggerScheduledTaskRun(
   client: FlexpriceCore,

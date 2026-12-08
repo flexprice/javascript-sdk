@@ -7,6 +7,10 @@ import { remap as remap$ } from "../../lib/primitives.js";
 import { safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
+import {
+  ExportSchedule,
+  ExportSchedule$inboundSchema,
+} from "./export-schedule.js";
 import { S3JobConfig, S3JobConfig$inboundSchema } from "./s3-job-config.js";
 import {
   ScheduledTaskEntityType,
@@ -27,6 +31,9 @@ export type ScheduledTaskResponse = {
   id?: string | undefined;
   interval?: ScheduledTaskInterval | undefined;
   jobConfig?: S3JobConfig | undefined;
+  managedCopy?: boolean | undefined;
+  name?: string | undefined;
+  schedule?: ExportSchedule | undefined;
   status?: string | undefined;
   tenantId?: string | undefined;
   updatedAt?: Date | undefined;
@@ -46,6 +53,9 @@ export const ScheduledTaskResponse$inboundSchema: z.ZodMiniType<
     id: types.optional(types.string()),
     interval: types.optional(ScheduledTaskInterval$inboundSchema),
     job_config: types.optional(S3JobConfig$inboundSchema),
+    managed_copy: types.optional(types.boolean()),
+    name: types.optional(types.string()),
+    schedule: types.optional(ExportSchedule$inboundSchema),
     status: types.optional(types.string()),
     tenant_id: types.optional(types.string()),
     updated_at: types.optional(types.date()),
@@ -57,6 +67,7 @@ export const ScheduledTaskResponse$inboundSchema: z.ZodMiniType<
       "entity_type": "entityType",
       "environment_id": "environmentId",
       "job_config": "jobConfig",
+      "managed_copy": "managedCopy",
       "tenant_id": "tenantId",
       "updated_at": "updatedAt",
     });
