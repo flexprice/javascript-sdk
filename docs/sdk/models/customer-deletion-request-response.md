@@ -1,0 +1,22 @@
+# CustomerDeletionRequestResponse
+
+## Example Usage
+
+```typescript
+import { CustomerDeletionRequestResponse } from "@flexprice/sdk/sdk/models";
+
+let value: CustomerDeletionRequestResponse = {};
+```
+
+## Fields
+
+| Field                                                                                                | Type                                                                                                 | Required                                                                                             | Description                                                                                          |
+| ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `categories`                                                                                         | [models.CustomerDeletionCategoryResponse](../../sdk/models/customer-deletion-category-response.md)[] | :heavy_minus_sign:                                                                                   | N/A                                                                                                  |
+| `customerId`                                                                                         | *string*                                                                                             | :heavy_minus_sign:                                                                                   | N/A                                                                                                  |
+| `id`                                                                                                 | *string*                                                                                             | :heavy_minus_sign:                                                                                   | N/A                                                                                                  |
+| `requestedAt`                                                                                        | [Date](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date)        | :heavy_minus_sign:                                                                                   | N/A                                                                                                  |
+| `requestedVia`                                                                                       | [models.CustomerDeletionRequestedVia](../../sdk/models/customer-deletion-requested-via.md)           | :heavy_minus_sign:                                                                                   | N/A                                                                                                  |
+| `state`                                                                                              | [models.CustomerDeletionState](../../sdk/models/customer-deletion-state.md)                          | :heavy_minus_sign:                                                                                   | N/A                                                                                                  |
+| `subjectRef`                                                                                         | *string*                                                                                             | :heavy_minus_sign:                                                                                   | N/A                                                                                                  |
+| `suppressedAt`                                                                                       | [Date](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date)        | :heavy_minus_sign:                                                                                   | N/A                                                                                                  |
