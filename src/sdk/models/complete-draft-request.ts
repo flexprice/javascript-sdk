@@ -35,6 +35,10 @@ export type CompleteDraftRequest = {
    * Charges set the subscription's frequency: the shortest charge billing period, monthly when there is none.
    */
   charges: Array<CreateContractChargeRequest>;
+  /**
+   * ContractValue is the agreed total; the performance obligations' allocations must add up to it. Omitted means 0.
+   */
+  contractValue?: string | undefined;
   currency: string;
   /**
    * Request object for creating a new customer in the system
@@ -67,6 +71,7 @@ export type CompleteDraftRequest = {
 export type CompleteDraftRequest$Outbound = {
   activate?: boolean | undefined;
   charges: Array<CreateContractChargeRequest$Outbound>;
+  contract_value?: string | undefined;
   currency: string;
   customer?: CreateCustomerRequest$Outbound | undefined;
   customer_id?: string | undefined;
@@ -88,6 +93,7 @@ export const CompleteDraftRequest$outboundSchema: z.ZodMiniType<
   z.object({
     activate: z.optional(z.boolean()),
     charges: z.array(CreateContractChargeRequest$outboundSchema),
+    contractValue: z.optional(z.string()),
     currency: z.string(),
     customer: z.optional(CreateCustomerRequest$outboundSchema),
     customerId: z.optional(z.string()),
@@ -104,6 +110,7 @@ export const CompleteDraftRequest$outboundSchema: z.ZodMiniType<
   }),
   z.transform((v) => {
     return remap$(v, {
+      contractValue: "contract_value",
       customerId: "customer_id",
       paymentTermsDays: "payment_terms_days",
       paymentTermsType: "payment_terms_type",

@@ -31,6 +31,7 @@ export type Extraction = {};
 export type ContractResponse = {
   associations?: Array<ContractAssociationResponse> | undefined;
   contractStatus?: ContractStatus | undefined;
+  contractValue?: string | undefined;
   createdAt?: Date | undefined;
   currency?: string | undefined;
   customerId?: string | undefined;
@@ -80,6 +81,7 @@ export const ContractResponse$inboundSchema: z.ZodMiniType<
       z.array(ContractAssociationResponse$inboundSchema),
     ),
     contract_status: types.optional(ContractStatus$inboundSchema),
+    contract_value: types.optional(types.string()),
     created_at: types.optional(types.date()),
     currency: types.optional(types.string()),
     customer_id: types.optional(types.string()),
@@ -101,6 +103,7 @@ export const ContractResponse$inboundSchema: z.ZodMiniType<
   z.transform((v) => {
     return remap$(v, {
       "contract_status": "contractStatus",
+      "contract_value": "contractValue",
       "created_at": "createdAt",
       "customer_id": "customerId",
       "document_title": "documentTitle",
