@@ -5,6 +5,7 @@
 import { secretsCreateApiKey } from "../funcs/secrets-create-api-key.js";
 import { secretsDeleteApiKey } from "../funcs/secrets-delete-api-key.js";
 import { secretsListApiKeys } from "../funcs/secrets-list-api-keys.js";
+import { secretsUpdateApiKey } from "../funcs/secrets-update-api-key.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import { unwrapAsync } from "../types/fp.js";
 import * as models from "./models/index.js";
@@ -61,6 +62,25 @@ export class Secrets extends ClientSDK {
     return unwrapAsync(secretsDeleteApiKey(
       this,
       id,
+      options,
+    ));
+  }
+
+  /**
+   * Update an API key's allowed IPs
+   *
+   * @remarks
+   * Use when changing which source IPs may use a private API key. Replaces the whole list; an empty list allows all IPs. Changes take up to 2 minutes to apply.
+   */
+  async updateApiKey(
+    id: string,
+    body: models.UpdateAPIKeyRequest,
+    options?: RequestOptions,
+  ): Promise<models.SecretResponse> {
+    return unwrapAsync(secretsUpdateApiKey(
+      this,
+      id,
+      body,
       options,
     ));
   }

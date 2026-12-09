@@ -905,6 +905,8 @@ export * from "./update-addon-request.js";
 export * from "./update-alert-settings-op.js";
 export * from "./update-alert-settings-request.js";
 export * from "./update-analytics-view-op.js";
+export * from "./update-api-key-op.js";
+export * from "./update-api-key-request.js";
 export * from "./update-billing-entity-op.js";
 export * from "./update-billing-entity-request.js";
 export * from "./update-commitment-op.js";
