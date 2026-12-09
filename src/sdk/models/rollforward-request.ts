@@ -19,7 +19,10 @@ export type RollforwardRequest = {
    */
   accounts?: Array<LedgerAccountKey> | undefined;
   contractIds?: Array<string> | undefined;
-  currency: string;
+  /**
+   * defaults to the currency with the most entries
+   */
+  currency?: string | undefined;
   customerIds?: Array<string> | undefined;
   groupBy?: Array<RevenueReportGroupBy> | undefined;
   /**
@@ -30,11 +33,11 @@ export type RollforwardRequest = {
   /**
    * YYYY-MM, an ended month; defaults to period_start
    */
-  periodEnd?: Date | undefined;
+  periodEnd?: string | undefined;
   /**
    * YYYY-MM
    */
-  periodStart: Date;
+  periodStart: string;
   pobIds?: Array<string> | undefined;
   /**
    * only entries posted at or before it: the books as they were then
@@ -46,7 +49,7 @@ export type RollforwardRequest = {
 export type RollforwardRequest$Outbound = {
   accounts?: Array<string> | undefined;
   contract_ids?: Array<string> | undefined;
-  currency: string;
+  currency?: string | undefined;
   customer_ids?: Array<string> | undefined;
   group_by?: Array<string> | undefined;
   limit?: number | undefined;
@@ -65,13 +68,13 @@ export const RollforwardRequest$outboundSchema: z.ZodMiniType<
   z.object({
     accounts: z.optional(z.array(LedgerAccountKey$outboundSchema)),
     contractIds: z.optional(z.array(z.string())),
-    currency: z.string(),
+    currency: z.optional(z.string()),
     customerIds: z.optional(z.array(z.string())),
     groupBy: z.optional(z.array(RevenueReportGroupBy$outboundSchema)),
     limit: z.optional(z.int()),
     offset: z.optional(z.int()),
-    periodEnd: z.optional(z.pipe(z.date(), z.transform(v => v.toISOString()))),
-    periodStart: z.pipe(z.date(), z.transform(v => v.toISOString())),
+    periodEnd: z.optional(z.string()),
+    periodStart: z.string(),
     pobIds: z.optional(z.array(z.string())),
     postedBy: z.optional(z.string()),
   }),

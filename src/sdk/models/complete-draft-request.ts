@@ -63,8 +63,11 @@ export type CompleteDraftRequest = {
   termStart: Date;
   /**
    * Timezone is the IANA timezone the contract, its customer and subscription bill in.
+   *
+   * @remarks
+   * Omit to use the customer's timezone, else UTC.
    */
-  timezone: string;
+  timezone?: string | undefined;
 };
 
 /** @internal */
@@ -82,7 +85,7 @@ export type CompleteDraftRequest$Outbound = {
   products?: Array<CreateProductRequest$Outbound> | undefined;
   term_end: string;
   term_start: string;
-  timezone: string;
+  timezone?: string | undefined;
 };
 
 /** @internal */
@@ -106,7 +109,7 @@ export const CompleteDraftRequest$outboundSchema: z.ZodMiniType<
     products: z.optional(z.array(CreateProductRequest$outboundSchema)),
     termEnd: z.pipe(z.date(), z.transform(v => v.toISOString())),
     termStart: z.pipe(z.date(), z.transform(v => v.toISOString())),
-    timezone: z.string(),
+    timezone: z.optional(z.string()),
   }),
   z.transform((v) => {
     return remap$(v, {

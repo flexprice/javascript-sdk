@@ -12,6 +12,10 @@ import {
   ContractProductMatch$inboundSchema,
 } from "./contract-product-match.js";
 import {
+  ContractReviewCheck,
+  ContractReviewCheck$inboundSchema,
+} from "./contract-review-check.js";
+import {
   ContractReviewCustomer,
   ContractReviewCustomer$inboundSchema,
 } from "./contract-review-customer.js";
@@ -30,6 +34,10 @@ import {
 import { SDKValidationError } from "./sdk-validation-error.js";
 
 export type ContractReviewResponse = {
+  /**
+   * Checks are what does not add up across the contract, each counted in to_check under its step.
+   */
+  checks?: Array<ContractReviewCheck> | undefined;
   confirmed?: Array<string> | undefined;
   contractId?: string | undefined;
   customer?: ContractReviewCustomer | undefined;
@@ -59,6 +67,7 @@ export const ContractReviewResponse$inboundSchema: z.ZodMiniType<
   unknown
 > = z.pipe(
   z.object({
+    checks: types.optional(z.array(ContractReviewCheck$inboundSchema)),
     confirmed: types.optional(z.array(types.string())),
     contract_id: types.optional(types.string()),
     customer: types.optional(ContractReviewCustomer$inboundSchema),

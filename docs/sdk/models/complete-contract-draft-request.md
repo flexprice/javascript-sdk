@@ -21,7 +21,6 @@ let value: CompleteContractDraftRequest = {
     currency: "North Korean Won",
     termEnd: new Date("2025-10-29T03:19:17.743Z"),
     termStart: new Date("2024-08-26T06:57:49.256Z"),
-    timezone: "America/Menominee",
   },
 };
 ```

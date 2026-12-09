@@ -11,6 +11,10 @@ import {
   FilterCondition$outboundSchema,
 } from "./filter-condition.js";
 import {
+  JournalEntryStatus,
+  JournalEntryStatus$outboundSchema,
+} from "./journal-entry-status.js";
+import {
   JournalEventType,
   JournalEventType$outboundSchema,
 } from "./journal-event-type.js";
@@ -41,6 +45,7 @@ export type JournalFilter = {
   contractIds?: Array<string> | undefined;
   customerIds?: Array<string> | undefined;
   endTime?: Date | undefined;
+  entryStatuses?: Array<JournalEntryStatus> | undefined;
   eventTypes?: Array<JournalEventType> | undefined;
   expand?: string | undefined;
   filters?: Array<FilterCondition> | undefined;
@@ -54,6 +59,7 @@ export type JournalFilter = {
   sourceEntityType?: RevRecEntityType | undefined;
   startTime?: Date | undefined;
   status?: Status | undefined;
+  subscriptionIds?: Array<string> | undefined;
 };
 
 /** @internal */
@@ -68,6 +74,7 @@ export type JournalFilter$Outbound = {
   contract_ids?: Array<string> | undefined;
   customer_ids?: Array<string> | undefined;
   end_time?: string | undefined;
+  entry_statuses?: Array<string> | undefined;
   event_types?: Array<string> | undefined;
   expand?: string | undefined;
   filters?: Array<FilterCondition$Outbound> | undefined;
@@ -81,6 +88,7 @@ export type JournalFilter$Outbound = {
   source_entity_type?: string | undefined;
   start_time?: string | undefined;
   status?: string | undefined;
+  subscription_ids?: Array<string> | undefined;
 };
 
 /** @internal */
@@ -94,6 +102,7 @@ export const JournalFilter$outboundSchema: z.ZodMiniType<
     contractIds: z.optional(z.array(z.string())),
     customerIds: z.optional(z.array(z.string())),
     endTime: z.optional(z.pipe(z.date(), z.transform(v => v.toISOString()))),
+    entryStatuses: z.optional(z.array(JournalEntryStatus$outboundSchema)),
     eventTypes: z.optional(z.array(JournalEventType$outboundSchema)),
     expand: z.optional(z.string()),
     filters: z.optional(z.array(FilterCondition$outboundSchema)),
@@ -107,6 +116,7 @@ export const JournalFilter$outboundSchema: z.ZodMiniType<
     sourceEntityType: z.optional(RevRecEntityType$outboundSchema),
     startTime: z.optional(z.pipe(z.date(), z.transform(v => v.toISOString()))),
     status: z.optional(Status$outboundSchema),
+    subscriptionIds: z.optional(z.array(z.string())),
   }),
   z.transform((v) => {
     return remap$(v, {
@@ -114,12 +124,14 @@ export const JournalFilter$outboundSchema: z.ZodMiniType<
       contractIds: "contract_ids",
       customerIds: "customer_ids",
       endTime: "end_time",
+      entryStatuses: "entry_statuses",
       eventTypes: "event_types",
       journalEntryIds: "journal_entry_ids",
       pobIds: "pob_ids",
       sourceEntityIds: "source_entity_ids",
       sourceEntityType: "source_entity_type",
       startTime: "start_time",
+      subscriptionIds: "subscription_ids",
     });
   }),
 );

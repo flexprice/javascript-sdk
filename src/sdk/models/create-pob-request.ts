@@ -15,6 +15,9 @@ export type CreatePOBRequest = {
   productId?: string | undefined;
   productLookupKey?: string | undefined;
   recognitionMethod: RecognitionMethod;
+  /**
+   * ServiceEnd is required except for point_in_time, which is delivered on its service_start when omitted.
+   */
   serviceEnd?: Date | undefined;
   serviceStart: Date;
 };

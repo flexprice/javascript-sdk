@@ -18,6 +18,14 @@ import {
 import { WaterfallRow, WaterfallRow$inboundSchema } from "./waterfall-row.js";
 
 export type WaterfallResponse = {
+  /**
+   * every currency with entries, most entries first
+   */
+  currencies?: Array<string> | undefined;
+  /**
+   * the currency reported
+   */
+  currency?: string | undefined;
   items?: Array<WaterfallRow> | undefined;
   pagination?: PaginationResponse | undefined;
   /**
@@ -31,6 +39,8 @@ export const WaterfallResponse$inboundSchema: z.ZodMiniType<
   WaterfallResponse,
   unknown
 > = z.object({
+  currencies: types.optional(z.array(types.string())),
+  currency: types.optional(types.string()),
   items: types.optional(z.array(WaterfallRow$inboundSchema)),
   pagination: types.optional(PaginationResponse$inboundSchema),
   totals: types.optional(z.array(WaterfallCell$inboundSchema)),

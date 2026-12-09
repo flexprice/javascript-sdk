@@ -14,6 +14,10 @@ export type ExtractionInvoiceSchedule = {
   chargeIndex?: number | undefined;
   chargeName?: string | undefined;
   dates?: Array<string> | undefined;
+  /**
+   * TotalAmount is what the charge bills over the whole term, rounded to the currency.
+   */
+  totalAmount?: string | undefined;
 };
 
 /** @internal */
@@ -26,12 +30,14 @@ export const ExtractionInvoiceSchedule$inboundSchema: z.ZodMiniType<
     charge_index: types.optional(types.number()),
     charge_name: types.optional(types.string()),
     dates: types.optional(z.array(types.string())),
+    total_amount: types.optional(types.string()),
   }),
   z.transform((v) => {
     return remap$(v, {
       "amount_per_invoice": "amountPerInvoice",
       "charge_index": "chargeIndex",
       "charge_name": "chargeName",
+      "total_amount": "totalAmount",
     });
   }),
 );

@@ -38,6 +38,7 @@ import { Prices } from "./prices.js";
 import { Products } from "./products.js";
 import { Rbac } from "./rbac.js";
 import { Refunds } from "./refunds.js";
+import { RevenueRecognition } from "./revenue-recognition.js";
 import { RevenueReports } from "./revenue-reports.js";
 import { ScheduledTasks } from "./scheduled-tasks.js";
 import { Secrets } from "./secrets.js";
@@ -228,6 +229,11 @@ export class Flexprice extends ClientSDK {
   private _refunds?: Refunds;
   get refunds(): Refunds {
     return (this._refunds ??= new Refunds(this._options));
+  }
+
+  private _revenueRecognition?: RevenueRecognition;
+  get revenueRecognition(): RevenueRecognition {
+    return (this._revenueRecognition ??= new RevenueRecognition(this._options));
   }
 
   private _revenueReports?: RevenueReports;

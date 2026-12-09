@@ -4,8 +4,88 @@
 
 ### Available Operations
 
+* [getInvoicingSchedule](#getinvoicingschedule) - Get invoicing schedule
 * [getRevenueRollforward](#getrevenuerollforward) - Get revenue rollforward
 * [getRevenueWaterfall](#getrevenuewaterfall) - Get revenue waterfall
+
+## getInvoicingSchedule
+
+Use when showing what contracts or subscriptions invoiced, voided and will still invoice per month, as invoice totals. Invoiced and void come from finalized and voided invoices on their billing date; upcoming comes from draft invoices and the invoice preview of each period not invoiced yet. Covers at most 36 months.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="getInvoicingSchedule" method="post" path="/revenue_reports/invoicing_schedule" -->
+```typescript
+import { Flexprice } from "@flexprice/sdk";
+
+const flexprice = new Flexprice({
+  apiKeyAuth: "<YOUR_API_KEY_HERE>",
+});
+
+async function run() {
+  const result = await flexprice.revenueReports.getInvoicingSchedule({
+    currency: "Metical",
+    periodEnd: "<value>",
+    periodStart: "<value>",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { FlexpriceCore } from "@flexprice/sdk/core.js";
+import { revenueReportsGetInvoicingSchedule } from "@flexprice/sdk/funcs/revenue-reports-get-invoicing-schedule.js";
+
+// Use `FlexpriceCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const flexprice = new FlexpriceCore({
+  apiKeyAuth: "<YOUR_API_KEY_HERE>",
+});
+
+async function run() {
+  const res = await revenueReportsGetInvoicingSchedule(flexprice, {
+    currency: "Metical",
+    periodEnd: "<value>",
+    periodStart: "<value>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("revenueReportsGetInvoicingSchedule failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [models.InvoicingScheduleRequest](../../sdk/models/invoicing-schedule-request.md)                                                                                              | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[models.InvoicingScheduleResponse](../../sdk/models/invoicing-schedule-response.md)\>**
+
+### Errors
+
+| Error Type                 | Status Code                | Content Type               |
+| -------------------------- | -------------------------- | -------------------------- |
+| models.ErrorsErrorResponse | 400                        | application/json           |
+| models.ErrorsErrorResponse | 500                        | application/json           |
+| models.SDKError            | 4XX, 5XX                   | \*/\*                      |
 
 ## getRevenueRollforward
 
@@ -23,8 +103,7 @@ const flexprice = new Flexprice({
 
 async function run() {
   const result = await flexprice.revenueReports.getRevenueRollforward({
-    currency: "Moldovan Leu",
-    periodStart: new Date("2025-06-02T22:16:06.570Z"),
+    periodStart: "<value>",
   });
 
   console.log(result);
@@ -49,8 +128,7 @@ const flexprice = new FlexpriceCore({
 
 async function run() {
   const res = await revenueReportsGetRevenueRollforward(flexprice, {
-    currency: "Moldovan Leu",
-    periodStart: new Date("2025-06-02T22:16:06.570Z"),
+    periodStart: "<value>",
   });
   if (res.ok) {
     const { value: result } = res;
@@ -100,9 +178,8 @@ const flexprice = new Flexprice({
 
 async function run() {
   const result = await flexprice.revenueReports.getRevenueWaterfall({
-    currency: "Dalasi",
-    periodEnd: new Date("2025-08-28T20:02:24.445Z"),
-    periodStart: new Date("2024-03-13T15:39:09.277Z"),
+    periodEnd: "<value>",
+    periodStart: "<value>",
   });
 
   console.log(result);
@@ -127,9 +204,8 @@ const flexprice = new FlexpriceCore({
 
 async function run() {
   const res = await revenueReportsGetRevenueWaterfall(flexprice, {
-    currency: "Dalasi",
-    periodEnd: new Date("2025-08-28T20:02:24.445Z"),
-    periodStart: new Date("2024-03-13T15:39:09.277Z"),
+    periodEnd: "<value>",
+    periodStart: "<value>",
   });
   if (res.ok) {
     const { value: result } = res;

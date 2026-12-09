@@ -336,7 +336,6 @@ async function run() {
     currency: "Baht",
     termEnd: new Date("2024-06-25T03:04:12.725Z"),
     termStart: new Date("2024-10-25T19:15:07.262Z"),
-    timezone: "Asia/Bahrain",
   });
 
   console.log(result);
@@ -374,7 +373,6 @@ async function run() {
     currency: "Baht",
     termEnd: new Date("2024-06-25T03:04:12.725Z"),
     termStart: new Date("2024-10-25T19:15:07.262Z"),
-    timezone: "Asia/Bahrain",
   });
   if (res.ok) {
     const { value: result } = res;

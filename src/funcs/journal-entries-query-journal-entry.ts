@@ -30,7 +30,7 @@ import { Result } from "../types/fp.js";
  * Query journal entries
  *
  * @remarks
- * Use when listing journal entries by period, event type, account, customer, contract, performance obligation or source. Returns a paginated list with lines.
+ * Use when listing journal entries by period, event type, entry status, account, customer, contract, performance obligation or source. Returns a paginated list with lines.
  */
 export function journalEntriesQueryJournalEntry(
   client: FlexpriceCore,
