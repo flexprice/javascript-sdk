@@ -6,6 +6,7 @@
 
 * [listScheduledTasks](#listscheduledtasks) - List scheduled tasks
 * [createScheduledTask](#createscheduledtask) - Create scheduled task
+* [getScheduledTaskCapabilities](#getscheduledtaskcapabilities) - Get scheduled task capabilities
 * [getScheduledTask](#getscheduledtask) - Get scheduled task
 * [updateScheduledTask](#updatescheduledtask) - Update a scheduled task
 * [deleteScheduledTask](#deletescheduledtask) - Delete a scheduled task
@@ -89,7 +90,13 @@ Use when setting up recurring data exports or other scheduled jobs. Ideal for re
 connection_id is optional. Without it the export is written to a Flexprice-managed bucket (managed_copy=true) and downloaded from the console; job_config may then only set export_metadata_fields and compression. job_config is required when connection_id is set.
 interval is hourly, daily, weekly, monthly or manual; 15MIN, 30MIN and custom are retired and rejected; a pre-existing export may still report one. Clients should tolerate new values. schedule ({hour, minute, day_of_week 0 (Sunday) to 6 (Saturday), day_of_month 1-28, timezone}) is required for weekly and monthly, optional for hourly and daily, and not allowed for manual; timezone is an IANA name and is required inside schedule. Weekly schedules require day_of_week and monthly schedules require day_of_month; each is rejected for other intervals. A schedule time that daylight saving skips or repeats in its timezone (for example 02:30 or 01:30 America/Los_Angeles) is rejected for daily, weekly and monthly exports.
 Window = the previous full period before the scheduled time, in the schedule's timezone; weekly = the previous full ISO week (Monday 00:00 to the following Monday 00:00) whatever day_of_week is, so a Sunday run covers the week that ended six days earlier; monthly = previous calendar month; manual = previous UTC day unless a window is given.
-entity_type report or analytics_view exports a predefined report or a saved view and requires source_config ({report_key, report_params} for report, {view_id} for analytics_view); source_config is rejected for other entity types and cannot be changed later. Clients should tolerate new entity_type values.
+email_config recipients are allowed only for daily, weekly, monthly and manual exports; hourly rejects them.
+entity_type report or analytics_view exports a predefined report or a saved view and requires source_config ({report_key, report_params} for report, {view_id} for analytics_view); source_config cannot be changed later. Clients should tolerate new entity_type values.
+origin is console (default) or customers_page; customers_page requires customer_filter. customer_filter inside source_config limits the export to matching customers, needs origin customers_page, and is allowed for customers, wallet_ledger, invoice, credit_topups, credit_usage and usage_analytics exports and for reports with a customer dimension; entity_type customers requires it. Until customer filtered exports are enabled for the deployment, customer_filter and entity_type customers return 400.
+An empty customer_filter exports published customers only; add a status filter to include archived ones. Supported customer_filter fields are filters, metadata, email, billing_entity_id and status; unknown fields and customer id lists are rejected, and limit, offset and sort are ignored.
+A customers export is a snapshot of the customer list at run time and ignores the run window; it allows interval daily, weekly, monthly or manual.
+run_now (manual exports only) starts a run right after creation, optionally over run_window; the response then carries run.workflow_id. If the run cannot start, the request fails and the export is deleted best-effort; if that delete fails, the error names the export id.
+source_config is required for report and analytics_view exports and for customers exports; other entity types accept only customer_filter in it, and only when it is allowed for them. run_window needs both start_time and end_time.
 Report sources allow interval daily, weekly, monthly or manual; schedule is required unless manual. The window is the period before the scheduled time's date in the schedule's timezone, as whole UTC days (a Dec 1 00:30 Asia/Kolkata monthly run covers November UTC), and a custom run window must be whole UTC days and its end is exclusive (Nov 1 to Nov 10 excludes Nov 10). A timeseries report grain (or the report's default grain) may not be coarser than the interval: week or month on daily and month on weekly are rejected. export_metadata_fields is not allowed. These exports also need analytics read access.
 
 ### Example Usage
@@ -104,7 +111,7 @@ const flexprice = new Flexprice({
 
 async function run() {
   const result = await flexprice.scheduledTasks.createScheduledTask({
-    entityType: "usage_analytics",
+    entityType: "revenue_facts",
     interval: "weekly",
   });
 
@@ -130,7 +137,7 @@ const flexprice = new FlexpriceCore({
 
 async function run() {
   const res = await scheduledTasksCreateScheduledTask(flexprice, {
-    entityType: "usage_analytics",
+    entityType: "revenue_facts",
     interval: "weekly",
   });
   if (res.ok) {
@@ -162,6 +169,75 @@ run();
 | Error Type                 | Status Code                | Content Type               |
 | -------------------------- | -------------------------- | -------------------------- |
 | models.ErrorsErrorResponse | 400                        | application/json           |
+| models.ErrorsErrorResponse | 500                        | application/json           |
+| models.SDKError            | 4XX, 5XX                   | \*/\*                      |
+
+## getScheduledTaskCapabilities
+
+Use when building the export form to learn whether email delivery is available and the recipient limit.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="getScheduledTaskCapabilities" method="get" path="/tasks/scheduled/capabilities" -->
+```typescript
+import { Flexprice } from "@flexprice/sdk";
+
+const flexprice = new Flexprice({
+  apiKeyAuth: "<YOUR_API_KEY_HERE>",
+});
+
+async function run() {
+  const result = await flexprice.scheduledTasks.getScheduledTaskCapabilities();
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { FlexpriceCore } from "@flexprice/sdk/core.js";
+import { scheduledTasksGetScheduledTaskCapabilities } from "@flexprice/sdk/funcs/scheduled-tasks-get-scheduled-task-capabilities.js";
+
+// Use `FlexpriceCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const flexprice = new FlexpriceCore({
+  apiKeyAuth: "<YOUR_API_KEY_HERE>",
+});
+
+async function run() {
+  const res = await scheduledTasksGetScheduledTaskCapabilities(flexprice);
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("scheduledTasksGetScheduledTaskCapabilities failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[models.ScheduledTaskCapabilitiesResponse](../../sdk/models/scheduled-task-capabilities-response.md)\>**
+
+### Errors
+
+| Error Type                 | Status Code                | Content Type               |
+| -------------------------- | -------------------------- | -------------------------- |
 | models.ErrorsErrorResponse | 500                        | application/json           |
 | models.SDKError            | 4XX, 5XX                   | \*/\*                      |
 
@@ -239,7 +315,7 @@ run();
 
 ## updateScheduledTask
 
-Use when pausing, resuming, renaming or rescheduling a scheduled task. Send at least one of enabled, name or schedule.
+Use when pausing, resuming, renaming, rescheduling or changing the email recipients of a scheduled task. Send at least one of enabled, name, schedule or email_config. Email recipients are rejected for hourly exports.
 Changing schedule.timezone (an export without a schedule runs in UTC) is rejected once the export has a completed run; create a new export instead. A schedule time that daylight saving skips in its timezone is rejected for daily, weekly and monthly exports.
 
 ### Example Usage
@@ -386,7 +462,7 @@ run();
 Use when you need to run a scheduled export immediately (e.g. on-demand report or catch-up). Supports optional custom time range.
 Without a requested time range, manual exports and exports with a schedule omit start_time and end_time from the response; other exports return the calculated range.
 Returns 400 when the export is paused (enabled is false); turn it on first.
-A custom window's end_time is exclusive: a window from Nov 1 to Nov 10 excludes Nov 10.
+A custom window's end_time is exclusive: a window from Nov 1 to Nov 10 excludes Nov 10. A customers export is a snapshot of the customer list and ignores the window.
 
 ### Example Usage
 

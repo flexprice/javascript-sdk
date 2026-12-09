@@ -8,6 +8,12 @@ import { safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import {
+  CustomerFilter,
+  CustomerFilter$inboundSchema,
+  CustomerFilter$Outbound,
+  CustomerFilter$outboundSchema,
+} from "./customer-filter.js";
+import {
   ReportParams,
   ReportParams$inboundSchema,
   ReportParams$Outbound,
@@ -16,6 +22,7 @@ import {
 import { SDKValidationError } from "./sdk-validation-error.js";
 
 export type ExportSourceConfig = {
+  customerFilter?: CustomerFilter | undefined;
   reportKey?: string | undefined;
   reportParams?: ReportParams | undefined;
   viewId?: string | undefined;
@@ -27,12 +34,14 @@ export const ExportSourceConfig$inboundSchema: z.ZodMiniType<
   unknown
 > = z.pipe(
   z.object({
+    customer_filter: types.optional(CustomerFilter$inboundSchema),
     report_key: types.optional(types.string()),
     report_params: types.optional(ReportParams$inboundSchema),
     view_id: types.optional(types.string()),
   }),
   z.transform((v) => {
     return remap$(v, {
+      "customer_filter": "customerFilter",
       "report_key": "reportKey",
       "report_params": "reportParams",
       "view_id": "viewId",
@@ -41,6 +50,7 @@ export const ExportSourceConfig$inboundSchema: z.ZodMiniType<
 );
 /** @internal */
 export type ExportSourceConfig$Outbound = {
+  customer_filter?: CustomerFilter$Outbound | undefined;
   report_key?: string | undefined;
   report_params?: ReportParams$Outbound | undefined;
   view_id?: string | undefined;
@@ -52,12 +62,14 @@ export const ExportSourceConfig$outboundSchema: z.ZodMiniType<
   ExportSourceConfig
 > = z.pipe(
   z.object({
+    customerFilter: z.optional(CustomerFilter$outboundSchema),
     reportKey: z.optional(z.string()),
     reportParams: z.optional(ReportParams$outboundSchema),
     viewId: z.optional(z.string()),
   }),
   z.transform((v) => {
     return remap$(v, {
+      customerFilter: "customer_filter",
       reportKey: "report_key",
       reportParams: "report_params",
       viewId: "view_id",

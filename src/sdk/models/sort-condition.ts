@@ -3,8 +3,13 @@
  */
 
 import * as z from "zod/v4-mini";
+import { safeParse } from "../../lib/schemas.js";
+import { Result as SafeParseResult } from "../../types/fp.js";
+import * as types from "../../types/primitives.js";
+import { SDKValidationError } from "./sdk-validation-error.js";
 import {
   SortDirection,
+  SortDirection$inboundSchema,
   SortDirection$outboundSchema,
 } from "./sort-direction.js";
 
@@ -13,6 +18,14 @@ export type SortCondition = {
   field?: string | undefined;
 };
 
+/** @internal */
+export const SortCondition$inboundSchema: z.ZodMiniType<
+  SortCondition,
+  unknown
+> = z.object({
+  direction: types.optional(SortDirection$inboundSchema),
+  field: types.optional(types.string()),
+});
 /** @internal */
 export type SortCondition$Outbound = {
   direction?: string | undefined;
@@ -30,4 +43,13 @@ export const SortCondition$outboundSchema: z.ZodMiniType<
 
 export function sortConditionToJSON(sortCondition: SortCondition): string {
   return JSON.stringify(SortCondition$outboundSchema.parse(sortCondition));
+}
+export function sortConditionFromJSON(
+  jsonString: string,
+): SafeParseResult<SortCondition, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => SortCondition$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'SortCondition' from JSON`,
+  );
 }

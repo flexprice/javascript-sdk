@@ -3,6 +3,10 @@
  */
 
 import * as z from "zod/v4-mini";
+import { safeParse } from "../../lib/schemas.js";
+import { Result as SafeParseResult } from "../../types/fp.js";
+import * as types from "../../types/primitives.js";
+import { SDKValidationError } from "./sdk-validation-error.js";
 
 export type Value = {
   array?: Array<string> | undefined;
@@ -12,6 +16,14 @@ export type Value = {
   string?: string | undefined;
 };
 
+/** @internal */
+export const Value$inboundSchema: z.ZodMiniType<Value, unknown> = z.object({
+  array: types.optional(z.array(types.string())),
+  boolean: types.optional(types.boolean()),
+  date: types.optional(types.string()),
+  number: types.optional(types.number()),
+  string: types.optional(types.string()),
+});
 /** @internal */
 export type Value$Outbound = {
   array?: Array<string> | undefined;
@@ -33,4 +45,13 @@ export const Value$outboundSchema: z.ZodMiniType<Value$Outbound, Value> = z
 
 export function valueToJSON(value: Value): string {
   return JSON.stringify(Value$outboundSchema.parse(value));
+}
+export function valueFromJSON(
+  jsonString: string,
+): SafeParseResult<Value, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => Value$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'Value' from JSON`,
+  );
 }

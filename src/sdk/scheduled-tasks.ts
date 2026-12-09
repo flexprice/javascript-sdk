@@ -4,6 +4,7 @@
 
 import { scheduledTasksCreateScheduledTask } from "../funcs/scheduled-tasks-create-scheduled-task.js";
 import { scheduledTasksDeleteScheduledTask } from "../funcs/scheduled-tasks-delete-scheduled-task.js";
+import { scheduledTasksGetScheduledTaskCapabilities } from "../funcs/scheduled-tasks-get-scheduled-task-capabilities.js";
 import { scheduledTasksGetScheduledTask } from "../funcs/scheduled-tasks-get-scheduled-task.js";
 import { scheduledTasksListScheduledTasks } from "../funcs/scheduled-tasks-list-scheduled-tasks.js";
 import { scheduledTasksTriggerScheduledTaskRun } from "../funcs/scheduled-tasks-trigger-scheduled-task-run.js";
@@ -39,7 +40,13 @@ export class ScheduledTasks extends ClientSDK {
    * connection_id is optional. Without it the export is written to a Flexprice-managed bucket (managed_copy=true) and downloaded from the console; job_config may then only set export_metadata_fields and compression. job_config is required when connection_id is set.
    * interval is hourly, daily, weekly, monthly or manual; 15MIN, 30MIN and custom are retired and rejected; a pre-existing export may still report one. Clients should tolerate new values. schedule ({hour, minute, day_of_week 0 (Sunday) to 6 (Saturday), day_of_month 1-28, timezone}) is required for weekly and monthly, optional for hourly and daily, and not allowed for manual; timezone is an IANA name and is required inside schedule. Weekly schedules require day_of_week and monthly schedules require day_of_month; each is rejected for other intervals. A schedule time that daylight saving skips or repeats in its timezone (for example 02:30 or 01:30 America/Los_Angeles) is rejected for daily, weekly and monthly exports.
    * Window = the previous full period before the scheduled time, in the schedule's timezone; weekly = the previous full ISO week (Monday 00:00 to the following Monday 00:00) whatever day_of_week is, so a Sunday run covers the week that ended six days earlier; monthly = previous calendar month; manual = previous UTC day unless a window is given.
-   * entity_type report or analytics_view exports a predefined report or a saved view and requires source_config ({report_key, report_params} for report, {view_id} for analytics_view); source_config is rejected for other entity types and cannot be changed later. Clients should tolerate new entity_type values.
+   * email_config recipients are allowed only for daily, weekly, monthly and manual exports; hourly rejects them.
+   * entity_type report or analytics_view exports a predefined report or a saved view and requires source_config ({report_key, report_params} for report, {view_id} for analytics_view); source_config cannot be changed later. Clients should tolerate new entity_type values.
+   * origin is console (default) or customers_page; customers_page requires customer_filter. customer_filter inside source_config limits the export to matching customers, needs origin customers_page, and is allowed for customers, wallet_ledger, invoice, credit_topups, credit_usage and usage_analytics exports and for reports with a customer dimension; entity_type customers requires it. Until customer filtered exports are enabled for the deployment, customer_filter and entity_type customers return 400.
+   * An empty customer_filter exports published customers only; add a status filter to include archived ones. Supported customer_filter fields are filters, metadata, email, billing_entity_id and status; unknown fields and customer id lists are rejected, and limit, offset and sort are ignored.
+   * A customers export is a snapshot of the customer list at run time and ignores the run window; it allows interval daily, weekly, monthly or manual.
+   * run_now (manual exports only) starts a run right after creation, optionally over run_window; the response then carries run.workflow_id. If the run cannot start, the request fails and the export is deleted best-effort; if that delete fails, the error names the export id.
+   * source_config is required for report and analytics_view exports and for customers exports; other entity types accept only customer_filter in it, and only when it is allowed for them. run_window needs both start_time and end_time.
    * Report sources allow interval daily, weekly, monthly or manual; schedule is required unless manual. The window is the period before the scheduled time's date in the schedule's timezone, as whole UTC days (a Dec 1 00:30 Asia/Kolkata monthly run covers November UTC), and a custom run window must be whole UTC days and its end is exclusive (Nov 1 to Nov 10 excludes Nov 10). A timeseries report grain (or the report's default grain) may not be coarser than the interval: week or month on daily and month on weekly are rejected. export_metadata_fields is not allowed. These exports also need analytics read access.
    */
   async createScheduledTask(
@@ -49,6 +56,21 @@ export class ScheduledTasks extends ClientSDK {
     return unwrapAsync(scheduledTasksCreateScheduledTask(
       this,
       request,
+      options,
+    ));
+  }
+
+  /**
+   * Get scheduled task capabilities
+   *
+   * @remarks
+   * Use when building the export form to learn whether email delivery is available and the recipient limit.
+   */
+  async getScheduledTaskCapabilities(
+    options?: RequestOptions,
+  ): Promise<models.ScheduledTaskCapabilitiesResponse> {
+    return unwrapAsync(scheduledTasksGetScheduledTaskCapabilities(
+      this,
       options,
     ));
   }
@@ -75,7 +97,7 @@ export class ScheduledTasks extends ClientSDK {
    * Update a scheduled task
    *
    * @remarks
-   * Use when pausing, resuming, renaming or rescheduling a scheduled task. Send at least one of enabled, name or schedule.
+   * Use when pausing, resuming, renaming, rescheduling or changing the email recipients of a scheduled task. Send at least one of enabled, name, schedule or email_config. Email recipients are rejected for hourly exports.
    * Changing schedule.timezone (an export without a schedule runs in UTC) is rejected once the export has a completed run; create a new export instead. A schedule time that daylight saving skips in its timezone is rejected for daily, weekly and monthly exports.
    */
   async updateScheduledTask(
@@ -115,7 +137,7 @@ export class ScheduledTasks extends ClientSDK {
    * Use when you need to run a scheduled export immediately (e.g. on-demand report or catch-up). Supports optional custom time range.
    * Without a requested time range, manual exports and exports with a schedule omit start_time and end_time from the response; other exports return the calculated range.
    * Returns 400 when the export is paused (enabled is false); turn it on first.
-   * A custom window's end_time is exclusive: a window from Nov 1 to Nov 10 excludes Nov 10.
+   * A custom window's end_time is exclusive: a window from Nov 1 to Nov 10 excludes Nov 10. A customers export is a snapshot of the customer list and ignores the window.
    */
   async triggerScheduledTaskRun(
     id: string,

@@ -8,6 +8,11 @@ import { safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import {
+  ExportEmailConfig,
+  ExportEmailConfig$inboundSchema,
+} from "./export-email-config.js";
+import { ExportOrigin, ExportOrigin$inboundSchema } from "./export-origin.js";
+import {
   ExportSchedule,
   ExportSchedule$inboundSchema,
 } from "./export-schedule.js";
@@ -25,10 +30,15 @@ import {
   ScheduledTaskInterval$inboundSchema,
 } from "./scheduled-task-interval.js";
 import { SDKValidationError } from "./sdk-validation-error.js";
+import {
+  TriggerForceRunResponse,
+  TriggerForceRunResponse$inboundSchema,
+} from "./trigger-force-run-response.js";
 
 export type ScheduledTaskResponse = {
   connectionId?: string | undefined;
   createdAt?: Date | undefined;
+  emailConfig?: ExportEmailConfig | undefined;
   enabled?: boolean | undefined;
   entityType?: ScheduledTaskEntityType | undefined;
   environmentId?: string | undefined;
@@ -37,6 +47,8 @@ export type ScheduledTaskResponse = {
   jobConfig?: S3JobConfig | undefined;
   managedCopy?: boolean | undefined;
   name?: string | undefined;
+  origin?: ExportOrigin | undefined;
+  run?: TriggerForceRunResponse | undefined;
   schedule?: ExportSchedule | undefined;
   sourceConfig?: ExportSourceConfig | undefined;
   status?: string | undefined;
@@ -52,6 +64,7 @@ export const ScheduledTaskResponse$inboundSchema: z.ZodMiniType<
   z.object({
     connection_id: types.optional(types.string()),
     created_at: types.optional(types.date()),
+    email_config: types.optional(ExportEmailConfig$inboundSchema),
     enabled: types.optional(types.boolean()),
     entity_type: types.optional(ScheduledTaskEntityType$inboundSchema),
     environment_id: types.optional(types.string()),
@@ -60,6 +73,8 @@ export const ScheduledTaskResponse$inboundSchema: z.ZodMiniType<
     job_config: types.optional(S3JobConfig$inboundSchema),
     managed_copy: types.optional(types.boolean()),
     name: types.optional(types.string()),
+    origin: types.optional(ExportOrigin$inboundSchema),
+    run: types.optional(TriggerForceRunResponse$inboundSchema),
     schedule: types.optional(ExportSchedule$inboundSchema),
     source_config: types.optional(ExportSourceConfig$inboundSchema),
     status: types.optional(types.string()),
@@ -70,6 +85,7 @@ export const ScheduledTaskResponse$inboundSchema: z.ZodMiniType<
     return remap$(v, {
       "connection_id": "connectionId",
       "created_at": "createdAt",
+      "email_config": "emailConfig",
       "entity_type": "entityType",
       "environment_id": "environmentId",
       "job_config": "jobConfig",

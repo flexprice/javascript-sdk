@@ -100,9 +100,11 @@ async function $do(
     "connection_id": payload?.connection_id,
     "enabled": payload?.enabled,
     "entity_type": payload?.entity_type,
+    "exclude_origin": payload?.exclude_origin,
     "interval": payload?.interval,
     "limit": payload?.limit,
     "offset": payload?.offset,
+    "origin": payload?.origin,
   });
 
   const headers = new Headers(compactMap({
