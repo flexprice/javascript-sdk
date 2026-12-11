@@ -16,6 +16,7 @@
 * [getCustomerUsageSummary](#getcustomerusagesummary) - Get customer usage summary
 * [getCustomer](#getcustomer) - Get customer
 * [deleteCustomer](#deletecustomer) - Delete customer
+* [changeCustomerBillingEntity](#changecustomerbillingentity) - Change customer billing entity
 * [getCustomerDeletionRequest](#getcustomerdeletionrequest) - Get customer deletion request
 * [createCustomerDeletionRequest](#createcustomerdeletionrequest) - Create customer deletion request
 * [getCustomerEntitlements](#getcustomerentitlements) - Get customer entitlements
@@ -882,6 +883,82 @@ run();
 | Error Type                 | Status Code                | Content Type               |
 | -------------------------- | -------------------------- | -------------------------- |
 | models.ErrorsErrorResponse | 400                        | application/json           |
+| models.ErrorsErrorResponse | 500                        | application/json           |
+| models.SDKError            | 4XX, 5XX                   | \*/\*                      |
+
+## changeCustomerBillingEntity
+
+Use when a customer was created under the wrong billing entity. Moves the customer, its grouped-invoicing children and their draft invoices to the given entity; finalized, voided and skipped invoices keep their entity. A customer billed through a parent is rejected; move the parent instead. Requires billing entities to be enabled.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="changeCustomerBillingEntity" method="post" path="/customers/{id}/billing-entity" -->
+```typescript
+import { Flexprice } from "@flexprice/sdk";
+
+const flexprice = new Flexprice({
+  apiKeyAuth: "<YOUR_API_KEY_HERE>",
+});
+
+async function run() {
+  const result = await flexprice.customers.changeCustomerBillingEntity("<id>", {
+    billingEntityId: "<id>",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { FlexpriceCore } from "@flexprice/sdk/core.js";
+import { customersChangeCustomerBillingEntity } from "@flexprice/sdk/funcs/customers-change-customer-billing-entity.js";
+
+// Use `FlexpriceCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const flexprice = new FlexpriceCore({
+  apiKeyAuth: "<YOUR_API_KEY_HERE>",
+});
+
+async function run() {
+  const res = await customersChangeCustomerBillingEntity(flexprice, "<id>", {
+    billingEntityId: "<id>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("customersChangeCustomerBillingEntity failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `id`                                                                                                                                                                           | *string*                                                                                                                                                                       | :heavy_check_mark:                                                                                                                                                             | Customer ID                                                                                                                                                                    |
+| `body`                                                                                                                                                                         | [models.ChangeCustomerBillingEntityRequest](../../sdk/models/change-customer-billing-entity-request.md)                                                                        | :heavy_check_mark:                                                                                                                                                             | Target billing entity                                                                                                                                                          |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[models.ChangeCustomerBillingEntityResponse](../../sdk/models/change-customer-billing-entity-response.md)\>**
+
+### Errors
+
+| Error Type                 | Status Code                | Content Type               |
+| -------------------------- | -------------------------- | -------------------------- |
+| models.ErrorsErrorResponse | 400, 404                   | application/json           |
 | models.ErrorsErrorResponse | 500                        | application/json           |
 | models.SDKError            | 4XX, 5XX                   | \*/\*                      |
 

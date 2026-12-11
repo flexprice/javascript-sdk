@@ -54,7 +54,7 @@ export type UpdateCustomerRequest = {
    */
   billingCurrency?: string | undefined;
   /**
-   * billing_entity_id cannot be changed; sending it is rejected
+   * billing_entity_id cannot be changed here; sending it is rejected. Use POST /customers/{id}/billing-entity
    */
   billingEntityId?: string | undefined;
   /**
