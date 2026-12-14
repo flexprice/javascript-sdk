@@ -12,10 +12,6 @@ import {
   AmortizationMethod$inboundSchema,
 } from "./amortization-method.js";
 import {
-  PerformanceObligationAssociationResponse,
-  PerformanceObligationAssociationResponse$inboundSchema,
-} from "./performance-obligation-association-response.js";
-import {
   PerformanceObligationStatus,
   PerformanceObligationStatus$inboundSchema,
 } from "./performance-obligation-status.js";
@@ -27,13 +23,18 @@ import { SDKValidationError } from "./sdk-validation-error.js";
 import { Status, Status$inboundSchema } from "./status.js";
 
 export type PerformanceObligationResponse = {
+  allocatedAmount?: string | undefined;
   amortizationMethod?: AmortizationMethod | undefined;
-  associations?: Array<PerformanceObligationAssociationResponse> | undefined;
   contractId?: string | undefined;
   createdAt?: Date | undefined;
+  /**
+   * EarnedToDate is the revenue its posted (draft and finalized) journal entries recognized; previews are left out.
+   */
+  earnedToDate?: string | undefined;
   id?: string | undefined;
   name?: string | undefined;
   pobStatus?: PerformanceObligationStatus | undefined;
+  productId?: string | undefined;
   recognitionMethod?: RecognitionMethod | undefined;
   serviceEnd?: Date | undefined;
   serviceStart?: Date | undefined;
@@ -47,15 +48,15 @@ export const PerformanceObligationResponse$inboundSchema: z.ZodMiniType<
   unknown
 > = z.pipe(
   z.object({
+    allocated_amount: types.optional(types.string()),
     amortization_method: types.optional(AmortizationMethod$inboundSchema),
-    associations: types.optional(
-      z.array(PerformanceObligationAssociationResponse$inboundSchema),
-    ),
     contract_id: types.optional(types.string()),
     created_at: types.optional(types.date()),
+    earned_to_date: types.optional(types.string()),
     id: types.optional(types.string()),
     name: types.optional(types.string()),
     pob_status: types.optional(PerformanceObligationStatus$inboundSchema),
+    product_id: types.optional(types.string()),
     recognition_method: types.optional(RecognitionMethod$inboundSchema),
     service_end: types.optional(types.date()),
     service_start: types.optional(types.date()),
@@ -64,10 +65,13 @@ export const PerformanceObligationResponse$inboundSchema: z.ZodMiniType<
   }),
   z.transform((v) => {
     return remap$(v, {
+      "allocated_amount": "allocatedAmount",
       "amortization_method": "amortizationMethod",
       "contract_id": "contractId",
       "created_at": "createdAt",
+      "earned_to_date": "earnedToDate",
       "pob_status": "pobStatus",
+      "product_id": "productId",
       "recognition_method": "recognitionMethod",
       "service_end": "serviceEnd",
       "service_start": "serviceStart",

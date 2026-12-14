@@ -12,6 +12,7 @@ export const ReportCategory = {
   Customers: "customers",
   Credits: "credits",
   Usage: "usage",
+  Payments: "payments",
 } as const;
 export type ReportCategory = OpenEnum<typeof ReportCategory>;
 

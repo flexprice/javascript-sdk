@@ -4,6 +4,31 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { ClosedEnum } from "../../types/enums.js";
+
+/**
+ * Only exports created from this origin
+ */
+export const Origin = {
+  Console: "console",
+  CustomersPage: "customers_page",
+} as const;
+/**
+ * Only exports created from this origin
+ */
+export type Origin = ClosedEnum<typeof Origin>;
+
+/**
+ * Hide exports created from this origin
+ */
+export const ExcludeOrigin = {
+  Console: "console",
+  CustomersPage: "customers_page",
+} as const;
+/**
+ * Hide exports created from this origin
+ */
+export type ExcludeOrigin = ClosedEnum<typeof ExcludeOrigin>;
 
 export type ListScheduledTasksRequest = {
   /**
@@ -30,7 +55,24 @@ export type ListScheduledTasksRequest = {
    * Filter by enabled status
    */
   enabled?: boolean | undefined;
+  /**
+   * Only exports created from this origin
+   */
+  origin?: Origin | undefined;
+  /**
+   * Hide exports created from this origin
+   */
+  excludeOrigin?: ExcludeOrigin | undefined;
 };
+
+/** @internal */
+export const Origin$outboundSchema: z.ZodMiniEnum<typeof Origin> = z.enum(
+  Origin,
+);
+
+/** @internal */
+export const ExcludeOrigin$outboundSchema: z.ZodMiniEnum<typeof ExcludeOrigin> =
+  z.enum(ExcludeOrigin);
 
 /** @internal */
 export type ListScheduledTasksRequest$Outbound = {
@@ -40,6 +82,8 @@ export type ListScheduledTasksRequest$Outbound = {
   entity_type?: string | undefined;
   interval?: string | undefined;
   enabled?: boolean | undefined;
+  origin?: string | undefined;
+  exclude_origin?: string | undefined;
 };
 
 /** @internal */
@@ -54,11 +98,14 @@ export const ListScheduledTasksRequest$outboundSchema: z.ZodMiniType<
     entityType: z.optional(z.string()),
     interval: z.optional(z.string()),
     enabled: z.optional(z.boolean()),
+    origin: z.optional(Origin$outboundSchema),
+    excludeOrigin: z.optional(ExcludeOrigin$outboundSchema),
   }),
   z.transform((v) => {
     return remap$(v, {
       connectionId: "connection_id",
       entityType: "entity_type",
+      excludeOrigin: "exclude_origin",
     });
   }),
 );

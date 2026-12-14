@@ -10,7 +10,6 @@ let value: DeleteEventsResponse = {};
 
 ## Fields
 
-| Field                   | Type                    | Required                | Description             |
-| ----------------------- | ----------------------- | ----------------------- | ----------------------- |
-| `deletedEvents`         | *number*                | :heavy_minus_sign:      | N/A                     |
-| `deletedMeterUsageRows` | *number*                | :heavy_minus_sign:      | N/A                     |
+| Field              | Type               | Required           | Description        |
+| ------------------ | ------------------ | ------------------ | ------------------ |
+| `requestId`        | *string*           | :heavy_minus_sign: | N/A                |

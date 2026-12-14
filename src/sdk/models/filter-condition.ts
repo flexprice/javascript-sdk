@@ -4,12 +4,26 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { DataType, DataType$outboundSchema } from "./data-type.js";
+import { safeParse } from "../../lib/schemas.js";
+import { Result as SafeParseResult } from "../../types/fp.js";
+import * as types from "../../types/primitives.js";
+import {
+  DataType,
+  DataType$inboundSchema,
+  DataType$outboundSchema,
+} from "./data-type.js";
 import {
   FilterOperatorType,
+  FilterOperatorType$inboundSchema,
   FilterOperatorType$outboundSchema,
 } from "./filter-operator-type.js";
-import { Value, Value$Outbound, Value$outboundSchema } from "./value.js";
+import { SDKValidationError } from "./sdk-validation-error.js";
+import {
+  Value,
+  Value$inboundSchema,
+  Value$Outbound,
+  Value$outboundSchema,
+} from "./value.js";
 
 export type FilterCondition = {
   dataType?: DataType | undefined;
@@ -18,6 +32,23 @@ export type FilterCondition = {
   value?: Value | undefined;
 };
 
+/** @internal */
+export const FilterCondition$inboundSchema: z.ZodMiniType<
+  FilterCondition,
+  unknown
+> = z.pipe(
+  z.object({
+    data_type: types.optional(DataType$inboundSchema),
+    field: types.optional(types.string()),
+    operator: types.optional(FilterOperatorType$inboundSchema),
+    value: types.optional(Value$inboundSchema),
+  }),
+  z.transform((v) => {
+    return remap$(v, {
+      "data_type": "dataType",
+    });
+  }),
+);
 /** @internal */
 export type FilterCondition$Outbound = {
   data_type?: string | undefined;
@@ -48,4 +79,13 @@ export function filterConditionToJSON(
   filterCondition: FilterCondition,
 ): string {
   return JSON.stringify(FilterCondition$outboundSchema.parse(filterCondition));
+}
+export function filterConditionFromJSON(
+  jsonString: string,
+): SafeParseResult<FilterCondition, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => FilterCondition$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'FilterCondition' from JSON`,
+  );
 }

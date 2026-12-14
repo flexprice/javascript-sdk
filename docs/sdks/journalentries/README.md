@@ -9,7 +9,7 @@
 
 ## queryJournalEntry
 
-Use when listing journal entries by period, event type, account, customer, contract, performance obligation or source. Returns a paginated list with lines.
+Use when listing journal entries by period, event type, entry status, account, customer, contract, performance obligation or source. Returns a paginated list with lines.
 
 ### Example Usage
 

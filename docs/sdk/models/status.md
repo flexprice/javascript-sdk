@@ -5,7 +5,7 @@
 ```typescript
 import { Status } from "@flexprice/sdk/sdk/models";
 
-let value: Status = "deleted";
+let value: Status = "archived";
 
 // Open enum: unrecognized values are captured as Unrecognized<string>
 ```
@@ -13,5 +13,5 @@ let value: Status = "deleted";
 ## Values
 
 ```typescript
-"published" | "deleted" | "archived" | Unrecognized<string>
+"published" | "deleted" | "archived" | "suppressed" | Unrecognized<string>
 ```

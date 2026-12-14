@@ -7,11 +7,11 @@ import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 
 export const ScheduledTaskInterval = {
-  FifteenMIN: "15MIN",
-  ThirtyMIN: "30MIN",
-  Custom: "custom",
   Hourly: "hourly",
   Daily: "daily",
+  Weekly: "weekly",
+  Monthly: "monthly",
+  Manual: "manual",
 } as const;
 export type ScheduledTaskInterval = OpenEnum<typeof ScheduledTaskInterval>;
 

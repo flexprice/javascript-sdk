@@ -15,6 +15,9 @@ export const ScheduledTaskEntityType = {
   CreditUsage: "credit_usage",
   UsageAnalytics: "usage_analytics",
   RevenueFacts: "revenue_facts",
+  Report: "report",
+  AnalyticsView: "analytics_view",
+  Customers: "customers",
 } as const;
 export type ScheduledTaskEntityType = OpenEnum<typeof ScheduledTaskEntityType>;
 

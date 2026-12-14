@@ -13,5 +13,5 @@ let value: ReportCategory = "customers";
 ## Values
 
 ```typescript
-"billing" | "receivables" | "customers" | "credits" | "usage" | Unrecognized<string>
+"billing" | "receivables" | "customers" | "credits" | "usage" | "payments" | Unrecognized<string>
 ```

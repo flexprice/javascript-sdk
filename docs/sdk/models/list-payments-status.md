@@ -5,11 +5,11 @@
 ```typescript
 import { ListPaymentsStatus } from "@flexprice/sdk/sdk/models";
 
-let value: ListPaymentsStatus = "deleted";
+let value: ListPaymentsStatus = "archived";
 ```
 
 ## Values
 
 ```typescript
-"published" | "deleted" | "archived"
+"published" | "deleted" | "archived" | "suppressed"
 ```

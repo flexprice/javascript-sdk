@@ -30,7 +30,8 @@ import { Result } from "../types/fp.js";
  * Update a scheduled task
  *
  * @remarks
- * Use when pausing or resuming a scheduled task. Only the enabled field can be changed.
+ * Use when pausing, resuming, renaming, rescheduling or changing the email recipients of a scheduled task. Send at least one of enabled, name, schedule or email_config. Email recipients are rejected for hourly exports.
+ * Changing schedule.timezone (an export without a schedule runs in UTC) is rejected once the export has a completed run; create a new export instead. A schedule time that daylight saving skips in its timezone is rejected for daily, weekly and monthly exports.
  */
 export function scheduledTasksUpdateScheduledTask(
   client: FlexpriceCore,

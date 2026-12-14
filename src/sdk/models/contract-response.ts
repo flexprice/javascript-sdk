@@ -12,25 +12,64 @@ import {
   ContractAssociationResponse$inboundSchema,
 } from "./contract-association-response.js";
 import {
+  ContractDocument,
+  ContractDocument$inboundSchema,
+} from "./contract-document.js";
+import {
+  ContractExtractionStatus,
+  ContractExtractionStatus$inboundSchema,
+} from "./contract-extraction-status.js";
+import {
   ContractStatus,
   ContractStatus$inboundSchema,
 } from "./contract-status.js";
 import { SDKValidationError } from "./sdk-validation-error.js";
 import { Status, Status$inboundSchema } from "./status.js";
 
+export type Extraction = {};
+
 export type ContractResponse = {
   associations?: Array<ContractAssociationResponse> | undefined;
   contractStatus?: ContractStatus | undefined;
+  contractValue?: string | undefined;
   createdAt?: Date | undefined;
   currency?: string | undefined;
   customerId?: string | undefined;
+  document?: ContractDocument | undefined;
+  /**
+   * DocumentTitle is the title printed on the contract's main document, as read.
+   */
+  documentTitle?: string | undefined;
   endedAt?: Date | undefined;
+  environmentId?: string | undefined;
+  extraction?: Extraction | undefined;
+  extractionError?: string | undefined;
+  extractionStatus?: ContractExtractionStatus | undefined;
   id?: string | undefined;
+  /**
+   * Name is the contract's name: the reviewer's, else "Customer · Contract type · Start month".
+   */
+  name?: string | undefined;
   status?: Status | undefined;
+  tenantId?: string | undefined;
   termEnd?: Date | undefined;
   termStart?: Date | undefined;
   updatedAt?: Date | undefined;
 };
+
+/** @internal */
+export const Extraction$inboundSchema: z.ZodMiniType<Extraction, unknown> = z
+  .object({});
+
+export function extractionFromJSON(
+  jsonString: string,
+): SafeParseResult<Extraction, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => Extraction$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'Extraction' from JSON`,
+  );
+}
 
 /** @internal */
 export const ContractResponse$inboundSchema: z.ZodMiniType<
@@ -42,12 +81,21 @@ export const ContractResponse$inboundSchema: z.ZodMiniType<
       z.array(ContractAssociationResponse$inboundSchema),
     ),
     contract_status: types.optional(ContractStatus$inboundSchema),
+    contract_value: types.optional(types.string()),
     created_at: types.optional(types.date()),
     currency: types.optional(types.string()),
     customer_id: types.optional(types.string()),
+    document: types.optional(ContractDocument$inboundSchema),
+    document_title: types.optional(types.string()),
     ended_at: types.optional(types.date()),
+    environment_id: types.optional(types.string()),
+    extraction: types.optional(z.lazy(() => Extraction$inboundSchema)),
+    extraction_error: types.optional(types.string()),
+    extraction_status: types.optional(ContractExtractionStatus$inboundSchema),
     id: types.optional(types.string()),
+    name: types.optional(types.string()),
     status: types.optional(Status$inboundSchema),
+    tenant_id: types.optional(types.string()),
     term_end: types.optional(types.date()),
     term_start: types.optional(types.date()),
     updated_at: types.optional(types.date()),
@@ -55,9 +103,15 @@ export const ContractResponse$inboundSchema: z.ZodMiniType<
   z.transform((v) => {
     return remap$(v, {
       "contract_status": "contractStatus",
+      "contract_value": "contractValue",
       "created_at": "createdAt",
       "customer_id": "customerId",
+      "document_title": "documentTitle",
       "ended_at": "endedAt",
+      "environment_id": "environmentId",
+      "extraction_error": "extractionError",
+      "extraction_status": "extractionStatus",
+      "tenant_id": "tenantId",
       "term_end": "termEnd",
       "term_start": "termStart",
       "updated_at": "updatedAt",

@@ -30,7 +30,8 @@ import { Result } from "../types/fp.js";
  * List scheduled tasks
  *
  * @remarks
- * Use when listing or managing scheduled tasks in an admin UI. Returns a list; supports filtering by status, type, and pagination.
+ * Use when listing or managing scheduled tasks in an admin UI. Returns all exports, including those without a connection; supports filtering and pagination.
+ * report and analytics_view rows omit source_config when the caller lacks analytics read access.
  */
 export function scheduledTasksListScheduledTasks(
   client: FlexpriceCore,
@@ -99,9 +100,11 @@ async function $do(
     "connection_id": payload?.connection_id,
     "enabled": payload?.enabled,
     "entity_type": payload?.entity_type,
+    "exclude_origin": payload?.exclude_origin,
     "interval": payload?.interval,
     "limit": payload?.limit,
     "offset": payload?.offset,
+    "origin": payload?.origin,
   });
 
   const headers = new Headers(compactMap({

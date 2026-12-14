@@ -18,6 +18,14 @@ import { SDKValidationError } from "./sdk-validation-error.js";
 
 export type RollforwardResponse = {
   /**
+   * every currency with entries, most entries first
+   */
+  currencies?: Array<string> | undefined;
+  /**
+   * the currency reported
+   */
+  currency?: string | undefined;
+  /**
    * per period, account and group; empty without group_by
    */
   items?: Array<RollforwardRow> | undefined;
@@ -33,6 +41,8 @@ export const RollforwardResponse$inboundSchema: z.ZodMiniType<
   RollforwardResponse,
   unknown
 > = z.object({
+  currencies: types.optional(z.array(types.string())),
+  currency: types.optional(types.string()),
   items: types.optional(z.array(RollforwardRow$inboundSchema)),
   pagination: types.optional(PaginationResponse$inboundSchema),
   totals: types.optional(z.array(RollforwardRow$inboundSchema)),

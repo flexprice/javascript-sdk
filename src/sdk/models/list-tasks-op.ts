@@ -24,6 +24,7 @@ export const ListTasksStatus = {
   Published: "published",
   Deleted: "deleted",
   Archived: "archived",
+  Suppressed: "suppressed",
 } as const;
 export type ListTasksStatus = ClosedEnum<typeof ListTasksStatus>;
 

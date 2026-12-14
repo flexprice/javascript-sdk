@@ -31,6 +31,7 @@ import { Result } from "../types/fp.js";
  *
  * @remarks
  * Use when you need to load a single scheduled task (e.g. to show details in a UI or check its configuration).
+ * report and analytics_view exports need analytics read access; without it this returns 403.
  */
 export function scheduledTasksGetScheduledTask(
   client: FlexpriceCore,
@@ -168,7 +169,7 @@ async function $do(
     | SDKValidationError
   >(
     M.json(200, models.ScheduledTaskResponse$inboundSchema),
-    M.jsonErr([400, 404], models.ErrorsErrorResponse$inboundSchema),
+    M.jsonErr([400, 403, 404], models.ErrorsErrorResponse$inboundSchema),
     M.jsonErr(500, models.ErrorsErrorResponse$inboundSchema),
     M.fail("4XX"),
     M.fail("5XX"),

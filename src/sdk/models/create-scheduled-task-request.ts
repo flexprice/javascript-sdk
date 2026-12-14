@@ -5,6 +5,27 @@
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../../lib/primitives.js";
 import {
+  ExportEmailConfig,
+  ExportEmailConfig$Outbound,
+  ExportEmailConfig$outboundSchema,
+} from "./export-email-config.js";
+import { ExportOrigin, ExportOrigin$outboundSchema } from "./export-origin.js";
+import {
+  ExportRunWindow,
+  ExportRunWindow$Outbound,
+  ExportRunWindow$outboundSchema,
+} from "./export-run-window.js";
+import {
+  ExportSchedule,
+  ExportSchedule$Outbound,
+  ExportSchedule$outboundSchema,
+} from "./export-schedule.js";
+import {
+  ExportSourceConfig,
+  ExportSourceConfig$Outbound,
+  ExportSourceConfig$outboundSchema,
+} from "./export-source-config.js";
+import {
   S3JobConfig,
   S3JobConfig$Outbound,
   S3JobConfig$outboundSchema,
@@ -19,20 +40,37 @@ import {
 } from "./scheduled-task-interval.js";
 
 export type CreateScheduledTaskRequest = {
-  connectionId: string;
+  connectionId?: string | undefined;
+  emailConfig?: ExportEmailConfig | undefined;
   enabled?: boolean | undefined;
   entityType: ScheduledTaskEntityType;
   interval: ScheduledTaskInterval;
-  jobConfig: S3JobConfig;
+  jobConfig?: S3JobConfig | undefined;
+  name?: string | undefined;
+  origin?: ExportOrigin | undefined;
+  /**
+   * Manual exports only; starts a run right after creation.
+   */
+  runNow?: boolean | undefined;
+  runWindow?: ExportRunWindow | undefined;
+  schedule?: ExportSchedule | undefined;
+  sourceConfig?: ExportSourceConfig | undefined;
 };
 
 /** @internal */
 export type CreateScheduledTaskRequest$Outbound = {
-  connection_id: string;
+  connection_id?: string | undefined;
+  email_config?: ExportEmailConfig$Outbound | undefined;
   enabled?: boolean | undefined;
   entity_type: string;
   interval: string;
-  job_config: S3JobConfig$Outbound;
+  job_config?: S3JobConfig$Outbound | undefined;
+  name?: string | undefined;
+  origin?: string | undefined;
+  run_now?: boolean | undefined;
+  run_window?: ExportRunWindow$Outbound | undefined;
+  schedule?: ExportSchedule$Outbound | undefined;
+  source_config?: ExportSourceConfig$Outbound | undefined;
 };
 
 /** @internal */
@@ -41,17 +79,28 @@ export const CreateScheduledTaskRequest$outboundSchema: z.ZodMiniType<
   CreateScheduledTaskRequest
 > = z.pipe(
   z.object({
-    connectionId: z.string(),
+    connectionId: z.optional(z.string()),
+    emailConfig: z.optional(ExportEmailConfig$outboundSchema),
     enabled: z.optional(z.boolean()),
     entityType: ScheduledTaskEntityType$outboundSchema,
     interval: ScheduledTaskInterval$outboundSchema,
-    jobConfig: S3JobConfig$outboundSchema,
+    jobConfig: z.optional(S3JobConfig$outboundSchema),
+    name: z.optional(z.string()),
+    origin: z.optional(ExportOrigin$outboundSchema),
+    runNow: z.optional(z.boolean()),
+    runWindow: z.optional(ExportRunWindow$outboundSchema),
+    schedule: z.optional(ExportSchedule$outboundSchema),
+    sourceConfig: z.optional(ExportSourceConfig$outboundSchema),
   }),
   z.transform((v) => {
     return remap$(v, {
       connectionId: "connection_id",
+      emailConfig: "email_config",
       entityType: "entity_type",
       jobConfig: "job_config",
+      runNow: "run_now",
+      runWindow: "run_window",
+      sourceConfig: "source_config",
     });
   }),
 );

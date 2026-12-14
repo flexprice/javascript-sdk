@@ -4,24 +4,35 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { ClosedEnum } from "../../types/enums.js";
+import { safeParse } from "../../lib/schemas.js";
+import * as openEnums from "../../types/enums.js";
+import { OpenEnum } from "../../types/enums.js";
+import { Result as SafeParseResult } from "../../types/fp.js";
+import * as types from "../../types/primitives.js";
 import {
   FilterCondition,
+  FilterCondition$inboundSchema,
   FilterCondition$Outbound,
   FilterCondition$outboundSchema,
 } from "./filter-condition.js";
+import { SDKValidationError } from "./sdk-validation-error.js";
 import {
   SortCondition,
+  SortCondition$inboundSchema,
   SortCondition$Outbound,
   SortCondition$outboundSchema,
 } from "./sort-condition.js";
-import { Status, Status$outboundSchema } from "./status.js";
+import {
+  Status,
+  Status$inboundSchema,
+  Status$outboundSchema,
+} from "./status.js";
 
 export const CustomerFilterOrder = {
   Asc: "asc",
   Desc: "desc",
 } as const;
-export type CustomerFilterOrder = ClosedEnum<typeof CustomerFilterOrder>;
+export type CustomerFilterOrder = OpenEnum<typeof CustomerFilterOrder>;
 
 export type CustomerFilter = {
   /**
@@ -45,10 +56,49 @@ export type CustomerFilter = {
 };
 
 /** @internal */
-export const CustomerFilterOrder$outboundSchema: z.ZodMiniEnum<
-  typeof CustomerFilterOrder
-> = z.enum(CustomerFilterOrder);
+export const CustomerFilterOrder$inboundSchema: z.ZodMiniType<
+  CustomerFilterOrder,
+  unknown
+> = openEnums.inboundSchema(CustomerFilterOrder);
+/** @internal */
+export const CustomerFilterOrder$outboundSchema: z.ZodMiniType<
+  string,
+  CustomerFilterOrder
+> = openEnums.outboundSchema(CustomerFilterOrder);
 
+/** @internal */
+export const CustomerFilter$inboundSchema: z.ZodMiniType<
+  CustomerFilter,
+  unknown
+> = z.pipe(
+  z.object({
+    billing_entity_id: types.optional(types.string()),
+    customer_ids: types.optional(z.array(types.string())),
+    email: types.optional(types.string()),
+    end_time: types.optional(types.date()),
+    expand: types.optional(types.string()),
+    external_id: types.optional(types.string()),
+    external_ids: types.optional(z.array(types.string())),
+    filters: types.optional(z.array(FilterCondition$inboundSchema)),
+    limit: types.optional(types.number()),
+    metadata: types.optional(z.record(z.string(), types.string())),
+    offset: types.optional(types.number()),
+    order: types.optional(CustomerFilterOrder$inboundSchema),
+    sort: types.optional(z.array(SortCondition$inboundSchema)),
+    start_time: types.optional(types.date()),
+    status: types.optional(Status$inboundSchema),
+  }),
+  z.transform((v) => {
+    return remap$(v, {
+      "billing_entity_id": "billingEntityId",
+      "customer_ids": "customerIds",
+      "end_time": "endTime",
+      "external_id": "externalId",
+      "external_ids": "externalIds",
+      "start_time": "startTime",
+    });
+  }),
+);
 /** @internal */
 export type CustomerFilter$Outbound = {
   billing_entity_id?: string | undefined;
@@ -104,4 +154,13 @@ export const CustomerFilter$outboundSchema: z.ZodMiniType<
 
 export function customerFilterToJSON(customerFilter: CustomerFilter): string {
   return JSON.stringify(CustomerFilter$outboundSchema.parse(customerFilter));
+}
+export function customerFilterFromJSON(
+  jsonString: string,
+): SafeParseResult<CustomerFilter, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CustomerFilter$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CustomerFilter' from JSON`,
+  );
 }

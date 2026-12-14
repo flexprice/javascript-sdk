@@ -10,6 +10,7 @@ export const Status = {
   Published: "published",
   Deleted: "deleted",
   Archived: "archived",
+  Suppressed: "suppressed",
 } as const;
 export type Status = OpenEnum<typeof Status>;
 

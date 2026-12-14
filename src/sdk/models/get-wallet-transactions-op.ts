@@ -18,6 +18,7 @@ export const GetWalletTransactionsStatus = {
   Published: "published",
   Deleted: "deleted",
   Archived: "archived",
+  Suppressed: "suppressed",
 } as const;
 export type GetWalletTransactionsStatus = ClosedEnum<
   typeof GetWalletTransactionsStatus

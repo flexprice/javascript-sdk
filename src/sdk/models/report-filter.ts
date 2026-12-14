@@ -5,20 +5,22 @@
 import * as z from "zod/v4-mini";
 import { ClosedEnum } from "../../types/enums.js";
 
-export const Op = {
+export const ReportFilterOp = {
   Eq: "eq",
   In: "in",
 } as const;
-export type Op = ClosedEnum<typeof Op>;
+export type ReportFilterOp = ClosedEnum<typeof ReportFilterOp>;
 
 export type ReportFilter = {
   field?: string | undefined;
-  op?: Op | undefined;
+  op?: ReportFilterOp | undefined;
   value?: Array<string> | undefined;
 };
 
 /** @internal */
-export const Op$outboundSchema: z.ZodMiniEnum<typeof Op> = z.enum(Op);
+export const ReportFilterOp$outboundSchema: z.ZodMiniEnum<
+  typeof ReportFilterOp
+> = z.enum(ReportFilterOp);
 
 /** @internal */
 export type ReportFilter$Outbound = {
@@ -33,7 +35,7 @@ export const ReportFilter$outboundSchema: z.ZodMiniType<
   ReportFilter
 > = z.object({
   field: z.optional(z.string()),
-  op: z.optional(Op$outboundSchema),
+  op: z.optional(ReportFilterOp$outboundSchema),
   value: z.optional(z.array(z.string())),
 });
 

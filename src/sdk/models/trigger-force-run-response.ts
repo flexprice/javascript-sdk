@@ -16,6 +16,9 @@ export type TriggerForceRunResponse = {
    * "custom" or "automatic"
    */
   mode?: string | undefined;
+  /**
+   * Omitted when the run computes its own window.
+   */
   startTime?: Date | undefined;
   workflowId?: string | undefined;
 };

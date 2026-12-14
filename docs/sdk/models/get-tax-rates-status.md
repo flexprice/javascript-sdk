@@ -11,5 +11,5 @@ let value: GetTaxRatesStatus = "archived";
 ## Values
 
 ```typescript
-"published" | "deleted" | "archived"
+"published" | "deleted" | "archived" | "suppressed"
 ```

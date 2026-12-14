@@ -9,6 +9,7 @@ import { subscriptionsCancelSubscription } from "../funcs/subscriptions-cancel-s
 import { subscriptionsCreateSubscriptionLineItem } from "../funcs/subscriptions-create-subscription-line-item.js";
 import { subscriptionsCreateSubscription } from "../funcs/subscriptions-create-subscription.js";
 import { subscriptionsDeleteSubscriptionLineItem } from "../funcs/subscriptions-delete-subscription-line-item.js";
+import { subscriptionsDraftAndComputeSubscription } from "../funcs/subscriptions-draft-and-compute-subscription.js";
 import { subscriptionsExecuteSubscriptionChange } from "../funcs/subscriptions-execute-subscription-change.js";
 import { subscriptionsExecuteSubscriptionModify } from "../funcs/subscriptions-execute-subscription-modify.js";
 import { subscriptionsExecuteSubscriptionPlanChangeV2 } from "../funcs/subscriptions-execute-subscription-plan-change-v2.js";
@@ -232,6 +233,24 @@ export class Subscriptions extends ClientSDK {
     return unwrapAsync(subscriptionsQuerySubscription(
       this,
       request,
+      options,
+    ));
+  }
+
+  /**
+   * Draft and compute subscription invoice
+   *
+   * @remarks
+   * Use when a subscription's invoice for its current billing period should be created and computed now, without waiting for the period-end run. Starts an asynchronous workflow that creates the draft invoice for the current period (idempotent: calling it again does not create a second draft for the same period) and then computes it. The invoice is not finalized and no payment is attempted.
+   * The response is 202 with workflow_id, run_id and message, not the invoice: it confirms only that the workflow started. Look the invoice up afterwards by subscription to see the result.
+   */
+  async draftAndComputeSubscription(
+    subscriptionId: string,
+    options?: RequestOptions,
+  ): Promise<models.TriggerSubscriptionWorkflowResponse> {
+    return unwrapAsync(subscriptionsDraftAndComputeSubscription(
+      this,
+      subscriptionId,
       options,
     ));
   }

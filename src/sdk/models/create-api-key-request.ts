@@ -7,6 +7,7 @@ import { remap as remap$ } from "../../lib/primitives.js";
 import { SecretType, SecretType$outboundSchema } from "./secret-type.js";
 
 export type CreateAPIKeyRequest = {
+  allowedCidrs?: Array<string> | undefined;
   expiresAt?: Date | undefined;
   name: string;
   serviceAccountId?: string | undefined;
@@ -15,6 +16,7 @@ export type CreateAPIKeyRequest = {
 
 /** @internal */
 export type CreateAPIKeyRequest$Outbound = {
+  allowed_cidrs?: Array<string> | undefined;
   expires_at?: string | undefined;
   name: string;
   service_account_id?: string | undefined;
@@ -27,6 +29,7 @@ export const CreateAPIKeyRequest$outboundSchema: z.ZodMiniType<
   CreateAPIKeyRequest
 > = z.pipe(
   z.object({
+    allowedCidrs: z.optional(z.array(z.string())),
     expiresAt: z.optional(z.pipe(z.date(), z.transform(v => v.toISOString()))),
     name: z.string(),
     serviceAccountId: z.optional(z.string()),
@@ -34,6 +37,7 @@ export const CreateAPIKeyRequest$outboundSchema: z.ZodMiniType<
   }),
   z.transform((v) => {
     return remap$(v, {
+      allowedCidrs: "allowed_cidrs",
       expiresAt: "expires_at",
       serviceAccountId: "service_account_id",
     });

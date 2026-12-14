@@ -8,6 +8,10 @@ import { safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import {
+  JournalEntryStatus,
+  JournalEntryStatus$inboundSchema,
+} from "./journal-entry-status.js";
+import {
   JournalEventType,
   JournalEventType$inboundSchema,
 } from "./journal-event-type.js";
@@ -28,6 +32,7 @@ export type JournalEntryResponse = {
   createdAt?: Date | undefined;
   currency?: string | undefined;
   customerId?: string | undefined;
+  entryStatus?: JournalEntryStatus | undefined;
   eventType?: JournalEventType | undefined;
   id?: string | undefined;
   lines?: Array<JournalLineResponse> | undefined;
@@ -48,6 +53,7 @@ export const JournalEntryResponse$inboundSchema: z.ZodMiniType<
     created_at: types.optional(types.date()),
     currency: types.optional(types.string()),
     customer_id: types.optional(types.string()),
+    entry_status: types.optional(JournalEntryStatus$inboundSchema),
     event_type: types.optional(JournalEventType$inboundSchema),
     id: types.optional(types.string()),
     lines: types.optional(z.array(JournalLineResponse$inboundSchema)),
@@ -62,6 +68,7 @@ export const JournalEntryResponse$inboundSchema: z.ZodMiniType<
       "contract_id": "contractId",
       "created_at": "createdAt",
       "customer_id": "customerId",
+      "entry_status": "entryStatus",
       "event_type": "eventType",
       "reversal_of": "reversalOf",
       "source_entity_id": "sourceEntityId",

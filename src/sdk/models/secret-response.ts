@@ -17,6 +17,7 @@ import { Status, Status$inboundSchema } from "./status.js";
 import { UserType, UserType$inboundSchema } from "./user-type.js";
 
 export type SecretResponse = {
+  allowedCidrs?: Array<string> | undefined;
   createdAt?: Date | undefined;
   displayId?: string | undefined;
   expiresAt?: Date | undefined;
@@ -48,6 +49,7 @@ export const SecretResponse$inboundSchema: z.ZodMiniType<
   unknown
 > = z.pipe(
   z.object({
+    allowed_cidrs: types.optional(z.array(types.string())),
     created_at: types.optional(types.date()),
     display_id: types.optional(types.string()),
     expires_at: types.optional(types.date()),
@@ -65,6 +67,7 @@ export const SecretResponse$inboundSchema: z.ZodMiniType<
   }),
   z.transform((v) => {
     return remap$(v, {
+      "allowed_cidrs": "allowedCidrs",
       "created_at": "createdAt",
       "display_id": "displayId",
       "expires_at": "expiresAt",

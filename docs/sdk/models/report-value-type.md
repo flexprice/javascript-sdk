@@ -5,7 +5,7 @@
 ```typescript
 import { ReportValueType } from "@flexprice/sdk/sdk/models";
 
-let value: ReportValueType = "count";
+let value: ReportValueType = "days";
 
 // Open enum: unrecognized values are captured as Unrecognized<string>
 ```
@@ -13,5 +13,5 @@ let value: ReportValueType = "count";
 ## Values
 
 ```typescript
-"money" | "count" | "days" | Unrecognized<string>
+"money" | "count" | "days" | "percent" | Unrecognized<string>
 ```

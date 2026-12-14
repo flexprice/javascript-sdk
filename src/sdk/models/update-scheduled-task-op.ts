@@ -15,7 +15,7 @@ export type UpdateScheduledTaskRequestRequest = {
    */
   id: string;
   /**
-   * Update request (enabled: true/false to pause/resume)
+   * Update request (enabled, name, schedule)
    */
   body: UpdateScheduledTaskRequest;
 };

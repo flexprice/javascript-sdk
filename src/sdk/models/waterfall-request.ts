@@ -15,7 +15,10 @@ export type WaterfallRequest = {
    */
   asOf?: string | undefined;
   contractIds?: Array<string> | undefined;
-  currency: string;
+  /**
+   * defaults to the currency with the most entries
+   */
+  currency?: string | undefined;
   customerIds?: Array<string> | undefined;
   /**
    * month-end deferred and unbilled balances
@@ -30,19 +33,23 @@ export type WaterfallRequest = {
   /**
    * YYYY-MM, at most 36 months from period_start
    */
-  periodEnd: Date;
+  periodEnd: string;
   /**
    * YYYY-MM
    */
-  periodStart: Date;
+  periodStart: string;
   pobIds?: Array<string> | undefined;
+  /**
+   * SubscriptionIDs keeps what the subscriptions' invoices and credit notes posted; contract revenue is not by subscription.
+   */
+  subscriptionIds?: Array<string> | undefined;
 };
 
 /** @internal */
 export type WaterfallRequest$Outbound = {
   as_of?: string | undefined;
   contract_ids?: Array<string> | undefined;
-  currency: string;
+  currency?: string | undefined;
   customer_ids?: Array<string> | undefined;
   details?: boolean | undefined;
   group_by?: string | undefined;
@@ -51,6 +58,7 @@ export type WaterfallRequest$Outbound = {
   period_end: string;
   period_start: string;
   pob_ids?: Array<string> | undefined;
+  subscription_ids?: Array<string> | undefined;
 };
 
 /** @internal */
@@ -61,15 +69,16 @@ export const WaterfallRequest$outboundSchema: z.ZodMiniType<
   z.object({
     asOf: z.optional(z.string()),
     contractIds: z.optional(z.array(z.string())),
-    currency: z.string(),
+    currency: z.optional(z.string()),
     customerIds: z.optional(z.array(z.string())),
     details: z.optional(z.boolean()),
     groupBy: z.optional(RevenueReportGroupBy$outboundSchema),
     limit: z.optional(z.int()),
     offset: z.optional(z.int()),
-    periodEnd: z.pipe(z.date(), z.transform(v => v.toISOString())),
-    periodStart: z.pipe(z.date(), z.transform(v => v.toISOString())),
+    periodEnd: z.string(),
+    periodStart: z.string(),
     pobIds: z.optional(z.array(z.string())),
+    subscriptionIds: z.optional(z.array(z.string())),
   }),
   z.transform((v) => {
     return remap$(v, {
@@ -80,6 +89,7 @@ export const WaterfallRequest$outboundSchema: z.ZodMiniType<
       periodEnd: "period_end",
       periodStart: "period_start",
       pobIds: "pob_ids",
+      subscriptionIds: "subscription_ids",
     });
   }),
 );

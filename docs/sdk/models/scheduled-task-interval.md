@@ -5,7 +5,7 @@
 ```typescript
 import { ScheduledTaskInterval } from "@flexprice/sdk/sdk/models";
 
-let value: ScheduledTaskInterval = "15MIN";
+let value: ScheduledTaskInterval = "hourly";
 
 // Open enum: unrecognized values are captured as Unrecognized<string>
 ```
@@ -13,5 +13,5 @@ let value: ScheduledTaskInterval = "15MIN";
 ## Values
 
 ```typescript
-"15MIN" | "30MIN" | "custom" | "hourly" | "daily" | Unrecognized<string>
+"hourly" | "daily" | "weekly" | "monthly" | "manual" | Unrecognized<string>
 ```

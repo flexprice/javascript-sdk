@@ -3,6 +3,7 @@
  */
 
 import { invoicesAttemptInvoicePayment } from "../funcs/invoices-attempt-invoice-payment.js";
+import { invoicesComputeInvoice } from "../funcs/invoices-compute-invoice.js";
 import { invoicesCreateInvoice } from "../funcs/invoices-create-invoice.js";
 import { invoicesExecuteInvoiceModify } from "../funcs/invoices-execute-invoice-modify.js";
 import { invoicesFinalizeInvoice } from "../funcs/invoices-finalize-invoice.js";
@@ -166,6 +167,26 @@ export class Invoices extends ClientSDK {
     return unwrapAsync(invoicesTriggerInvoiceCommsWebhook(
       this,
       id,
+      options,
+    ));
+  }
+
+  /**
+   * Compute invoice
+   *
+   * @remarks
+   * Use when a draft or skipped invoice needs its line items, discounts and totals brought up to date (e.g. after usage or subscription changes, before finalizing). Only draft or skipped invoices can be computed; any other status returns a validation error. Only subscription invoices are recomputed from current usage and prices: a one-off or credit invoice keeps its existing line items and amounts, and the compute still reports success. The invoice is not finalized and no payment is attempted. When a renewal invoice ends up skipped, the compute also tries to release the new period's held credit grants. This is best effort: if the release fails, the error is logged, the compute still succeeds and the grants can stay pending, so a successful compute does not confirm that they were applied.
+   * By default the compute runs asynchronously: the response is 202 with workflow_id, run_id and message, and it confirms only that the workflow started, so fetch the invoice afterwards to see the result. Pass sync=true to compute within the request and get 200 with the invoice and a skipped flag.
+   */
+  async computeInvoice(
+    id: string,
+    sync?: boolean | undefined,
+    options?: RequestOptions,
+  ): Promise<models.ComputeInvoiceResponseResponse> {
+    return unwrapAsync(invoicesComputeInvoice(
+      this,
+      id,
+      sync,
       options,
     ));
   }

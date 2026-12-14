@@ -3,7 +3,8 @@
  */
 
 import * as z from "zod/v4-mini";
-import { ClosedEnum } from "../../types/enums.js";
+import * as openEnums from "../../types/enums.js";
+import { OpenEnum } from "../../types/enums.js";
 
 export const DataType = {
   String: "string",
@@ -11,9 +12,11 @@ export const DataType = {
   Date: "date",
   Array: "array",
 } as const;
-export type DataType = ClosedEnum<typeof DataType>;
+export type DataType = OpenEnum<typeof DataType>;
 
 /** @internal */
-export const DataType$outboundSchema: z.ZodMiniEnum<typeof DataType> = z.enum(
-  DataType,
-);
+export const DataType$inboundSchema: z.ZodMiniType<DataType, unknown> =
+  openEnums.inboundSchema(DataType);
+/** @internal */
+export const DataType$outboundSchema: z.ZodMiniType<string, DataType> =
+  openEnums.outboundSchema(DataType);

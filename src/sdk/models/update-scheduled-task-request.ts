@@ -3,23 +3,50 @@
  */
 
 import * as z from "zod/v4-mini";
+import { remap as remap$ } from "../../lib/primitives.js";
+import {
+  ExportEmailConfig,
+  ExportEmailConfig$Outbound,
+  ExportEmailConfig$outboundSchema,
+} from "./export-email-config.js";
+import {
+  ExportSchedule,
+  ExportSchedule$Outbound,
+  ExportSchedule$outboundSchema,
+} from "./export-schedule.js";
 
 export type UpdateScheduledTaskRequest = {
-  enabled: boolean;
+  emailConfig?: ExportEmailConfig | undefined;
+  enabled?: boolean | undefined;
+  name?: string | undefined;
+  schedule?: ExportSchedule | undefined;
 };
 
 /** @internal */
 export type UpdateScheduledTaskRequest$Outbound = {
-  enabled: boolean;
+  email_config?: ExportEmailConfig$Outbound | undefined;
+  enabled?: boolean | undefined;
+  name?: string | undefined;
+  schedule?: ExportSchedule$Outbound | undefined;
 };
 
 /** @internal */
 export const UpdateScheduledTaskRequest$outboundSchema: z.ZodMiniType<
   UpdateScheduledTaskRequest$Outbound,
   UpdateScheduledTaskRequest
-> = z.object({
-  enabled: z.boolean(),
-});
+> = z.pipe(
+  z.object({
+    emailConfig: z.optional(ExportEmailConfig$outboundSchema),
+    enabled: z.optional(z.boolean()),
+    name: z.optional(z.string()),
+    schedule: z.optional(ExportSchedule$outboundSchema),
+  }),
+  z.transform((v) => {
+    return remap$(v, {
+      emailConfig: "email_config",
+    });
+  }),
+);
 
 export function updateScheduledTaskRequestToJSON(
   updateScheduledTaskRequest: UpdateScheduledTaskRequest,

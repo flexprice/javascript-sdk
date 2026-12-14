@@ -23,6 +23,7 @@ export const GetTaxRatesStatus = {
   Published: "published",
   Deleted: "deleted",
   Archived: "archived",
+  Suppressed: "suppressed",
 } as const;
 export type GetTaxRatesStatus = ClosedEnum<typeof GetTaxRatesStatus>;
 

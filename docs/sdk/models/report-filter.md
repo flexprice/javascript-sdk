@@ -10,8 +10,8 @@ let value: ReportFilter = {};
 
 ## Fields
 
-| Field                               | Type                                | Required                            | Description                         |
-| ----------------------------------- | ----------------------------------- | ----------------------------------- | ----------------------------------- |
-| `field`                             | *string*                            | :heavy_minus_sign:                  | N/A                                 |
-| `op`                                | [models.Op](../../sdk/models/op.md) | :heavy_minus_sign:                  | N/A                                 |
-| `value`                             | *string*[]                          | :heavy_minus_sign:                  | N/A                                 |
+| Field                                                         | Type                                                          | Required                                                      | Description                                                   |
+| ------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------- |
+| `field`                                                       | *string*                                                      | :heavy_minus_sign:                                            | N/A                                                           |
+| `op`                                                          | [models.ReportFilterOp](../../sdk/models/report-filter-op.md) | :heavy_minus_sign:                                            | N/A                                                           |
+| `value`                                                       | *string*[]                                                    | :heavy_minus_sign:                                            | N/A                                                           |
