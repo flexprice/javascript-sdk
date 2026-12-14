@@ -23,13 +23,21 @@ import { SDKValidationError } from "./sdk-validation-error.js";
 
 export type EventDeletionStatusResponse = {
   completedAt?: Date | undefined;
+  createdAt?: Date | undefined;
+  createdBy?: string | undefined;
   deletedEvents?: number | null | undefined;
   deletedMeterUsageRows?: number | null | undefined;
+  eventIdsCount?: number | undefined;
+  externalCustomerIds?: Array<string> | undefined;
   failedAt?: Date | undefined;
   failureReason?: string | undefined;
+  featureIds?: Array<string> | undefined;
   lastError?: string | undefined;
+  periodEnd?: Date | undefined;
+  periodStart?: Date | undefined;
   recheck?: EventDeletionRecheck | undefined;
   requestId?: string | undefined;
+  skipPayload?: boolean | undefined;
   startedAt?: Date | undefined;
   status?: EventDeletionStatus | undefined;
   step?: EventDeletionStep | undefined;
@@ -42,13 +50,21 @@ export const EventDeletionStatusResponse$inboundSchema: z.ZodMiniType<
 > = z.pipe(
   z.object({
     completed_at: types.optional(types.date()),
+    created_at: types.optional(types.date()),
+    created_by: types.optional(types.string()),
     deleted_events: z.optional(z.nullable(types.number())),
     deleted_meter_usage_rows: z.optional(z.nullable(types.number())),
+    event_ids_count: types.optional(types.number()),
+    external_customer_ids: types.optional(z.array(types.string())),
     failed_at: types.optional(types.date()),
     failure_reason: types.optional(types.string()),
+    feature_ids: types.optional(z.array(types.string())),
     last_error: types.optional(types.string()),
+    period_end: types.optional(types.date()),
+    period_start: types.optional(types.date()),
     recheck: types.optional(EventDeletionRecheck$inboundSchema),
     request_id: types.optional(types.string()),
+    skip_payload: types.optional(types.boolean()),
     started_at: types.optional(types.date()),
     status: types.optional(EventDeletionStatus$inboundSchema),
     step: types.optional(EventDeletionStep$inboundSchema),
@@ -56,12 +72,20 @@ export const EventDeletionStatusResponse$inboundSchema: z.ZodMiniType<
   z.transform((v) => {
     return remap$(v, {
       "completed_at": "completedAt",
+      "created_at": "createdAt",
+      "created_by": "createdBy",
       "deleted_events": "deletedEvents",
       "deleted_meter_usage_rows": "deletedMeterUsageRows",
+      "event_ids_count": "eventIdsCount",
+      "external_customer_ids": "externalCustomerIds",
       "failed_at": "failedAt",
       "failure_reason": "failureReason",
+      "feature_ids": "featureIds",
       "last_error": "lastError",
+      "period_end": "periodEnd",
+      "period_start": "periodStart",
       "request_id": "requestId",
+      "skip_payload": "skipPayload",
       "started_at": "startedAt",
     });
   }),

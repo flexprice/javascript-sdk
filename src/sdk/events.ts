@@ -10,6 +10,7 @@ import { eventsGetUsageByMeter } from "../funcs/events-get-usage-by-meter.js";
 import { eventsGetUsageStatistics } from "../funcs/events-get-usage-statistics.js";
 import { eventsIngestEvent } from "../funcs/events-ingest-event.js";
 import { eventsIngestEventsBulk } from "../funcs/events-ingest-events-bulk.js";
+import { eventsListEventDeletions } from "../funcs/events-list-event-deletions.js";
 import { eventsListRawEvents } from "../funcs/events-list-raw-events.js";
 import { eventsRetryEventDeletion } from "../funcs/events-retry-event-deletion.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
@@ -67,6 +68,23 @@ export class Events extends ClientSDK {
     options?: RequestOptions,
   ): Promise<{ [k: string]: string }> {
     return unwrapAsync(eventsIngestEventsBulk(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List event deletions
+   *
+   * @remarks
+   * Lists event deletion requests of the current environment, newest first, one item per request. A bulk request across several customers is one item.
+   */
+  async listEventDeletions(
+    request?: models.ListEventDeletionsRequest | undefined,
+    options?: RequestOptions,
+  ): Promise<models.ListResponseDtoEventDeletionStatusResponse> {
+    return unwrapAsync(eventsListEventDeletions(
       this,
       request,
       options,
