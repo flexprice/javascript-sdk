@@ -21,6 +21,10 @@ export const ListPaymentsStatus = {
 export type ListPaymentsStatus = ClosedEnum<typeof ListPaymentsStatus>;
 
 export type ListPaymentsRequest = {
+  /**
+   * BankTransactionID keeps the payments a confirmed bank statement line wrote.
+   */
+  bankTransactionId?: string | undefined;
   currency?: string | undefined;
   destinationId?: string | undefined;
   destinationIds?: Array<string> | undefined;
@@ -60,6 +64,7 @@ export const ListPaymentsStatus$outboundSchema: z.ZodMiniEnum<
 
 /** @internal */
 export type ListPaymentsRequest$Outbound = {
+  bank_transaction_id?: string | undefined;
   currency?: string | undefined;
   destination_id?: string | undefined;
   destination_ids?: Array<string> | undefined;
@@ -87,6 +92,7 @@ export const ListPaymentsRequest$outboundSchema: z.ZodMiniType<
   ListPaymentsRequest
 > = z.pipe(
   z.object({
+    bankTransactionId: z.optional(z.string()),
     currency: z.optional(z.string()),
     destinationId: z.optional(z.string()),
     destinationIds: z.optional(z.array(z.string())),
@@ -109,6 +115,7 @@ export const ListPaymentsRequest$outboundSchema: z.ZodMiniType<
   }),
   z.transform((v) => {
     return remap$(v, {
+      bankTransactionId: "bank_transaction_id",
       destinationId: "destination_id",
       destinationIds: "destination_ids",
       destinationType: "destination_type",

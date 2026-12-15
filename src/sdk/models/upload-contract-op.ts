@@ -5,7 +5,7 @@
 import * as z from "zod/v4-mini";
 import { blobLikeSchema } from "../../types/blobs.js";
 
-export type FileT = {
+export type UploadContractFile = {
   fileName: string;
   content: ReadableStream<Uint8Array> | Blob | ArrayBuffer | Uint8Array;
 };
@@ -14,34 +14,40 @@ export type UploadContractRequest = {
   /**
    * Contract file (PDF, PNG or JPG, up to 20 MB)
    */
-  file: FileT | Blob;
+  file: UploadContractFile | Blob;
 };
 
 /** @internal */
-export type FileT$Outbound = {
+export type UploadContractFile$Outbound = {
   fileName: string;
   content: ReadableStream<Uint8Array> | Blob | ArrayBuffer | Uint8Array;
 };
 
 /** @internal */
-export const FileT$outboundSchema: z.ZodMiniType<FileT$Outbound, FileT> = z
-  .object({
-    fileName: z.string(),
-    content: z.union([
-      z.custom<ReadableStream<Uint8Array>>(x => x instanceof ReadableStream),
-      z.custom<Blob>(x => x instanceof Blob),
-      z.custom<ArrayBuffer>(x => x instanceof ArrayBuffer),
-      z.custom<Uint8Array>(x => x instanceof Uint8Array),
-    ]),
-  });
+export const UploadContractFile$outboundSchema: z.ZodMiniType<
+  UploadContractFile$Outbound,
+  UploadContractFile
+> = z.object({
+  fileName: z.string(),
+  content: z.union([
+    z.custom<ReadableStream<Uint8Array>>(x => x instanceof ReadableStream),
+    z.custom<Blob>(x => x instanceof Blob),
+    z.custom<ArrayBuffer>(x => x instanceof ArrayBuffer),
+    z.custom<Uint8Array>(x => x instanceof Uint8Array),
+  ]),
+});
 
-export function fileToJSON(fileT: FileT): string {
-  return JSON.stringify(FileT$outboundSchema.parse(fileT));
+export function uploadContractFileToJSON(
+  uploadContractFile: UploadContractFile,
+): string {
+  return JSON.stringify(
+    UploadContractFile$outboundSchema.parse(uploadContractFile),
+  );
 }
 
 /** @internal */
 export type UploadContractRequest$Outbound = {
-  file: FileT$Outbound | Blob;
+  file: UploadContractFile$Outbound | Blob;
 };
 
 /** @internal */
@@ -49,7 +55,10 @@ export const UploadContractRequest$outboundSchema: z.ZodMiniType<
   UploadContractRequest$Outbound,
   UploadContractRequest
 > = z.object({
-  file: z.union([z.lazy(() => FileT$outboundSchema), blobLikeSchema]),
+  file: z.union([
+    z.lazy(() => UploadContractFile$outboundSchema),
+    blobLikeSchema,
+  ]),
 });
 
 export function uploadContractRequestToJSON(

@@ -1,0 +1,29 @@
+# ListTransactionsRequest
+
+## Example Usage
+
+```typescript
+import { ListTransactionsRequest } from "@flexprice/sdk/sdk/models";
+
+let value: ListTransactionsRequest = {};
+```
+
+## Fields
+
+| Field                                                                         | Type                                                                          | Required                                                                      | Description                                                                   |
+| ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `classification`                                                              | [models.Classification](../../sdk/models/classification.md)[]                 | :heavy_minus_sign:                                                            | N/A                                                                           |
+| `currency`                                                                    | *string*                                                                      | :heavy_minus_sign:                                                            | N/A                                                                           |
+| `customerId`                                                                  | *string*                                                                      | :heavy_minus_sign:                                                            | N/A                                                                           |
+| `expand`                                                                      | *string*                                                                      | :heavy_minus_sign:                                                            | N/A                                                                           |
+| `fileSha256`                                                                  | *string*[]                                                                    | :heavy_minus_sign:                                                            | N/A                                                                           |
+| `limit`                                                                       | *number*                                                                      | :heavy_minus_sign:                                                            | N/A                                                                           |
+| `offset`                                                                      | *number*                                                                      | :heavy_minus_sign:                                                            | N/A                                                                           |
+| `order`                                                                       | [models.ListTransactionsOrder](../../sdk/models/list-transactions-order.md)   | :heavy_minus_sign:                                                            | N/A                                                                           |
+| `q`                                                                           | *string*                                                                      | :heavy_minus_sign:                                                            | N/A                                                                           |
+| `receivedFrom`                                                                | *string*                                                                      | :heavy_minus_sign:                                                            | N/A                                                                           |
+| `receivedTo`                                                                  | *string*                                                                      | :heavy_minus_sign:                                                            | N/A                                                                           |
+| `reconciliationStatus`                                                        | [models.ReconciliationStatus](../../sdk/models/reconciliation-status.md)      | :heavy_minus_sign:                                                            | N/A                                                                           |
+| `sort`                                                                        | *string*                                                                      | :heavy_minus_sign:                                                            | N/A                                                                           |
+| `status`                                                                      | [models.ListTransactionsStatus](../../sdk/models/list-transactions-status.md) | :heavy_minus_sign:                                                            | N/A                                                                           |
+| `view`                                                                        | [models.View](../../sdk/models/view.md)                                       | :heavy_minus_sign:                                                            | N/A                                                                           |

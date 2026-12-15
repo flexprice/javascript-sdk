@@ -48,6 +48,7 @@ import { Tasks } from "./tasks.js";
 import { TaxAssociations } from "./tax-associations.js";
 import { TaxRates } from "./tax-rates.js";
 import { Tenants } from "./tenants.js";
+import { Transactions } from "./transactions.js";
 import { UsageRecords } from "./usage-records.js";
 import { Users } from "./users.js";
 import { Wallets } from "./wallets.js";
@@ -279,6 +280,11 @@ export class Flexprice extends ClientSDK {
   private _tenants?: Tenants;
   get tenants(): Tenants {
     return (this._tenants ??= new Tenants(this._options));
+  }
+
+  private _transactions?: Transactions;
+  get transactions(): Transactions {
+    return (this._transactions ??= new Transactions(this._options));
   }
 
   private _usageRecords?: UsageRecords;

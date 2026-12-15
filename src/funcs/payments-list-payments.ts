@@ -98,6 +98,7 @@ async function $do(
       "payment_ids": payload?.payment_ids,
     }, { explode: false }),
     encodeFormQuery({
+      "bank_transaction_id": payload?.bank_transaction_id,
       "currency": payload?.currency,
       "destination_id": payload?.destination_id,
       "destination_type": payload?.destination_type,
