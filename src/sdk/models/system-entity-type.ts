@@ -15,6 +15,8 @@ export const SystemEntityType = {
   Payment: "payment",
   CreditNote: "credit_note",
   Refund: "refund",
+  BankTransaction: "bank_transaction",
+  Alias: "alias",
   Wallet: "wallet",
   Entitlement: "entitlement",
   CheckoutSession: "checkout_session",
