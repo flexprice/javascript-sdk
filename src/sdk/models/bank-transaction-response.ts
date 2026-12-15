@@ -12,13 +12,13 @@ import {
   BankTransactionSource$inboundSchema,
 } from "./bank-transaction-source.js";
 import {
-  BankTransactionSplit,
-  BankTransactionSplit$inboundSchema,
-} from "./bank-transaction-split.js";
-import {
   BankTransactionStatus,
   BankTransactionStatus$inboundSchema,
 } from "./bank-transaction-status.js";
+import {
+  BanktransactionSplit,
+  BanktransactionSplit$inboundSchema,
+} from "./banktransaction-split.js";
 import {
   MatchClassification,
   MatchClassification$inboundSchema,
@@ -56,7 +56,7 @@ export type BankTransactionResponse = {
   reconciliationReason?: string | undefined;
   reconciliationStatus?: BankTransactionStatus | undefined;
   source?: BankTransactionSource | undefined;
-  split?: BankTransactionSplit | undefined;
+  split?: BanktransactionSplit | undefined;
   status?: Status | undefined;
   /**
    * Suggestions is what matching suggests, one entry per type; CustomerID and Split hold only what a person chose.
@@ -93,7 +93,7 @@ export const BankTransactionResponse$inboundSchema: z.ZodMiniType<
     reconciliation_reason: types.optional(types.string()),
     reconciliation_status: types.optional(BankTransactionStatus$inboundSchema),
     source: types.optional(BankTransactionSource$inboundSchema),
-    split: types.optional(BankTransactionSplit$inboundSchema),
+    split: types.optional(BanktransactionSplit$inboundSchema),
     status: types.optional(Status$inboundSchema),
     suggestions: types.optional(z.array(SuggestionSuggestion$inboundSchema)),
     tenant_id: types.optional(types.string()),

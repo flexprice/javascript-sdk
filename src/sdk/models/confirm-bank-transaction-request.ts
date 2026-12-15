@@ -5,20 +5,20 @@
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../../lib/primitives.js";
 import {
-  BankTransactionSplitLine,
-  BankTransactionSplitLine$Outbound,
-  BankTransactionSplitLine$outboundSchema,
-} from "./bank-transaction-split-line.js";
+  BanktransactionLine,
+  BanktransactionLine$Outbound,
+  BanktransactionLine$outboundSchema,
+} from "./banktransaction-line.js";
 
 export type ConfirmBankTransactionRequest = {
   customerId?: string | undefined;
-  lines: Array<BankTransactionSplitLine>;
+  lines: Array<BanktransactionLine>;
 };
 
 /** @internal */
 export type ConfirmBankTransactionRequest$Outbound = {
   customer_id?: string | undefined;
-  lines: Array<BankTransactionSplitLine$Outbound>;
+  lines: Array<BanktransactionLine$Outbound>;
 };
 
 /** @internal */
@@ -28,7 +28,7 @@ export const ConfirmBankTransactionRequest$outboundSchema: z.ZodMiniType<
 > = z.pipe(
   z.object({
     customerId: z.optional(z.string()),
-    lines: z.array(BankTransactionSplitLine$outboundSchema),
+    lines: z.array(BanktransactionLine$outboundSchema),
   }),
   z.transform((v) => {
     return remap$(v, {

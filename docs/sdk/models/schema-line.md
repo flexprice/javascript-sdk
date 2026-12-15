@@ -1,11 +1,11 @@
-# BankTransactionSplitLine
+# SchemaLine
 
 ## Example Usage
 
 ```typescript
-import { BankTransactionSplitLine } from "@flexprice/sdk/sdk/models";
+import { SchemaLine } from "@flexprice/sdk/sdk/models";
 
-let value: BankTransactionSplitLine = {
+let value: SchemaLine = {
   invoiceId: "<id>",
 };
 ```
