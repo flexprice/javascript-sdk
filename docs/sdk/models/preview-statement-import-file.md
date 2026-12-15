@@ -1,9 +1,9 @@
-# FileT
+# PreviewStatementImportFile
 
 ## Example Usage
 
 ```typescript
-import { FileT } from "@flexprice/sdk/sdk/models";
+import { PreviewStatementImportFile } from "@flexprice/sdk/sdk/models";
 
 // No examples available for this model
 ```
