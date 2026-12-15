@@ -420,6 +420,7 @@ export * from "./fx-rate-response.js";
 export * from "./fx-rate-scope.js";
 export * from "./fx-rate-source.js";
 export * from "./gcp-marketplace-agreement.js";
+export * from "./gcp-metric-value-type.js";
 export * from "./get-activity-op.js";
 export * from "./get-addon-by-lookup-key-op.js";
 export * from "./get-addon-credit-grants-op.js";

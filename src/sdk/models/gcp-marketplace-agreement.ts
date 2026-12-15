@@ -4,6 +4,10 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../../lib/primitives.js";
+import {
+  GCPMetricValueType,
+  GCPMetricValueType$outboundSchema,
+} from "./gcp-metric-value-type.js";
 
 export type GCPMarketplaceAgreement = {
   /**
@@ -14,6 +18,7 @@ export type GCPMarketplaceAgreement = {
    * -> services.report's metricName (always "{service_name}/usage_fee")
    */
   metricName: string;
+  metricValueType?: GCPMetricValueType | undefined;
   /**
    * -> services.report URL's service_name; identifies the product
    */
@@ -28,6 +33,7 @@ export type GCPMarketplaceAgreement = {
 export type GCPMarketplaceAgreement$Outbound = {
   account_id: string;
   metric_name: string;
+  metric_value_type?: string | undefined;
   service_name: string;
   usage_reporting_id: string;
 };
@@ -40,6 +46,7 @@ export const GCPMarketplaceAgreement$outboundSchema: z.ZodMiniType<
   z.object({
     accountId: z.string(),
     metricName: z.string(),
+    metricValueType: z.optional(GCPMetricValueType$outboundSchema),
     serviceName: z.string(),
     usageReportingId: z.string(),
   }),
@@ -47,6 +54,7 @@ export const GCPMarketplaceAgreement$outboundSchema: z.ZodMiniType<
     return remap$(v, {
       accountId: "account_id",
       metricName: "metric_name",
+      metricValueType: "metric_value_type",
       serviceName: "service_name",
       usageReportingId: "usage_reporting_id",
     });
