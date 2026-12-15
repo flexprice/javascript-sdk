@@ -10,6 +10,13 @@ import { SDKValidationError } from "./sdk-validation-error.js";
 
 export type MeterFilter = {
   /**
+   * Exclude skips this meter when the property matches any listed value.
+   *
+   * @remarks
+   * Missing properties pass exclusions. By default, every filter must match.
+   */
+  exclude?: boolean | undefined;
+  /**
    * Key is the key for the filter from $event.properties
    *
    * @remarks
@@ -28,11 +35,13 @@ export type MeterFilter = {
 /** @internal */
 export const MeterFilter$inboundSchema: z.ZodMiniType<MeterFilter, unknown> = z
   .object({
+    exclude: types.optional(types.boolean()),
     key: types.optional(types.string()),
     values: types.optional(z.array(types.string())),
   });
 /** @internal */
 export type MeterFilter$Outbound = {
+  exclude?: boolean | undefined;
   key?: string | undefined;
   values?: Array<string> | undefined;
 };
@@ -42,6 +51,7 @@ export const MeterFilter$outboundSchema: z.ZodMiniType<
   MeterFilter$Outbound,
   MeterFilter
 > = z.object({
+  exclude: z.optional(z.boolean()),
   key: z.optional(z.string()),
   values: z.optional(z.array(z.string())),
 });

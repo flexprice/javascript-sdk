@@ -22,6 +22,10 @@ export type GetEventsRequest = {
    */
   eventName?: string | undefined;
   /**
+   * Skip events matching any listed value on any of these properties. Missing properties pass.
+   */
+  excludedPropertyFilters?: { [k: string]: Array<string> } | undefined;
+  /**
    * Customer ID in your system that was sent with the event
    */
   externalCustomerId?: string | undefined;
@@ -71,6 +75,7 @@ export type GetEventsRequest$Outbound = {
   end_time?: string | undefined;
   event_id?: string | undefined;
   event_name?: string | undefined;
+  excluded_property_filters?: { [k: string]: Array<string> } | undefined;
   external_customer_id?: string | undefined;
   iter_first_key?: string | undefined;
   iter_last_key?: string | undefined;
@@ -92,6 +97,9 @@ export const GetEventsRequest$outboundSchema: z.ZodMiniType<
     endTime: z.optional(z.pipe(z.date(), z.transform(v => v.toISOString()))),
     eventId: z.optional(z.string()),
     eventName: z.optional(z.string()),
+    excludedPropertyFilters: z.optional(
+      z.record(z.string(), z.array(z.string())),
+    ),
     externalCustomerId: z.optional(z.string()),
     iterFirstKey: z.optional(z.string()),
     iterLastKey: z.optional(z.string()),
@@ -108,6 +116,7 @@ export const GetEventsRequest$outboundSchema: z.ZodMiniType<
       endTime: "end_time",
       eventId: "event_id",
       eventName: "event_name",
+      excludedPropertyFilters: "excluded_property_filters",
       externalCustomerId: "external_customer_id",
       iterFirstKey: "iter_first_key",
       iterLastKey: "iter_last_key",
