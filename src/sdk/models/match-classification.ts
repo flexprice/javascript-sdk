@@ -19,6 +19,7 @@ export const MatchClassification = {
   DoublePayment: "double_payment",
   CurrencyMismatch: "currency_mismatch",
   NotCustomerPayment: "not_customer_payment",
+  SuggestionFailed: "suggestion_failed",
 } as const;
 export type MatchClassification = OpenEnum<typeof MatchClassification>;
 
