@@ -6,7 +6,7 @@
 import { CreateScheduledTaskRequest } from "@flexprice/sdk/sdk/models";
 
 let value: CreateScheduledTaskRequest = {
-  entityType: "usage_analytics",
+  entityType: "credit_usage",
   interval: "daily",
 };
 ```

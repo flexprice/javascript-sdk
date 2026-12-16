@@ -8,6 +8,7 @@ import { OpenEnum } from "../../types/enums.js";
 
 export const ScheduledTaskEntityType = {
   Events: "events",
+  RawEvents: "raw_events",
   Invoice: "invoice",
   CreditTopups: "credit_topups",
   WalletDebits: "wallet_debits",
