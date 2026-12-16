@@ -11,6 +11,7 @@ import { transactionsListStatementImports } from "../funcs/transactions-list-sta
 import { transactionsListTransactions } from "../funcs/transactions-list-transactions.js";
 import { transactionsPreviewStatementImport } from "../funcs/transactions-preview-statement-import.js";
 import { transactionsReopenBankTransaction } from "../funcs/transactions-reopen-bank-transaction.js";
+import { transactionsRetryStatementMatching } from "../funcs/transactions-retry-statement-matching.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import { unwrapAsync } from "../types/fp.js";
 import * as models from "./models/index.js";
@@ -99,6 +100,25 @@ export class Transactions extends ClientSDK {
     return unwrapAsync(transactionsGetStatementImportProgress(
       this,
       fileSha256,
+      options,
+    ));
+  }
+
+  /**
+   * Retry matching for a statement's failed lines
+   *
+   * @remarks
+   * Use when matching failed for some of an imported statement's lines (classification suggestion_failed), for example because the AI provider was out of credit or slow. Those lines go back to matching under the same 5-minute budget; poll the import's progress until classified equals total. Confirmed, ignored and person-edited lines are left alone. With all_pending, every pending line no person has handled (no customer or split chosen, not confirmed or ignored) goes back to matching, whatever matching made of it. A call with nothing to reset while some lines are still unclassified returns reset 0 and starts a run for them. When the run cannot be started the call fails with 503 and every reset line goes back to what it was, so it can be retried.
+   */
+  async retryStatementMatching(
+    fileSha256: string,
+    body?: models.RetryStatementMatchingRequest | undefined,
+    options?: RequestOptions,
+  ): Promise<models.RetryStatementMatchingResponse> {
+    return unwrapAsync(transactionsRetryStatementMatching(
+      this,
+      fileSha256,
+      body,
       options,
     ));
   }

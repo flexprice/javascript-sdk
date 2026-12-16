@@ -9,6 +9,7 @@
 * [commitStatementImport](#commitstatementimport) - Import a bank statement
 * [previewStatementImport](#previewstatementimport) - Preview a bank statement
 * [getStatementImportProgress](#getstatementimportprogress) - Get a statement import's progress
+* [retryStatementMatching](#retrystatementmatching) - Retry matching for a statement's failed lines
 * [getBankTransaction](#getbanktransaction) - Get a bank transaction
 * [confirmBankTransaction](#confirmbanktransaction) - Confirm a bank transaction
 * [ignoreBankTransaction](#ignorebanktransaction) - Ignore a bank transaction
@@ -375,6 +376,78 @@ run();
 | Error Type                 | Status Code                | Content Type               |
 | -------------------------- | -------------------------- | -------------------------- |
 | models.ErrorsErrorResponse | 404                        | application/json           |
+| models.SDKError            | 4XX, 5XX                   | \*/\*                      |
+
+## retryStatementMatching
+
+Use when matching failed for some of an imported statement's lines (classification suggestion_failed), for example because the AI provider was out of credit or slow. Those lines go back to matching under the same 5-minute budget; poll the import's progress until classified equals total. Confirmed, ignored and person-edited lines are left alone. With all_pending, every pending line no person has handled (no customer or split chosen, not confirmed or ignored) goes back to matching, whatever matching made of it. A call with nothing to reset while some lines are still unclassified returns reset 0 and starts a run for them. When the run cannot be started the call fails with 503 and every reset line goes back to what it was, so it can be retried.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="retryStatementMatching" method="post" path="/transactions/imports/{file_sha256}/retry" -->
+```typescript
+import { Flexprice } from "@flexprice/sdk";
+
+const flexprice = new Flexprice({
+  apiKeyAuth: "<YOUR_API_KEY_HERE>",
+});
+
+async function run() {
+  const result = await flexprice.transactions.retryStatementMatching("<value>");
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { FlexpriceCore } from "@flexprice/sdk/core.js";
+import { transactionsRetryStatementMatching } from "@flexprice/sdk/funcs/transactions-retry-statement-matching.js";
+
+// Use `FlexpriceCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const flexprice = new FlexpriceCore({
+  apiKeyAuth: "<YOUR_API_KEY_HERE>",
+});
+
+async function run() {
+  const res = await transactionsRetryStatementMatching(flexprice, "<value>");
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("transactionsRetryStatementMatching failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `fileSha256`                                                                                                                                                                   | *string*                                                                                                                                                                       | :heavy_check_mark:                                                                                                                                                             | The file's file_sha256, from the import response                                                                                                                               |
+| `body`                                                                                                                                                                         | [models.RetryStatementMatchingRequest](../../sdk/models/retry-statement-matching-request.md)                                                                                   | :heavy_minus_sign:                                                                                                                                                             | all_pending: match again every pending line no person handled                                                                                                                  |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[models.RetryStatementMatchingResponse](../../sdk/models/retry-statement-matching-response.md)\>**
+
+### Errors
+
+| Error Type                 | Status Code                | Content Type               |
+| -------------------------- | -------------------------- | -------------------------- |
+| models.ErrorsErrorResponse | 400, 403, 404              | application/json           |
+| models.ErrorsErrorResponse | 503                        | application/json           |
 | models.SDKError            | 4XX, 5XX                   | \*/\*                      |
 
 ## getBankTransaction
