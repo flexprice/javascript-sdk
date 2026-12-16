@@ -11,7 +11,7 @@ import { SDKValidationError } from "./sdk-validation-error.js";
 
 export type ReportingUnit = {
   /**
-   * Multiplier: reporting_unit_value = unit_value * conversion_rate; must be > 0
+   * Base units per reporting unit. Must be positive.
    */
   conversionRate?: string | undefined;
   /**
