@@ -5,6 +5,11 @@
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../../lib/primitives.js";
 import {
+  ExportDestination,
+  ExportDestination$Outbound,
+  ExportDestination$outboundSchema,
+} from "./export-destination.js";
+import {
   ExportEmailConfig,
   ExportEmailConfig$Outbound,
   ExportEmailConfig$outboundSchema,
@@ -41,6 +46,10 @@ import {
 
 export type CreateScheduledTaskRequest = {
   connectionId?: string | undefined;
+  /**
+   * Storage targets; excludes connection_id.
+   */
+  destinations?: Array<ExportDestination> | undefined;
   emailConfig?: ExportEmailConfig | undefined;
   enabled?: boolean | undefined;
   entityType: ScheduledTaskEntityType;
@@ -60,6 +69,7 @@ export type CreateScheduledTaskRequest = {
 /** @internal */
 export type CreateScheduledTaskRequest$Outbound = {
   connection_id?: string | undefined;
+  destinations?: Array<ExportDestination$Outbound> | undefined;
   email_config?: ExportEmailConfig$Outbound | undefined;
   enabled?: boolean | undefined;
   entity_type: string;
@@ -80,6 +90,7 @@ export const CreateScheduledTaskRequest$outboundSchema: z.ZodMiniType<
 > = z.pipe(
   z.object({
     connectionId: z.optional(z.string()),
+    destinations: z.optional(z.array(ExportDestination$outboundSchema)),
     emailConfig: z.optional(ExportEmailConfig$outboundSchema),
     enabled: z.optional(z.boolean()),
     entityType: ScheduledTaskEntityType$outboundSchema,

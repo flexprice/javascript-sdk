@@ -5,6 +5,11 @@
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../../lib/primitives.js";
 import {
+  ExportDestination,
+  ExportDestination$Outbound,
+  ExportDestination$outboundSchema,
+} from "./export-destination.js";
+import {
   ExportEmailConfig,
   ExportEmailConfig$Outbound,
   ExportEmailConfig$outboundSchema,
@@ -16,6 +21,10 @@ import {
 } from "./export-schedule.js";
 
 export type UpdateScheduledTaskRequest = {
+  /**
+   * Nil keeps; empty uses Flexprice storage.
+   */
+  destinations?: Array<ExportDestination> | undefined;
   emailConfig?: ExportEmailConfig | undefined;
   enabled?: boolean | undefined;
   name?: string | undefined;
@@ -24,6 +33,7 @@ export type UpdateScheduledTaskRequest = {
 
 /** @internal */
 export type UpdateScheduledTaskRequest$Outbound = {
+  destinations?: Array<ExportDestination$Outbound> | undefined;
   email_config?: ExportEmailConfig$Outbound | undefined;
   enabled?: boolean | undefined;
   name?: string | undefined;
@@ -36,6 +46,7 @@ export const UpdateScheduledTaskRequest$outboundSchema: z.ZodMiniType<
   UpdateScheduledTaskRequest
 > = z.pipe(
   z.object({
+    destinations: z.optional(z.array(ExportDestination$outboundSchema)),
     emailConfig: z.optional(ExportEmailConfig$outboundSchema),
     enabled: z.optional(z.boolean()),
     name: z.optional(z.string()),

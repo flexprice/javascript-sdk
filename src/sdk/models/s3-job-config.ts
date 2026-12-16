@@ -32,13 +32,13 @@ import {
 
 export type S3JobConfig = {
   /**
-   * S3 bucket name
+   * Bucket name.
    */
   bucket?: string | undefined;
   compression?: S3CompressionType | undefined;
   encryption?: S3EncryptionType | undefined;
   /**
-   * Custom S3-compatible endpoint URL; must be https on a publicly routable host
+   * Public https S3-compatible endpoint.
    */
   endpointUrl?: string | undefined;
   /**
@@ -46,16 +46,16 @@ export type S3JobConfig = {
    */
   exportMetadataFields?: Array<ExportMetadataField> | undefined;
   /**
-   * Optional prefix for S3 keys (e.g., "flexprice-exports/")
+   * Optional object key prefix.
    */
   keyPrefix?: string | undefined;
   provider?: SecretProvider | undefined;
   /**
-   * AWS region (e.g., "us-west-2")
+   * Cloud region, e.g. us-west-2.
    */
   region?: string | undefined;
   /**
-   * Use path-style addressing (required for MinIO)
+   * Path-style addressing, needed for MinIO.
    */
   usePathStyle?: boolean | undefined;
 };

@@ -8,6 +8,10 @@ import { safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import {
+  ExportDestination,
+  ExportDestination$inboundSchema,
+} from "./export-destination.js";
+import {
   ExportEmailConfig,
   ExportEmailConfig$inboundSchema,
 } from "./export-email-config.js";
@@ -38,6 +42,7 @@ import {
 export type ScheduledTaskResponse = {
   connectionId?: string | undefined;
   createdAt?: Date | undefined;
+  destinations?: Array<ExportDestination> | undefined;
   emailConfig?: ExportEmailConfig | undefined;
   enabled?: boolean | undefined;
   entityType?: ScheduledTaskEntityType | undefined;
@@ -64,6 +69,7 @@ export const ScheduledTaskResponse$inboundSchema: z.ZodMiniType<
   z.object({
     connection_id: types.optional(types.string()),
     created_at: types.optional(types.date()),
+    destinations: types.optional(z.array(ExportDestination$inboundSchema)),
     email_config: types.optional(ExportEmailConfig$inboundSchema),
     enabled: types.optional(types.boolean()),
     entity_type: types.optional(ScheduledTaskEntityType$inboundSchema),

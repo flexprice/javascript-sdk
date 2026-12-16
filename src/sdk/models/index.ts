@@ -372,6 +372,7 @@ export * from "./execute-subscription-modify-op.js";
 export * from "./execute-subscription-modify-request.js";
 export * from "./execute-subscription-plan-change-v2-op.js";
 export * from "./execution-details.js";
+export * from "./export-destination.js";
 export * from "./export-email-capability.js";
 export * from "./export-email-config.js";
 export * from "./export-metadata-entity-type.js";
