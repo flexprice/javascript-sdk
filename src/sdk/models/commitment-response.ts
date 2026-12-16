@@ -99,6 +99,7 @@ export type CommitmentResponse = {
   onEarlyTermination?: CommitmentEarlyTermination | undefined;
   overagePriceId?: string | undefined;
   priority?: number | undefined;
+  productId?: string | undefined;
   scopeEntityId?: string | undefined;
   scopeEntityType?: CommitmentScopeType | undefined;
   startDate?: Date | undefined;
@@ -147,6 +148,7 @@ export const CommitmentResponse$inboundSchema: z.ZodMiniType<
     ),
     overage_price_id: types.optional(types.string()),
     priority: types.optional(types.number()),
+    product_id: types.optional(types.string()),
     scope_entity_id: types.optional(types.string()),
     scope_entity_type: types.optional(CommitmentScopeType$inboundSchema),
     start_date: types.optional(types.date()),
@@ -180,6 +182,7 @@ export const CommitmentResponse$inboundSchema: z.ZodMiniType<
       "invoice_label": "invoiceLabel",
       "on_early_termination": "onEarlyTermination",
       "overage_price_id": "overagePriceId",
+      "product_id": "productId",
       "scope_entity_id": "scopeEntityId",
       "scope_entity_type": "scopeEntityType",
       "start_date": "startDate",
@@ -220,6 +223,7 @@ export type CommitmentResponse$Outbound = {
   on_early_termination?: string | undefined;
   overage_price_id?: string | undefined;
   priority?: number | undefined;
+  product_id?: string | undefined;
   scope_entity_id?: string | undefined;
   scope_entity_type?: string | undefined;
   start_date?: string | undefined;
@@ -266,6 +270,7 @@ export const CommitmentResponse$outboundSchema: z.ZodMiniType<
     onEarlyTermination: z.optional(CommitmentEarlyTermination$outboundSchema),
     overagePriceId: z.optional(z.string()),
     priority: z.optional(z.int()),
+    productId: z.optional(z.string()),
     scopeEntityId: z.optional(z.string()),
     scopeEntityType: z.optional(CommitmentScopeType$outboundSchema),
     startDate: z.optional(z.pipe(z.date(), z.transform(v => v.toISOString()))),
@@ -301,6 +306,7 @@ export const CommitmentResponse$outboundSchema: z.ZodMiniType<
       invoiceLabel: "invoice_label",
       onEarlyTermination: "on_early_termination",
       overagePriceId: "overage_price_id",
+      productId: "product_id",
       scopeEntityId: "scope_entity_id",
       scopeEntityType: "scope_entity_type",
       startDate: "start_date",

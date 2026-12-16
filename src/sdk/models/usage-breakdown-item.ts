@@ -30,6 +30,7 @@ export type UsageBreakdownItem = {
    * usage is the total usage amount from this group (optional, for additional context)
    */
   usage?: string | undefined;
+  usageDisplay?: string | undefined;
 };
 
 /** @internal */
@@ -43,11 +44,13 @@ export const UsageBreakdownItem$inboundSchema: z.ZodMiniType<
     grouped_by: types.optional(z.record(z.string(), types.string())),
     percentage: types.optional(types.string()),
     usage: types.optional(types.string()),
+    usage_display: types.optional(types.string()),
   }),
   z.transform((v) => {
     return remap$(v, {
       "event_count": "eventCount",
       "grouped_by": "groupedBy",
+      "usage_display": "usageDisplay",
     });
   }),
 );

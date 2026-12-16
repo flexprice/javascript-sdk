@@ -5,9 +5,12 @@
 import { billingEntitiesCreateBillingEntity } from "../funcs/billing-entities-create-billing-entity.js";
 import { billingEntitiesEnableBillingEntities } from "../funcs/billing-entities-enable-billing-entities.js";
 import { billingEntitiesGetBillingEntitiesStatus } from "../funcs/billing-entities-get-billing-entities-status.js";
+import { billingEntitiesGetBillingEntityBranding } from "../funcs/billing-entities-get-billing-entity-branding.js";
 import { billingEntitiesGetBillingEntity } from "../funcs/billing-entities-get-billing-entity.js";
 import { billingEntitiesListBillingEntities } from "../funcs/billing-entities-list-billing-entities.js";
+import { billingEntitiesRemoveBillingEntityBrandingAsset } from "../funcs/billing-entities-remove-billing-entity-branding-asset.js";
 import { billingEntitiesUpdateBillingEntity } from "../funcs/billing-entities-update-billing-entity.js";
+import { billingEntitiesUploadBillingEntityBrandingAsset } from "../funcs/billing-entities-upload-billing-entity-branding-asset.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import { unwrapAsync } from "../types/fp.js";
 import * as models from "./models/index.js";
@@ -109,6 +112,63 @@ export class BillingEntities extends ClientSDK {
       this,
       id,
       body,
+      options,
+    ));
+  }
+
+  /**
+   * Get a billing entity's logo and icon
+   *
+   * @remarks
+   * Get the billing entity's own logo and icon URLs; a URL is omitted when that asset is not uploaded. An entity with either asset uses only its own; one with none uses its environment's.
+   */
+  async getBillingEntityBranding(
+    id: string,
+    options?: RequestOptions,
+  ): Promise<models.BrandingResponse> {
+    return unwrapAsync(billingEntitiesGetBillingEntityBranding(
+      this,
+      id,
+      options,
+    ));
+  }
+
+  /**
+   * Upload a billing entity logo or icon
+   *
+   * @remarks
+   * Upload the billing entity's logo or icon as a PNG or JPEG of at most 512 KB. An icon must be square and at least 128 x 128 px; a logo at least 128 px on each side; at most 4,000,000 pixels. An entity with either asset uses only its own; one with none uses its environment's.
+   */
+  async uploadBillingEntityBrandingAsset(
+    id: string,
+    asset: models.UploadBillingEntityBrandingAssetAsset,
+    body: models.UploadBillingEntityBrandingAssetRequestBody,
+    options?: RequestOptions,
+  ): Promise<models.BrandingResponse> {
+    return unwrapAsync(billingEntitiesUploadBillingEntityBrandingAsset(
+      this,
+      id,
+      asset,
+      body,
+      options,
+    ));
+  }
+
+  /**
+   * Remove a billing entity logo or icon
+   *
+   * @remarks
+   * Remove the billing entity's logo or icon. Image URLs handed out earlier keep working.
+   */
+  async removeBillingEntityBrandingAsset(
+    id: string,
+    asset: models.RemoveBillingEntityBrandingAssetAsset,
+    options?: RequestOptions,
+  ): Promise<models.BrandingResponse> {
+    return unwrapAsync(billingEntitiesRemoveBillingEntityBrandingAsset(
+      this,
+      id,
+      asset,
       options,
     ));
   }

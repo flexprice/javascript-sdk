@@ -3,11 +3,71 @@
  */
 
 import { environmentsCloneEnvironment } from "../funcs/environments-clone-environment.js";
+import { environmentsGetEnvironmentBranding } from "../funcs/environments-get-environment-branding.js";
+import { environmentsRemoveEnvironmentBrandingAsset } from "../funcs/environments-remove-environment-branding-asset.js";
+import { environmentsUploadEnvironmentBrandingAsset } from "../funcs/environments-upload-environment-branding-asset.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import { unwrapAsync } from "../types/fp.js";
 import * as models from "./models/index.js";
 
 export class Environments extends ClientSDK {
+  /**
+   * Get an environment's logo and icon
+   *
+   * @remarks
+   * Get the environment's logo and icon URLs; a URL is omitted when that asset is not uploaded.
+   */
+  async getEnvironmentBranding(
+    id: string,
+    options?: RequestOptions,
+  ): Promise<models.BrandingResponse> {
+    return unwrapAsync(environmentsGetEnvironmentBranding(
+      this,
+      id,
+      options,
+    ));
+  }
+
+  /**
+   * Upload an environment logo or icon
+   *
+   * @remarks
+   * Upload the environment's logo or icon as a PNG or JPEG of at most 512 KB. An icon must be square and at least 128 x 128 px; a logo at least 128 px on each side; at most 4,000,000 pixels. Replaces the current asset.
+   */
+  async uploadEnvironmentBrandingAsset(
+    id: string,
+    asset: models.UploadEnvironmentBrandingAssetAsset,
+    body: models.UploadEnvironmentBrandingAssetRequestBody,
+    options?: RequestOptions,
+  ): Promise<models.BrandingResponse> {
+    return unwrapAsync(environmentsUploadEnvironmentBrandingAsset(
+      this,
+      id,
+      asset,
+      body,
+      options,
+    ));
+  }
+
+  /**
+   * Remove an environment logo or icon
+   *
+   * @remarks
+   * Remove the environment's logo or icon. Image URLs handed out earlier keep working.
+   */
+  async removeEnvironmentBrandingAsset(
+    id: string,
+    asset: models.RemoveEnvironmentBrandingAssetAsset,
+    options?: RequestOptions,
+  ): Promise<models.BrandingResponse> {
+    return unwrapAsync(environmentsRemoveEnvironmentBrandingAsset(
+      this,
+      id,
+      asset,
+      options,
+    ));
+  }
+
   /**
    * Clone an environment
    *

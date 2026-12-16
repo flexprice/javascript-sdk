@@ -111,7 +111,7 @@ const flexprice = new Flexprice({
 
 async function run() {
   const result = await flexprice.scheduledTasks.createScheduledTask({
-    entityType: "revenue_facts",
+    entityType: "usage_analytics",
     interval: "weekly",
   });
 
@@ -137,7 +137,7 @@ const flexprice = new FlexpriceCore({
 
 async function run() {
   const res = await scheduledTasksCreateScheduledTask(flexprice, {
-    entityType: "revenue_facts",
+    entityType: "usage_analytics",
     interval: "weekly",
   });
   if (res.ok) {

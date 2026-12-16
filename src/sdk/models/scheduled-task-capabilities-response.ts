@@ -19,6 +19,10 @@ export type ScheduledTaskCapabilitiesResponse = {
    */
   customerFilter?: boolean | undefined;
   email?: ExportEmailCapability | undefined;
+  /**
+   * MultiDestination enables several destinations.
+   */
+  multiDestination?: boolean | undefined;
 };
 
 /** @internal */
@@ -29,10 +33,12 @@ export const ScheduledTaskCapabilitiesResponse$inboundSchema: z.ZodMiniType<
   z.object({
     customer_filter: types.optional(types.boolean()),
     email: types.optional(ExportEmailCapability$inboundSchema),
+    multi_destination: types.optional(types.boolean()),
   }),
   z.transform((v) => {
     return remap$(v, {
       "customer_filter": "customerFilter",
+      "multi_destination": "multiDestination",
     });
   }),
 );

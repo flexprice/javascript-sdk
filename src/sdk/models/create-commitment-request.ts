@@ -66,6 +66,7 @@ export type CreateCommitmentRequest = {
   name: string;
   overagePrice?: CommitmentPriceInput | undefined;
   priority?: number | undefined;
+  productId?: string | undefined;
   scope: CommitmentScopeInput;
   /**
    * StartDate and EndDate within a second after a billing period edge are taken as that edge.
@@ -96,6 +97,7 @@ export type CreateCommitmentRequest$Outbound = {
   name: string;
   overage_price?: CommitmentPriceInput$Outbound | undefined;
   priority?: number | undefined;
+  product_id?: string | undefined;
   scope: CommitmentScopeInput$Outbound;
   start_date: string;
   subscription_id?: string | undefined;
@@ -124,6 +126,7 @@ export const CreateCommitmentRequest$outboundSchema: z.ZodMiniType<
     name: z.string(),
     overagePrice: z.optional(CommitmentPriceInput$outboundSchema),
     priority: z.optional(z.int()),
+    productId: z.optional(z.string()),
     scope: CommitmentScopeInput$outboundSchema,
     startDate: z.pipe(z.date(), z.transform(v => v.toISOString())),
     subscriptionId: z.optional(z.string()),
@@ -142,6 +145,7 @@ export const CreateCommitmentRequest$outboundSchema: z.ZodMiniType<
       invoiceDescription: "invoice_description",
       invoiceLabel: "invoice_label",
       overagePrice: "overage_price",
+      productId: "product_id",
       startDate: "start_date",
       subscriptionId: "subscription_id",
     });

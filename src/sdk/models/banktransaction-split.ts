@@ -7,29 +7,26 @@ import { remap as remap$ } from "../../lib/primitives.js";
 import { safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
-import {
-  BankTransactionSplitLine,
-  BankTransactionSplitLine$inboundSchema,
-} from "./bank-transaction-split-line.js";
+import { SchemaLine, SchemaLine$inboundSchema } from "./schema-line.js";
 import { SDKValidationError } from "./sdk-validation-error.js";
 
-export type BankTransactionSplit = {
+export type BanktransactionSplit = {
   /**
    * CustomerName is the confirmed customer's name when the line was confirmed.
    */
   customerName?: string | undefined;
-  lines?: Array<BankTransactionSplitLine> | undefined;
+  lines?: Array<SchemaLine> | undefined;
   unappliedAmount?: string | undefined;
 };
 
 /** @internal */
-export const BankTransactionSplit$inboundSchema: z.ZodMiniType<
-  BankTransactionSplit,
+export const BanktransactionSplit$inboundSchema: z.ZodMiniType<
+  BanktransactionSplit,
   unknown
 > = z.pipe(
   z.object({
     customer_name: types.optional(types.string()),
-    lines: types.optional(z.array(BankTransactionSplitLine$inboundSchema)),
+    lines: types.optional(z.array(SchemaLine$inboundSchema)),
     unapplied_amount: types.optional(types.string()),
   }),
   z.transform((v) => {
@@ -40,12 +37,12 @@ export const BankTransactionSplit$inboundSchema: z.ZodMiniType<
   }),
 );
 
-export function bankTransactionSplitFromJSON(
+export function banktransactionSplitFromJSON(
   jsonString: string,
-): SafeParseResult<BankTransactionSplit, SDKValidationError> {
+): SafeParseResult<BanktransactionSplit, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => BankTransactionSplit$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'BankTransactionSplit' from JSON`,
+    (x) => BanktransactionSplit$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'BanktransactionSplit' from JSON`,
   );
 }

@@ -14,6 +14,7 @@ export type UpdateCommitmentRequest = {
   invoiceLabel?: string | undefined;
   metadata?: { [k: string]: string } | undefined;
   name?: string | undefined;
+  productId?: string | undefined;
 };
 
 /** @internal */
@@ -23,6 +24,7 @@ export type UpdateCommitmentRequest$Outbound = {
   invoice_label?: string | undefined;
   metadata?: { [k: string]: string } | undefined;
   name?: string | undefined;
+  product_id?: string | undefined;
 };
 
 /** @internal */
@@ -36,12 +38,14 @@ export const UpdateCommitmentRequest$outboundSchema: z.ZodMiniType<
     invoiceLabel: z.optional(z.string()),
     metadata: z.optional(z.record(z.string(), z.string())),
     name: z.optional(z.string()),
+    productId: z.optional(z.string()),
   }),
   z.transform((v) => {
     return remap$(v, {
       endDate: "end_date",
       invoiceDescription: "invoice_description",
       invoiceLabel: "invoice_label",
+      productId: "product_id",
     });
   }),
 );

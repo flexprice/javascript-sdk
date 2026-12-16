@@ -88,6 +88,7 @@ export type InvoiceLineItemResponse = {
   priceUnitAmount?: string | undefined;
   priceUnitId?: string | undefined;
   quantity?: string | undefined;
+  quantityDisplay?: string | undefined;
   status?: Status | undefined;
   subscriptionId?: string | undefined;
   /**
@@ -146,6 +147,7 @@ export const InvoiceLineItemResponse$inboundSchema: z.ZodMiniType<
     price_unit_amount: types.optional(types.string()),
     price_unit_id: types.optional(types.string()),
     quantity: types.optional(types.string()),
+    quantity_display: types.optional(types.string()),
     status: types.optional(Status$inboundSchema),
     subscription_id: types.optional(types.string()),
     subscription_line_item_id: types.optional(types.string()),
@@ -185,6 +187,7 @@ export const InvoiceLineItemResponse$inboundSchema: z.ZodMiniType<
       "price_unit": "priceUnit",
       "price_unit_amount": "priceUnitAmount",
       "price_unit_id": "priceUnitId",
+      "quantity_display": "quantityDisplay",
       "subscription_id": "subscriptionId",
       "subscription_line_item_id": "subscriptionLineItemId",
       "tenant_id": "tenantId",
