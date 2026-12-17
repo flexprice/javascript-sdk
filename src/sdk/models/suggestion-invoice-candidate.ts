@@ -11,6 +11,7 @@ import { SDKValidationError } from "./sdk-validation-error.js";
 
 export type SuggestionInvoiceCandidate = {
   amount?: string | undefined;
+  amountRemaining?: string | undefined;
   invoiceId?: string | undefined;
   invoiceNumber?: string | undefined;
 };
@@ -22,11 +23,13 @@ export const SuggestionInvoiceCandidate$inboundSchema: z.ZodMiniType<
 > = z.pipe(
   z.object({
     amount: types.optional(types.string()),
+    amount_remaining: types.optional(types.string()),
     invoice_id: types.optional(types.string()),
     invoice_number: types.optional(types.string()),
   }),
   z.transform((v) => {
     return remap$(v, {
+      "amount_remaining": "amountRemaining",
       "invoice_id": "invoiceId",
       "invoice_number": "invoiceNumber",
     });
