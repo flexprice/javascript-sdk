@@ -24,6 +24,9 @@ import {
 export type SubscriptionModifyResponse = {
   changedResources?: ChangedResources | undefined;
   checkoutSession?: CheckoutSessionResponse | undefined;
+  isScheduled?: boolean | undefined;
+  scheduleId?: string | undefined;
+  scheduledAt?: Date | undefined;
   subscription?: SubscriptionResponse | undefined;
 };
 
@@ -35,12 +38,18 @@ export const SubscriptionModifyResponse$inboundSchema: z.ZodMiniType<
   z.object({
     changed_resources: types.optional(ChangedResources$inboundSchema),
     checkout_session: types.optional(CheckoutSessionResponse$inboundSchema),
+    is_scheduled: types.optional(types.boolean()),
+    schedule_id: types.optional(types.string()),
+    scheduled_at: types.optional(types.date()),
     subscription: types.optional(SubscriptionResponse$inboundSchema),
   }),
   z.transform((v) => {
     return remap$(v, {
       "changed_resources": "changedResources",
       "checkout_session": "checkoutSession",
+      "is_scheduled": "isScheduled",
+      "schedule_id": "scheduleId",
+      "scheduled_at": "scheduledAt",
     });
   }),
 );

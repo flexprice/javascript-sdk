@@ -1999,7 +1999,7 @@ const flexprice = new Flexprice({
 
 async function run() {
   const result = await flexprice.subscriptions.previewSubscriptionModify("<id>", {
-    type: "addon",
+    type: "line_item_change",
   });
 
   console.log(result);
@@ -2024,7 +2024,7 @@ const flexprice = new FlexpriceCore({
 
 async function run() {
   const res = await subscriptionsPreviewSubscriptionModify(flexprice, "<id>", {
-    type: "addon",
+    type: "line_item_change",
   });
   if (res.ok) {
     const { value: result } = res;

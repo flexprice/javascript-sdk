@@ -244,6 +244,10 @@ export type SubscriptionResponse = {
    * LookupKey is the key used to lookup the subscription in our system
    */
   lookupKey?: string | undefined;
+  /**
+   * MarkupPercent is the percentage added to the plan's usage prices. Nil means no markup.
+   */
+  markupPercent?: string | undefined;
   metadata?: { [k: string]: string } | undefined;
   /**
    * OverageFactor is a multiplier applied to usage beyond the commitment amount
@@ -368,6 +372,7 @@ export const SubscriptionResponse$inboundSchema: z.ZodMiniType<
       z.array(SubscriptionSubscriptionLineItem$inboundSchema),
     ),
     lookup_key: types.optional(types.string()),
+    markup_percent: types.optional(types.string()),
     metadata: types.optional(z.record(z.string(), types.string())),
     overage_factor: types.optional(types.string()),
     parent_subscription_id: types.optional(types.string()),
@@ -431,6 +436,7 @@ export const SubscriptionResponse$inboundSchema: z.ZodMiniType<
       "line_item_grouping": "lineItemGrouping",
       "line_items": "lineItems",
       "lookup_key": "lookupKey",
+      "markup_percent": "markupPercent",
       "overage_factor": "overageFactor",
       "parent_subscription_id": "parentSubscriptionId",
       "pause_status": "pauseStatus",

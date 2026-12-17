@@ -47,6 +47,10 @@ import {
   PriceJSONBTransformQuantity$inboundSchema,
 } from "./price-jsonb-transform-quantity.js";
 import {
+  PriceOverrideSource,
+  PriceOverrideSource$inboundSchema,
+} from "./price-override-source.js";
+import {
   PricePriceTier,
   PricePriceTier$inboundSchema,
 } from "./price-price-tier.js";
@@ -148,6 +152,14 @@ export type PriceResponse = {
    */
   minQuantity?: string | null | undefined;
   /**
+   * OverriddenPriceID is the plan or add-on price version this subscription price's amounts are computed
+   *
+   * @remarks
+   * from. Set only when override_source is MARKUP.
+   */
+  overriddenPriceId?: string | undefined;
+  overrideSource?: PriceOverrideSource | undefined;
+  /**
    * ParentPriceID references the root price (always set for price lineage tracking)
    */
   parentPriceId?: string | undefined;
@@ -240,6 +252,8 @@ export const PriceResponse$inboundSchema: z.ZodMiniType<
     meter: types.optional(MeterResponse$inboundSchema),
     meter_id: types.optional(types.string()),
     min_quantity: z.optional(z.nullable(types.string())),
+    overridden_price_id: types.optional(types.string()),
+    override_source: types.optional(PriceOverrideSource$inboundSchema),
     parent_price_id: types.optional(types.string()),
     plan: types.optional(z.lazy(() => PlanResponse$inboundSchema)),
     price_unit: types.optional(types.string()),
@@ -286,6 +300,8 @@ export const PriceResponse$inboundSchema: z.ZodMiniType<
       "lookup_key": "lookupKey",
       "meter_id": "meterId",
       "min_quantity": "minQuantity",
+      "overridden_price_id": "overriddenPriceId",
+      "override_source": "overrideSource",
       "parent_price_id": "parentPriceId",
       "price_unit": "priceUnit",
       "price_unit_amount": "priceUnitAmount",

@@ -221,6 +221,13 @@ export type CreateSubscriptionRequest = {
    */
   lineItems?: Array<CreateSubscriptionLineItemRequest> | undefined;
   lookupKey?: string | undefined;
+  /**
+   * MarkupPercent raises every usage price from the plan by this percentage for this subscription.
+   *
+   * @remarks
+   * Greater than 0 and at most 1000, with at most 2 decimal places. Cannot be used with phases.
+   */
+  markupPercent?: string | undefined;
   metadata?: { [k: string]: string } | undefined;
   /**
    * Deprecated: use POST /commitments instead.
@@ -308,6 +315,7 @@ export type CreateSubscriptionRequest$Outbound = {
   line_item_grouping?: string | undefined;
   line_items?: Array<CreateSubscriptionLineItemRequest$Outbound> | undefined;
   lookup_key?: string | undefined;
+  markup_percent?: string | undefined;
   metadata?: { [k: string]: string } | undefined;
   overage_factor?: string | undefined;
   override_entitlements?:
@@ -372,6 +380,7 @@ export const CreateSubscriptionRequest$outboundSchema: z.ZodMiniType<
       z.array(CreateSubscriptionLineItemRequest$outboundSchema),
     ),
     lookupKey: z.optional(z.string()),
+    markupPercent: z.optional(z.string()),
     metadata: z.optional(z.record(z.string(), z.string())),
     overageFactor: z.optional(z.string()),
     overrideEntitlements: z.optional(
@@ -425,6 +434,7 @@ export const CreateSubscriptionRequest$outboundSchema: z.ZodMiniType<
       lineItemGrouping: "line_item_grouping",
       lineItems: "line_items",
       lookupKey: "lookup_key",
+      markupPercent: "markup_percent",
       overageFactor: "overage_factor",
       overrideEntitlements: "override_entitlements",
       overrideLineItems: "override_line_items",

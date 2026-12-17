@@ -12,8 +12,13 @@ import {
   PlanChangeScheduleDetails$inboundSchema,
 } from "./plan-change-schedule-details.js";
 import { SDKValidationError } from "./sdk-validation-error.js";
+import {
+  SubModifyMarkupParams,
+  SubModifyMarkupParams$inboundSchema,
+} from "./sub-modify-markup-params.js";
 
 export type ConfigurationDetails = {
+  markupChange?: SubModifyMarkupParams | undefined;
   planChange?: PlanChangeScheduleDetails | undefined;
 };
 
@@ -23,10 +28,12 @@ export const ConfigurationDetails$inboundSchema: z.ZodMiniType<
   unknown
 > = z.pipe(
   z.object({
+    markup_change: types.optional(SubModifyMarkupParams$inboundSchema),
     plan_change: types.optional(PlanChangeScheduleDetails$inboundSchema),
   }),
   z.transform((v) => {
     return remap$(v, {
+      "markup_change": "markupChange",
       "plan_change": "planChange",
     });
   }),
