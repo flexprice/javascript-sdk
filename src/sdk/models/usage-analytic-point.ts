@@ -12,6 +12,10 @@ import { SDKValidationError } from "./sdk-validation-error.js";
 
 export type UsageAnalyticPoint = {
   /**
+   * AllocatedCommitmentCost is the share of scheduled and invoiced instalments for this capacity. It is excluded from billed cost.
+   */
+  allocatedCommitmentCost?: string | undefined;
+  /**
    * Buckets lists every commitment bucket this (possibly rolled-up) window
    *
    * @remarks
@@ -59,6 +63,7 @@ export const UsageAnalyticPoint$inboundSchema: z.ZodMiniType<
   unknown
 > = z.pipe(
   z.object({
+    allocated_commitment_cost: types.optional(types.string()),
     buckets: types.optional(z.array(PointBucket$inboundSchema)),
     committed_amount: types.optional(types.string()),
     committed_quantity: types.optional(types.string()),
@@ -79,6 +84,7 @@ export const UsageAnalyticPoint$inboundSchema: z.ZodMiniType<
   }),
   z.transform((v) => {
     return remap$(v, {
+      "allocated_commitment_cost": "allocatedCommitmentCost",
       "committed_amount": "committedAmount",
       "committed_quantity": "committedQuantity",
       "computed_commitment_utilized_amount": "computedCommitmentUtilizedAmount",

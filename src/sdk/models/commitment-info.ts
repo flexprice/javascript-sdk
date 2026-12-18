@@ -21,6 +21,10 @@ import { SDKValidationError } from "./sdk-validation-error.js";
 
 export type CommitmentInfo = {
   /**
+   * AllocatedCommitmentCost is the share of scheduled and invoiced instalments for this capacity. It is excluded from billed cost.
+   */
+  allocatedCommitmentCost?: string | undefined;
+  /**
    * Amount is the commitment amount (v1), or computed_commitment_utilized_amount + computed_true_up_amount (v2).
    */
   amount?: string | undefined;
@@ -60,6 +64,7 @@ export const CommitmentInfo$inboundSchema: z.ZodMiniType<
   unknown
 > = z.pipe(
   z.object({
+    allocated_commitment_cost: types.optional(types.string()),
     amount: types.optional(types.string()),
     committed_amount: types.optional(types.string()),
     committed_quantity: types.optional(types.string()),
@@ -80,6 +85,7 @@ export const CommitmentInfo$inboundSchema: z.ZodMiniType<
   }),
   z.transform((v) => {
     return remap$(v, {
+      "allocated_commitment_cost": "allocatedCommitmentCost",
       "committed_amount": "committedAmount",
       "committed_quantity": "committedQuantity",
       "computed_commitment_utilized_amount": "computedCommitmentUtilizedAmount",
@@ -99,6 +105,7 @@ export const CommitmentInfo$inboundSchema: z.ZodMiniType<
 );
 /** @internal */
 export type CommitmentInfo$Outbound = {
+  allocated_commitment_cost?: string | undefined;
   amount?: string | undefined;
   committed_amount?: string | undefined;
   committed_quantity?: string | undefined;
@@ -124,6 +131,7 @@ export const CommitmentInfo$outboundSchema: z.ZodMiniType<
   CommitmentInfo
 > = z.pipe(
   z.object({
+    allocatedCommitmentCost: z.optional(z.string()),
     amount: z.optional(z.string()),
     committedAmount: z.optional(z.string()),
     committedQuantity: z.optional(z.string()),
@@ -144,6 +152,7 @@ export const CommitmentInfo$outboundSchema: z.ZodMiniType<
   }),
   z.transform((v) => {
     return remap$(v, {
+      allocatedCommitmentCost: "allocated_commitment_cost",
       committedAmount: "committed_amount",
       committedQuantity: "committed_quantity",
       computedCommitmentUtilizedAmount: "computed_commitment_utilized_amount",
