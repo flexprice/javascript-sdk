@@ -24,6 +24,8 @@ export type CommitmentInfo = {
    * Amount is the commitment amount (v1), or computed_commitment_utilized_amount + computed_true_up_amount (v2).
    */
   amount?: string | undefined;
+  committedAmount?: string | undefined;
+  committedQuantity?: string | undefined;
   computedCommitmentUtilizedAmount?: string | undefined;
   /**
    * Usage units behind the computed amounts: usage a billing-terms commitment covers counts as utilized at no
@@ -48,6 +50,8 @@ export type CommitmentInfo = {
   quantity?: string | undefined;
   trueUpEnabled?: boolean | undefined;
   type?: CommitmentType | undefined;
+  unusedAmount?: string | undefined;
+  unusedQuantity?: string | undefined;
 };
 
 /** @internal */
@@ -57,6 +61,8 @@ export const CommitmentInfo$inboundSchema: z.ZodMiniType<
 > = z.pipe(
   z.object({
     amount: types.optional(types.string()),
+    committed_amount: types.optional(types.string()),
+    committed_quantity: types.optional(types.string()),
     computed_commitment_utilized_amount: types.optional(types.string()),
     computed_commitment_utilized_quantity: types.optional(types.string()),
     computed_overage_amount: types.optional(types.string()),
@@ -69,9 +75,13 @@ export const CommitmentInfo$inboundSchema: z.ZodMiniType<
     quantity: types.optional(types.string()),
     true_up_enabled: types.optional(types.boolean()),
     type: types.optional(CommitmentType$inboundSchema),
+    unused_amount: types.optional(types.string()),
+    unused_quantity: types.optional(types.string()),
   }),
   z.transform((v) => {
     return remap$(v, {
+      "committed_amount": "committedAmount",
+      "committed_quantity": "committedQuantity",
       "computed_commitment_utilized_amount": "computedCommitmentUtilizedAmount",
       "computed_commitment_utilized_quantity":
         "computedCommitmentUtilizedQuantity",
@@ -82,12 +92,16 @@ export const CommitmentInfo$inboundSchema: z.ZodMiniType<
       "is_windowed": "isWindowed",
       "overage_factor": "overageFactor",
       "true_up_enabled": "trueUpEnabled",
+      "unused_amount": "unusedAmount",
+      "unused_quantity": "unusedQuantity",
     });
   }),
 );
 /** @internal */
 export type CommitmentInfo$Outbound = {
   amount?: string | undefined;
+  committed_amount?: string | undefined;
+  committed_quantity?: string | undefined;
   computed_commitment_utilized_amount?: string | undefined;
   computed_commitment_utilized_quantity?: string | undefined;
   computed_overage_amount?: string | undefined;
@@ -100,6 +114,8 @@ export type CommitmentInfo$Outbound = {
   quantity?: string | undefined;
   true_up_enabled?: boolean | undefined;
   type?: string | undefined;
+  unused_amount?: string | undefined;
+  unused_quantity?: string | undefined;
 };
 
 /** @internal */
@@ -109,6 +125,8 @@ export const CommitmentInfo$outboundSchema: z.ZodMiniType<
 > = z.pipe(
   z.object({
     amount: z.optional(z.string()),
+    committedAmount: z.optional(z.string()),
+    committedQuantity: z.optional(z.string()),
     computedCommitmentUtilizedAmount: z.optional(z.string()),
     computedCommitmentUtilizedQuantity: z.optional(z.string()),
     computedOverageAmount: z.optional(z.string()),
@@ -121,9 +139,13 @@ export const CommitmentInfo$outboundSchema: z.ZodMiniType<
     quantity: z.optional(z.string()),
     trueUpEnabled: z.optional(z.boolean()),
     type: z.optional(CommitmentType$outboundSchema),
+    unusedAmount: z.optional(z.string()),
+    unusedQuantity: z.optional(z.string()),
   }),
   z.transform((v) => {
     return remap$(v, {
+      committedAmount: "committed_amount",
+      committedQuantity: "committed_quantity",
       computedCommitmentUtilizedAmount: "computed_commitment_utilized_amount",
       computedCommitmentUtilizedQuantity:
         "computed_commitment_utilized_quantity",
@@ -134,6 +156,8 @@ export const CommitmentInfo$outboundSchema: z.ZodMiniType<
       isWindowed: "is_windowed",
       overageFactor: "overage_factor",
       trueUpEnabled: "true_up_enabled",
+      unusedAmount: "unused_amount",
+      unusedQuantity: "unused_quantity",
     });
   }),
 );
