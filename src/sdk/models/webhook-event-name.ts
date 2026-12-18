@@ -91,6 +91,11 @@ export const WebhookEventName = {
   MandateSetupAttemptFailed: "mandate.setup_attempt_failed",
   MandateSetupExpired: "mandate.setup_expired",
   EventRejected: "event.rejected",
+  MarketplaceUsageReportFailed: "marketplace.usage_report.failed",
+  MarketplaceUsageReportSucceeded: "marketplace.usage_report.succeeded",
+  MarketplaceConnectionAuthFailed: "marketplace.connection.auth_failed",
+  MarketplaceUsageFlushCompleted: "marketplace.usage_flush.completed",
+  MarketplaceUsageFlushFailed: "marketplace.usage_flush.failed",
 } as const;
 export type WebhookEventName = OpenEnum<typeof WebhookEventName>;
 

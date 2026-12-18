@@ -58,7 +58,47 @@ export const UsageRecordSyncEntry$inboundSchema: z.ZodMiniType<
     });
   }),
 );
+/** @internal */
+export type UsageRecordSyncEntry$Outbound = {
+  agreement_id?: string | undefined;
+  connection_id?: string | undefined;
+  reporting_id?: string | undefined;
+  skip_reason?: string | undefined;
+  skipped?: boolean | undefined;
+  synced_at?: string | undefined;
+};
 
+/** @internal */
+export const UsageRecordSyncEntry$outboundSchema: z.ZodMiniType<
+  UsageRecordSyncEntry$Outbound,
+  UsageRecordSyncEntry
+> = z.pipe(
+  z.object({
+    agreementId: z.optional(z.string()),
+    connectionId: z.optional(z.string()),
+    reportingId: z.optional(z.string()),
+    skipReason: z.optional(z.string()),
+    skipped: z.optional(z.boolean()),
+    syncedAt: z.optional(z.pipe(z.date(), z.transform(v => v.toISOString()))),
+  }),
+  z.transform((v) => {
+    return remap$(v, {
+      agreementId: "agreement_id",
+      connectionId: "connection_id",
+      reportingId: "reporting_id",
+      skipReason: "skip_reason",
+      syncedAt: "synced_at",
+    });
+  }),
+);
+
+export function usageRecordSyncEntryToJSON(
+  usageRecordSyncEntry: UsageRecordSyncEntry,
+): string {
+  return JSON.stringify(
+    UsageRecordSyncEntry$outboundSchema.parse(usageRecordSyncEntry),
+  );
+}
 export function usageRecordSyncEntryFromJSON(
   jsonString: string,
 ): SafeParseResult<UsageRecordSyncEntry, SDKValidationError> {
