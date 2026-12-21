@@ -26,6 +26,7 @@ export const SystemEntityType = {
   Commitment: "commitment",
   BillingTerm: "billing_term",
   BillingInstalment: "billing_instalment",
+  WorkflowRun: "workflow_run",
 } as const;
 export type SystemEntityType = OpenEnum<typeof SystemEntityType>;
 
