@@ -96,6 +96,8 @@ export const WebhookEventName = {
   MarketplaceConnectionAuthFailed: "marketplace.connection.auth_failed",
   MarketplaceUsageFlushCompleted: "marketplace.usage_flush.completed",
   MarketplaceUsageFlushFailed: "marketplace.usage_flush.failed",
+  PriceSyncCompleted: "price_sync.completed",
+  PriceProductChanged: "price.product_changed",
 } as const;
 export type WebhookEventName = OpenEnum<typeof WebhookEventName>;
 

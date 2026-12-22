@@ -10,6 +10,7 @@ export const SystemEntityType = {
   Feature: "feature",
   Customer: "customer",
   Plan: "plan",
+  Addon: "addon",
   Subscription: "subscription",
   Invoice: "invoice",
   Payment: "payment",
