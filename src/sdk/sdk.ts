@@ -53,6 +53,7 @@ import { UsageRecords } from "./usage-records.js";
 import { Users } from "./users.js";
 import { Wallets } from "./wallets.js";
 import { WorkflowActions } from "./workflow-actions.js";
+import { WorkflowRuns } from "./workflow-runs.js";
 import { Workflow } from "./workflow.js";
 import { Workflows } from "./workflows.js";
 
@@ -312,6 +313,11 @@ export class Flexprice extends ClientSDK {
   private _workflowActions?: WorkflowActions;
   get workflowActions(): WorkflowActions {
     return (this._workflowActions ??= new WorkflowActions(this._options));
+  }
+
+  private _workflowRuns?: WorkflowRuns;
+  get workflowRuns(): WorkflowRuns {
+    return (this._workflowRuns ??= new WorkflowRuns(this._options));
   }
 
   private _workflows?: Workflows;

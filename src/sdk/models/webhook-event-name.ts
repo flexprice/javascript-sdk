@@ -28,6 +28,8 @@ export const WebhookEventName = {
   CommitmentCreated: "commitment.created",
   CommitmentUpdated: "commitment.updated",
   CommitmentTerminated: "commitment.terminated",
+  WorkflowRunCompleted: "workflow_run.completed",
+  WorkflowRunFailed: "workflow_run.failed",
   BillingTermsCreated: "billing_terms.created",
   BillingTermsUpdated: "billing_terms.updated",
   BillingInstalmentCreated: "billing_instalment.created",
