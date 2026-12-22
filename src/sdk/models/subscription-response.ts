@@ -71,6 +71,10 @@ import {
   SubscriptionPhaseResponse$inboundSchema,
 } from "./subscription-phase-response.js";
 import {
+  SubscriptionPricingMode,
+  SubscriptionPricingMode$inboundSchema,
+} from "./subscription-pricing-mode.js";
+import {
   SubscriptionStatus,
   SubscriptionStatus$inboundSchema,
 } from "./subscription-status.js";
@@ -284,6 +288,7 @@ export type SubscriptionResponse = {
    * PlanID is the identifier for the plan in our system
    */
   planId?: string | undefined;
+  pricingMode?: SubscriptionPricingMode | undefined;
   prorationBehavior?: ProrationBehavior | undefined;
   settings?: SettingsOverride | undefined;
   /**
@@ -389,6 +394,7 @@ export const SubscriptionResponse$inboundSchema: z.ZodMiniType<
     phases: types.optional(z.array(SubscriptionPhaseResponse$inboundSchema)),
     plan: types.optional(PlanResponse$inboundSchema),
     plan_id: types.optional(types.string()),
+    pricing_mode: types.optional(SubscriptionPricingMode$inboundSchema),
     proration_behavior: types.optional(ProrationBehavior$inboundSchema),
     settings: types.optional(SettingsOverride$inboundSchema),
     start_date: types.optional(types.date()),
@@ -445,6 +451,7 @@ export const SubscriptionResponse$inboundSchema: z.ZodMiniType<
       "payment_terms_days": "paymentTermsDays",
       "payment_terms_type": "paymentTermsType",
       "plan_id": "planId",
+      "pricing_mode": "pricingMode",
       "proration_behavior": "prorationBehavior",
       "start_date": "startDate",
       "subscription_status": "subscriptionStatus",

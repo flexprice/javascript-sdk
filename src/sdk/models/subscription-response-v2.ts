@@ -63,6 +63,10 @@ import {
   SubscriptionPhaseResponse$inboundSchema,
 } from "./subscription-phase-response.js";
 import {
+  SubscriptionPricingMode,
+  SubscriptionPricingMode$inboundSchema,
+} from "./subscription-pricing-mode.js";
+import {
   SubscriptionStatus,
   SubscriptionStatus$inboundSchema,
 } from "./subscription-status.js";
@@ -279,6 +283,7 @@ export type SubscriptionResponseV2 = {
    * changes have not yet been reconciled into this subscription's line items.
    */
   planPricesOutOfSync?: boolean | undefined;
+  pricingMode?: SubscriptionPricingMode | undefined;
   prorationBehavior?: ProrationBehavior | undefined;
   settings?: SettingsOverride | undefined;
   /**
@@ -380,6 +385,7 @@ export const SubscriptionResponseV2$inboundSchema: z.ZodMiniType<
     plan: types.optional(PlanResponse$inboundSchema),
     plan_id: types.optional(types.string()),
     plan_prices_out_of_sync: types.optional(types.boolean()),
+    pricing_mode: types.optional(SubscriptionPricingMode$inboundSchema),
     proration_behavior: types.optional(ProrationBehavior$inboundSchema),
     settings: types.optional(SettingsOverride$inboundSchema),
     start_date: types.optional(types.date()),
@@ -435,6 +441,7 @@ export const SubscriptionResponseV2$inboundSchema: z.ZodMiniType<
       "payment_terms_type": "paymentTermsType",
       "plan_id": "planId",
       "plan_prices_out_of_sync": "planPricesOutOfSync",
+      "pricing_mode": "pricingMode",
       "proration_behavior": "prorationBehavior",
       "start_date": "startDate",
       "subscription_status": "subscriptionStatus",

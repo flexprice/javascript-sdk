@@ -920,6 +920,7 @@ export * from "./subscription-pause-response.js";
 export * from "./subscription-phase-create-request.js";
 export * from "./subscription-phase-response.js";
 export * from "./subscription-price-create-request.js";
+export * from "./subscription-pricing-mode.js";
 export * from "./subscription-response-v2.js";
 export * from "./subscription-response.js";
 export * from "./subscription-schedule-change-type.js";

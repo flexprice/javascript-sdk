@@ -101,6 +101,10 @@ import {
   SubscriptionPhaseCreateRequest$outboundSchema,
 } from "./subscription-phase-create-request.js";
 import {
+  SubscriptionPricingMode,
+  SubscriptionPricingMode$outboundSchema,
+} from "./subscription-pricing-mode.js";
+import {
   SubscriptionStatus,
   SubscriptionStatus$outboundSchema,
 } from "./subscription-status.js";
@@ -253,6 +257,7 @@ export type CreateSubscriptionRequest = {
   paymentTermsType?: PaymentTermsType | undefined;
   phases?: Array<SubscriptionPhaseCreateRequest> | undefined;
   planId: string;
+  pricingMode?: SubscriptionPricingMode | undefined;
   prorationBehavior?: ProrationBehavior | undefined;
   settings?: SettingsOverride | undefined;
   startDate?: Date | undefined;
@@ -328,6 +333,7 @@ export type CreateSubscriptionRequest$Outbound = {
   payment_terms_type?: string | undefined;
   phases?: Array<SubscriptionPhaseCreateRequest$Outbound> | undefined;
   plan_id: string;
+  pricing_mode?: string | undefined;
   proration_behavior?: string | undefined;
   settings?: SettingsOverride$Outbound | undefined;
   start_date?: string | undefined;
@@ -397,6 +403,7 @@ export const CreateSubscriptionRequest$outboundSchema: z.ZodMiniType<
     paymentTermsType: z.optional(PaymentTermsType$outboundSchema),
     phases: z.optional(z.array(SubscriptionPhaseCreateRequest$outboundSchema)),
     planId: z.string(),
+    pricingMode: z.optional(SubscriptionPricingMode$outboundSchema),
     prorationBehavior: z.optional(ProrationBehavior$outboundSchema),
     settings: z.optional(SettingsOverride$outboundSchema),
     startDate: z.optional(z.pipe(z.date(), z.transform(v => v.toISOString()))),
@@ -443,6 +450,7 @@ export const CreateSubscriptionRequest$outboundSchema: z.ZodMiniType<
       paymentTermsDays: "payment_terms_days",
       paymentTermsType: "payment_terms_type",
       planId: "plan_id",
+      pricingMode: "pricing_mode",
       prorationBehavior: "proration_behavior",
       startDate: "start_date",
       subscriptionCoupons: "subscription_coupons",
