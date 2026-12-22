@@ -31,7 +31,7 @@ export type ArrWaterfallRequest = {
   customerIds?: Array<string> | undefined;
   discounts?: ARRWaterfallDiscounts | undefined;
   /**
-   * YYYY-MM-DD; defaults to current period end
+   * YYYY-MM-DD; defaults to today, and a later date reads up to today
    */
   endDate?: string | undefined;
   granularity?: ARRWaterfallGranularity | undefined;
