@@ -35,6 +35,15 @@ export type SubscriptionChangeV2Request = {
   changeAt?: ScheduleType | undefined;
   entityPolicies?: SubscriptionChangeEntityPolicies | undefined;
   idempotencyKey?: string | undefined;
+  /**
+   * IncludePriceIDs selects target plan prices to attach, with the same rules as subscription create.
+   *
+   * @remarks
+   * Omitted: those whose billing_period and billing_period_count both match the subscription, plus ONETIME.
+   * []: none. A list: only those IDs. A deferred change checks the list again when it takes effect and
+   * fails if a listed price has since ended.
+   */
+  includePriceIds?: Array<string> | undefined;
   metadata?: { [k: string]: string } | undefined;
   onConflictPolicies?: SubscriptionChangeConflictPolicies | undefined;
   prorationBehavior: ProrationBehavior;
@@ -48,6 +57,7 @@ export type SubscriptionChangeV2Request$Outbound = {
   change_at?: string | undefined;
   entity_policies?: SubscriptionChangeEntityPolicies$Outbound | undefined;
   idempotency_key?: string | undefined;
+  include_price_ids?: Array<string> | undefined;
   metadata?: { [k: string]: string } | undefined;
   on_conflict_policies?:
     | SubscriptionChangeConflictPolicies$Outbound
@@ -67,6 +77,7 @@ export const SubscriptionChangeV2Request$outboundSchema: z.ZodMiniType<
     changeAt: z.optional(ScheduleType$outboundSchema),
     entityPolicies: z.optional(SubscriptionChangeEntityPolicies$outboundSchema),
     idempotencyKey: z.optional(z.string()),
+    includePriceIds: z.optional(z.array(z.string())),
     metadata: z.optional(z.record(z.string(), z.string())),
     onConflictPolicies: z.optional(
       SubscriptionChangeConflictPolicies$outboundSchema,
@@ -81,6 +92,7 @@ export const SubscriptionChangeV2Request$outboundSchema: z.ZodMiniType<
       changeAt: "change_at",
       entityPolicies: "entity_policies",
       idempotencyKey: "idempotency_key",
+      includePriceIds: "include_price_ids",
       onConflictPolicies: "on_conflict_policies",
       prorationBehavior: "proration_behavior",
       targetPlanId: "target_plan_id",

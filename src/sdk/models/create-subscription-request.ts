@@ -197,17 +197,12 @@ export type CreateSubscriptionRequest = {
   fxRates?: Array<InlineFXRate> | undefined;
   gatewayPaymentMethodId?: string | undefined;
   /**
-   * IncludePriceIDs selects which plan prices to attach. Nil/omitted attaches matching-cadence
+   * IncludePriceIDs selects plan prices to attach. Omitted: those whose billing_period and billing_period_count
    *
    * @remarks
-   * prices plus ONETIME; [] attaches none (LineItems extras still apply); a non-empty list
-   * attaches only those IDs. Each listed ID must belong to the plan, match the subscription
-   * currency, and have a cadence that equals or strictly divides the subscription cadence.
-   * Pointer-slice distinguishes nil from [].
-   * NOTE: no `dive,required` on this tag — swaggo misinterprets `required`
-   * inside `dive` as marking the whole field required, which then shows up
-   * in the OpenAPI schema and breaks callers that omit the field. Per-element
-   * non-emptiness is enforced explicitly in Validate() below.
+   * both match the subscription, plus ONETIME. []: none; line_items still apply. A list: only those IDs, each
+   * from the plan, in the subscription currency, on a cadence that equals, divides or is a whole multiple of
+   * the subscription's. No `dive,required` tag: swaggo would mark the whole field required.
    */
   includePriceIds?: Array<string> | undefined;
   inheritance?: SubscriptionInheritanceConfig | undefined;
