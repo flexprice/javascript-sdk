@@ -367,7 +367,10 @@ export class Subscriptions extends ClientSDK {
    * Execute subscription plan change
    *
    * @remarks
+   * Deprecated: use POST /subscriptions/{id}/change/v2/execute, which keeps the same subscription. Use this endpoint only to change the billing interval or to change a parent subscription, which v2 does not support.
    * Use when applying a plan change (e.g. upgrade or downgrade). Executes proration and generates invoice or credit as needed.
+   *
+   * @deprecated method: This will be removed in a future release, please migrate away from it as soon as possible.
    */
   async executeSubscriptionChange(
     id: string,
@@ -386,7 +389,10 @@ export class Subscriptions extends ClientSDK {
    * Preview subscription plan change
    *
    * @remarks
+   * Deprecated: use POST /subscriptions/{id}/change/v2/preview, which keeps the same subscription. Use this endpoint only to change the billing interval or to change a parent subscription, which v2 does not support.
    * Use when showing a customer the cost of a plan change before they confirm (e.g. upgrade/downgrade preview with proration).
+   *
+   * @deprecated method: This will be removed in a future release, please migrate away from it as soon as possible.
    */
   async previewSubscriptionChange(
     id: string,
@@ -402,7 +408,7 @@ export class Subscriptions extends ClientSDK {
   }
 
   /**
-   * Execute a plan change (v2, swap in place)
+   * Execute a plan change
    *
    * @remarks
    * Change a subscription's plan in place. Subscription id, billing anchor and period bounds are preserved; line items are sliced and settled in one transaction.
@@ -429,7 +435,7 @@ export class Subscriptions extends ClientSDK {
   }
 
   /**
-   * Preview a plan change (v2, swap in place)
+   * Preview a plan change
    *
    * @remarks
    * Preview a subscription plan change without writing. Swap-in-place: subscription id, billing anchor and period bounds are preserved.
