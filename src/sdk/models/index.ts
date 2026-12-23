@@ -454,6 +454,7 @@ export * from "./get-collections-board-column-op.js";
 export * from "./get-collections-board-op.js";
 export * from "./get-commitment-billing-terms-op.js";
 export * from "./get-commitment-op.js";
+export * from "./get-contract-document-op.js";
 export * from "./get-contract-op.js";
 export * from "./get-contract-review-op.js";
 export * from "./get-cost-analytics-request.js";

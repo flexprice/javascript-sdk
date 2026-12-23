@@ -4,6 +4,10 @@
 
 import { contractsActivateContract } from "../funcs/contracts-activate-contract.js";
 import { contractsCompleteContractDraft } from "../funcs/contracts-complete-contract-draft.js";
+import {
+  contractsGetContractDocument,
+  GetContractDocumentAcceptEnum,
+} from "../funcs/contracts-get-contract-document.js";
 import { contractsGetContractReview } from "../funcs/contracts-get-contract-review.js";
 import { contractsGetContract } from "../funcs/contracts-get-contract.js";
 import { contractsQueryContract } from "../funcs/contracts-query-contract.js";
@@ -12,6 +16,8 @@ import { contractsUploadContract } from "../funcs/contracts-upload-contract.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import { unwrapAsync } from "../types/fp.js";
 import * as models from "./models/index.js";
+
+export { GetContractDocumentAcceptEnum } from "../funcs/contracts-get-contract-document.js";
 
 export class Contracts extends ClientSDK {
   /**
@@ -99,6 +105,25 @@ export class Contracts extends ClientSDK {
       this,
       id,
       body,
+      options,
+    ));
+  }
+
+  /**
+   * Get contract document
+   *
+   * @remarks
+   * Use to open or download the file a contract was uploaded from, exactly as it was uploaded. Contracts that were not uploaded have none.
+   */
+  async getContractDocument(
+    id: string,
+    options?: RequestOptions & {
+      acceptHeaderOverride?: GetContractDocumentAcceptEnum;
+    },
+  ): Promise<models.GetContractDocumentResponse> {
+    return unwrapAsync(contractsGetContractDocument(
+      this,
+      id,
       options,
     ));
   }
