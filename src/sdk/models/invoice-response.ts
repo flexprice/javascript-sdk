@@ -148,8 +148,8 @@ export type InvoiceResponse = {
    *
    * @remarks
    * however many prices or charge periods it was billed over. A combined row lists its sources in line_item_ids,
-   * has no price_id when their prices differ, and reuses the id of its latest source. Omitted when nothing
-   * combines; show line_items then. Edits and credit notes always work on line_items.
+   * has no price_id when they were not all billed at one rate, and reuses the id of its latest source. Omitted
+   * when nothing combines; show line_items then. Edits and credit notes always work on line_items.
    */
   groupedLineItems?: Array<InvoiceLineItemResponse> | undefined;
   /**
