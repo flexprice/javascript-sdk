@@ -9,6 +9,10 @@ import {
   ARRWaterfallClassifyBy$outboundSchema,
 } from "./arr-waterfall-classify-by.js";
 import {
+  ARRWaterfallCustomerView,
+  ARRWaterfallCustomerView$outboundSchema,
+} from "./arr-waterfall-customer-view.js";
+import {
   ARRWaterfallDiscounts,
   ARRWaterfallDiscounts$outboundSchema,
 } from "./arr-waterfall-discounts.js";
@@ -29,6 +33,7 @@ export type ArrWaterfallRequest = {
   classifyBy?: ARRWaterfallClassifyBy | undefined;
   currency?: string | undefined;
   customerIds?: Array<string> | undefined;
+  customerView?: ARRWaterfallCustomerView | undefined;
   discounts?: ARRWaterfallDiscounts | undefined;
   /**
    * YYYY-MM-DD; defaults to today, and a later date reads up to today
@@ -53,6 +58,7 @@ export type ArrWaterfallRequest$Outbound = {
   classify_by?: string | undefined;
   currency?: string | undefined;
   customer_ids?: Array<string> | undefined;
+  customer_view?: string | undefined;
   discounts?: string | undefined;
   end_date?: string | undefined;
   granularity?: string | undefined;
@@ -75,6 +81,7 @@ export const ArrWaterfallRequest$outboundSchema: z.ZodMiniType<
     classifyBy: z.optional(ARRWaterfallClassifyBy$outboundSchema),
     currency: z.optional(z.string()),
     customerIds: z.optional(z.array(z.string())),
+    customerView: z.optional(ARRWaterfallCustomerView$outboundSchema),
     discounts: z.optional(ARRWaterfallDiscounts$outboundSchema),
     endDate: z.optional(z.string()),
     granularity: z.optional(ARRWaterfallGranularity$outboundSchema),
@@ -91,6 +98,7 @@ export const ArrWaterfallRequest$outboundSchema: z.ZodMiniType<
     return remap$(v, {
       classifyBy: "classify_by",
       customerIds: "customer_ids",
+      customerView: "customer_view",
       endDate: "end_date",
       includeItems: "include_items",
       planIds: "plan_ids",

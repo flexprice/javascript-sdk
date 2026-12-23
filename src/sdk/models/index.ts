@@ -60,6 +60,7 @@ export * from "./analytics-view-definition.js";
 export * from "./application-status.js";
 export * from "./arr-waterfall-classify-by.js";
 export * from "./arr-waterfall-customer-counts.js";
+export * from "./arr-waterfall-customer-view.js";
 export * from "./arr-waterfall-discounts.js";
 export * from "./arr-waterfall-granularity.js";
 export * from "./arr-waterfall-item.js";
