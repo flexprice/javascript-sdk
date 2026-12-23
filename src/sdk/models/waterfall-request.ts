@@ -11,7 +11,7 @@ import {
 
 export type WaterfallRequest = {
   /**
-   * report date: pending and scheduled split here; defaults to now
+   * report date: months ended by it get balances, and a range ended by it is forecast at it; defaults to now
    */
   asOf?: string | undefined;
   contractIds?: Array<string> | undefined;
