@@ -28,6 +28,8 @@ export const WebhookEventName = {
   CommitmentCreated: "commitment.created",
   CommitmentUpdated: "commitment.updated",
   CommitmentTerminated: "commitment.terminated",
+  WorkflowRunCompleted: "workflow_run.completed",
+  WorkflowRunFailed: "workflow_run.failed",
   BillingTermsCreated: "billing_terms.created",
   BillingTermsUpdated: "billing_terms.updated",
   BillingInstalmentCreated: "billing_instalment.created",
@@ -91,6 +93,13 @@ export const WebhookEventName = {
   MandateSetupAttemptFailed: "mandate.setup_attempt_failed",
   MandateSetupExpired: "mandate.setup_expired",
   EventRejected: "event.rejected",
+  MarketplaceUsageReportFailed: "marketplace.usage_report.failed",
+  MarketplaceUsageReportSucceeded: "marketplace.usage_report.succeeded",
+  MarketplaceConnectionAuthFailed: "marketplace.connection.auth_failed",
+  MarketplaceUsageFlushCompleted: "marketplace.usage_flush.completed",
+  MarketplaceUsageFlushFailed: "marketplace.usage_flush.failed",
+  PriceSyncCompleted: "price_sync.completed",
+  PriceProductChanged: "price.product_changed",
 } as const;
 export type WebhookEventName = OpenEnum<typeof WebhookEventName>;
 

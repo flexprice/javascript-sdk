@@ -63,6 +63,10 @@ import {
   SubscriptionPhaseResponse$inboundSchema,
 } from "./subscription-phase-response.js";
 import {
+  SubscriptionPricingMode,
+  SubscriptionPricingMode$inboundSchema,
+} from "./subscription-pricing-mode.js";
+import {
   SubscriptionStatus,
   SubscriptionStatus$inboundSchema,
 } from "./subscription-status.js";
@@ -228,6 +232,10 @@ export type SubscriptionResponseV2 = {
    * LookupKey is the key used to lookup the subscription in our system
    */
   lookupKey?: string | undefined;
+  /**
+   * MarkupPercent is the percentage added to the plan's usage prices. Nil means no markup.
+   */
+  markupPercent?: string | undefined;
   metadata?: { [k: string]: string } | undefined;
   /**
    * OverageFactor is a multiplier applied to usage beyond the commitment amount
@@ -275,6 +283,7 @@ export type SubscriptionResponseV2 = {
    * changes have not yet been reconciled into this subscription's line items.
    */
   planPricesOutOfSync?: boolean | undefined;
+  pricingMode?: SubscriptionPricingMode | undefined;
   prorationBehavior?: ProrationBehavior | undefined;
   settings?: SettingsOverride | undefined;
   /**
@@ -358,6 +367,7 @@ export const SubscriptionResponseV2$inboundSchema: z.ZodMiniType<
       z.array(SubscriptionLineItemResponse$inboundSchema),
     ),
     lookup_key: types.optional(types.string()),
+    markup_percent: types.optional(types.string()),
     metadata: types.optional(z.record(z.string(), types.string())),
     overage_factor: types.optional(types.string()),
     parent_subscription_id: types.optional(types.string()),
@@ -375,6 +385,7 @@ export const SubscriptionResponseV2$inboundSchema: z.ZodMiniType<
     plan: types.optional(PlanResponse$inboundSchema),
     plan_id: types.optional(types.string()),
     plan_prices_out_of_sync: types.optional(types.boolean()),
+    pricing_mode: types.optional(SubscriptionPricingMode$inboundSchema),
     proration_behavior: types.optional(ProrationBehavior$inboundSchema),
     settings: types.optional(SettingsOverride$inboundSchema),
     start_date: types.optional(types.date()),
@@ -420,6 +431,7 @@ export const SubscriptionResponseV2$inboundSchema: z.ZodMiniType<
       "line_item_grouping": "lineItemGrouping",
       "line_items": "lineItems",
       "lookup_key": "lookupKey",
+      "markup_percent": "markupPercent",
       "overage_factor": "overageFactor",
       "parent_subscription_id": "parentSubscriptionId",
       "pause_status": "pauseStatus",
@@ -429,6 +441,7 @@ export const SubscriptionResponseV2$inboundSchema: z.ZodMiniType<
       "payment_terms_type": "paymentTermsType",
       "plan_id": "planId",
       "plan_prices_out_of_sync": "planPricesOutOfSync",
+      "pricing_mode": "pricingMode",
       "proration_behavior": "prorationBehavior",
       "start_date": "startDate",
       "subscription_status": "subscriptionStatus",

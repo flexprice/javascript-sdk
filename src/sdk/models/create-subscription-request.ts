@@ -101,6 +101,10 @@ import {
   SubscriptionPhaseCreateRequest$outboundSchema,
 } from "./subscription-phase-create-request.js";
 import {
+  SubscriptionPricingMode,
+  SubscriptionPricingMode$outboundSchema,
+} from "./subscription-pricing-mode.js";
+import {
   SubscriptionStatus,
   SubscriptionStatus$outboundSchema,
 } from "./subscription-status.js";
@@ -193,17 +197,12 @@ export type CreateSubscriptionRequest = {
   fxRates?: Array<InlineFXRate> | undefined;
   gatewayPaymentMethodId?: string | undefined;
   /**
-   * IncludePriceIDs selects which plan prices to attach. Nil/omitted attaches matching-cadence
+   * IncludePriceIDs selects plan prices to attach. Omitted: those whose billing_period and billing_period_count
    *
    * @remarks
-   * prices plus ONETIME; [] attaches none (LineItems extras still apply); a non-empty list
-   * attaches only those IDs. Each listed ID must belong to the plan, match the subscription
-   * currency, and have a cadence that equals or strictly divides the subscription cadence.
-   * Pointer-slice distinguishes nil from [].
-   * NOTE: no `dive,required` on this tag — swaggo misinterprets `required`
-   * inside `dive` as marking the whole field required, which then shows up
-   * in the OpenAPI schema and breaks callers that omit the field. Per-element
-   * non-emptiness is enforced explicitly in Validate() below.
+   * both match the subscription, plus ONETIME. []: none; line_items still apply. A list: only those IDs, each
+   * from the plan, in the subscription currency, on a cadence that equals, divides or is a whole multiple of
+   * the subscription's. No `dive,required` tag: swaggo would mark the whole field required.
    */
   includePriceIds?: Array<string> | undefined;
   inheritance?: SubscriptionInheritanceConfig | undefined;
@@ -221,6 +220,13 @@ export type CreateSubscriptionRequest = {
    */
   lineItems?: Array<CreateSubscriptionLineItemRequest> | undefined;
   lookupKey?: string | undefined;
+  /**
+   * MarkupPercent raises every usage price from the plan by this percentage for this subscription.
+   *
+   * @remarks
+   * Greater than 0 and at most 1000, with at most 2 decimal places. Cannot be used with phases.
+   */
+  markupPercent?: string | undefined;
   metadata?: { [k: string]: string } | undefined;
   /**
    * Deprecated: use POST /commitments instead.
@@ -246,6 +252,7 @@ export type CreateSubscriptionRequest = {
   paymentTermsType?: PaymentTermsType | undefined;
   phases?: Array<SubscriptionPhaseCreateRequest> | undefined;
   planId: string;
+  pricingMode?: SubscriptionPricingMode | undefined;
   prorationBehavior?: ProrationBehavior | undefined;
   settings?: SettingsOverride | undefined;
   startDate?: Date | undefined;
@@ -308,6 +315,7 @@ export type CreateSubscriptionRequest$Outbound = {
   line_item_grouping?: string | undefined;
   line_items?: Array<CreateSubscriptionLineItemRequest$Outbound> | undefined;
   lookup_key?: string | undefined;
+  markup_percent?: string | undefined;
   metadata?: { [k: string]: string } | undefined;
   overage_factor?: string | undefined;
   override_entitlements?:
@@ -320,6 +328,7 @@ export type CreateSubscriptionRequest$Outbound = {
   payment_terms_type?: string | undefined;
   phases?: Array<SubscriptionPhaseCreateRequest$Outbound> | undefined;
   plan_id: string;
+  pricing_mode?: string | undefined;
   proration_behavior?: string | undefined;
   settings?: SettingsOverride$Outbound | undefined;
   start_date?: string | undefined;
@@ -372,6 +381,7 @@ export const CreateSubscriptionRequest$outboundSchema: z.ZodMiniType<
       z.array(CreateSubscriptionLineItemRequest$outboundSchema),
     ),
     lookupKey: z.optional(z.string()),
+    markupPercent: z.optional(z.string()),
     metadata: z.optional(z.record(z.string(), z.string())),
     overageFactor: z.optional(z.string()),
     overrideEntitlements: z.optional(
@@ -388,6 +398,7 @@ export const CreateSubscriptionRequest$outboundSchema: z.ZodMiniType<
     paymentTermsType: z.optional(PaymentTermsType$outboundSchema),
     phases: z.optional(z.array(SubscriptionPhaseCreateRequest$outboundSchema)),
     planId: z.string(),
+    pricingMode: z.optional(SubscriptionPricingMode$outboundSchema),
     prorationBehavior: z.optional(ProrationBehavior$outboundSchema),
     settings: z.optional(SettingsOverride$outboundSchema),
     startDate: z.optional(z.pipe(z.date(), z.transform(v => v.toISOString()))),
@@ -425,6 +436,7 @@ export const CreateSubscriptionRequest$outboundSchema: z.ZodMiniType<
       lineItemGrouping: "line_item_grouping",
       lineItems: "line_items",
       lookupKey: "lookup_key",
+      markupPercent: "markup_percent",
       overageFactor: "overage_factor",
       overrideEntitlements: "override_entitlements",
       overrideLineItems: "override_line_items",
@@ -433,6 +445,7 @@ export const CreateSubscriptionRequest$outboundSchema: z.ZodMiniType<
       paymentTermsDays: "payment_terms_days",
       paymentTermsType: "payment_terms_type",
       planId: "plan_id",
+      pricingMode: "pricing_mode",
       prorationBehavior: "proration_behavior",
       startDate: "start_date",
       subscriptionCoupons: "subscription_coupons",

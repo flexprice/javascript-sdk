@@ -13,5 +13,6 @@ let value: SuggestionInvoiceCandidate = {};
 | Field              | Type               | Required           | Description        |
 | ------------------ | ------------------ | ------------------ | ------------------ |
 | `amount`           | *string*           | :heavy_minus_sign: | N/A                |
+| `amountRemaining`  | *string*           | :heavy_minus_sign: | N/A                |
 | `invoiceId`        | *string*           | :heavy_minus_sign: | N/A                |
 | `invoiceNumber`    | *string*           | :heavy_minus_sign: | N/A                |

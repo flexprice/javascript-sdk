@@ -5,7 +5,7 @@
 ```typescript
 import { SubscriptionScheduleChangeType } from "@flexprice/sdk/sdk/models";
 
-let value: SubscriptionScheduleChangeType = "plan_change";
+let value: SubscriptionScheduleChangeType = "markup_change";
 
 // Open enum: unrecognized values are captured as Unrecognized<string>
 ```
@@ -13,5 +13,5 @@ let value: SubscriptionScheduleChangeType = "plan_change";
 ## Values
 
 ```typescript
-"plan_change" | "cancellation" | Unrecognized<string>
+"markup_change" | "plan_change" | "cancellation" | Unrecognized<string>
 ```

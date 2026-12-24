@@ -12,6 +12,10 @@ import { SDKValidationError } from "./sdk-validation-error.js";
 
 export type UsageAnalyticPoint = {
   /**
+   * AllocatedCommitmentCost is the share of scheduled and invoiced instalments for this capacity. It is excluded from billed cost.
+   */
+  allocatedCommitmentCost?: string | undefined;
+  /**
    * Buckets lists every commitment bucket this (possibly rolled-up) window
    *
    * @remarks
@@ -23,6 +27,8 @@ export type UsageAnalyticPoint = {
    * bucket — read bucket_summaries for exact per-bucket cost.
    */
   buckets?: Array<PointBucket> | undefined;
+  committedAmount?: string | undefined;
+  committedQuantity?: string | undefined;
   /**
    * Commitment breakdown (only populated for windowed commitments)
    */
@@ -46,6 +52,8 @@ export type UsageAnalyticPoint = {
   eventCount?: number | undefined;
   subtotal?: string | undefined;
   timestamp?: string | undefined;
+  unusedAmount?: string | undefined;
+  unusedQuantity?: string | undefined;
   usage?: string | undefined;
 };
 
@@ -55,7 +63,10 @@ export const UsageAnalyticPoint$inboundSchema: z.ZodMiniType<
   unknown
 > = z.pipe(
   z.object({
+    allocated_commitment_cost: types.optional(types.string()),
     buckets: types.optional(z.array(PointBucket$inboundSchema)),
+    committed_amount: types.optional(types.string()),
+    committed_quantity: types.optional(types.string()),
     computed_commitment_utilized_amount: types.optional(types.string()),
     computed_commitment_utilized_quantity: types.optional(types.string()),
     computed_overage_amount: types.optional(types.string()),
@@ -67,10 +78,15 @@ export const UsageAnalyticPoint$inboundSchema: z.ZodMiniType<
     event_count: types.optional(types.number()),
     subtotal: types.optional(types.string()),
     timestamp: types.optional(types.string()),
+    unused_amount: types.optional(types.string()),
+    unused_quantity: types.optional(types.string()),
     usage: types.optional(types.string()),
   }),
   z.transform((v) => {
     return remap$(v, {
+      "allocated_commitment_cost": "allocatedCommitmentCost",
+      "committed_amount": "committedAmount",
+      "committed_quantity": "committedQuantity",
       "computed_commitment_utilized_amount": "computedCommitmentUtilizedAmount",
       "computed_commitment_utilized_quantity":
         "computedCommitmentUtilizedQuantity",
@@ -79,6 +95,8 @@ export const UsageAnalyticPoint$inboundSchema: z.ZodMiniType<
       "computed_true_up_amount": "computedTrueUpAmount",
       "computed_true_up_quantity": "computedTrueUpQuantity",
       "event_count": "eventCount",
+      "unused_amount": "unusedAmount",
+      "unused_quantity": "unusedQuantity",
     });
   }),
 );

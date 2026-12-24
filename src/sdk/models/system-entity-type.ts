@@ -10,6 +10,7 @@ export const SystemEntityType = {
   Feature: "feature",
   Customer: "customer",
   Plan: "plan",
+  Addon: "addon",
   Subscription: "subscription",
   Invoice: "invoice",
   Payment: "payment",
@@ -26,6 +27,7 @@ export const SystemEntityType = {
   Commitment: "commitment",
   BillingTerm: "billing_term",
   BillingInstalment: "billing_instalment",
+  WorkflowRun: "workflow_run",
 } as const;
 export type SystemEntityType = OpenEnum<typeof SystemEntityType>;
 

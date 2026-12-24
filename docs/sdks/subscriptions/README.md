@@ -22,10 +22,10 @@
 * [activateSubscription](#activatesubscription) - Activate draft subscription
 * [getSubscriptionAddonAssociations](#getsubscriptionaddonassociations) - Get active addon associations
 * [cancelSubscription](#cancelsubscription) - Cancel subscription
-* [executeSubscriptionChange](#executesubscriptionchange) - Execute subscription plan change
-* [previewSubscriptionChange](#previewsubscriptionchange) - Preview subscription plan change
-* [executeSubscriptionPlanChangeV2](#executesubscriptionplanchangev2) - Execute a plan change (v2, swap in place)
-* [previewSubscriptionPlanChangeV2](#previewsubscriptionplanchangev2) - Preview a plan change (v2, swap in place)
+* [~~executeSubscriptionChange~~](#executesubscriptionchange) - Execute subscription plan change :warning: **Deprecated**
+* [~~previewSubscriptionChange~~](#previewsubscriptionchange) - Preview subscription plan change :warning: **Deprecated**
+* [executeSubscriptionPlanChangeV2](#executesubscriptionplanchangev2) - Execute a plan change
+* [previewSubscriptionPlanChangeV2](#previewsubscriptionplanchangev2) - Preview a plan change
 * [getSubscriptionEntitlements](#getsubscriptionentitlements) - Get subscription entitlements
 * [getSubscriptionUpcomingGrants](#getsubscriptionupcominggrants) - Get upcoming credit grant applications
 * [createSubscriptionLineItem](#createsubscriptionlineitem) - Create subscription line item
@@ -1357,9 +1357,12 @@ run();
 | models.ErrorsErrorResponse | 500                        | application/json           |
 | models.SDKError            | 4XX, 5XX                   | \*/\*                      |
 
-## executeSubscriptionChange
+## ~~executeSubscriptionChange~~
 
+Deprecated: use POST /subscriptions/{id}/change/v2/execute, which keeps the same subscription. Use this endpoint only to change the billing interval or to change a parent subscription, which v2 does not support.
 Use when applying a plan change (e.g. upgrade or downgrade). Executes proration and generates invoice or credit as needed.
+
+> :warning: **DEPRECATED**: This will be removed in a future release, please migrate away from it as soon as possible.
 
 ### Example Usage
 
@@ -1441,9 +1444,12 @@ run();
 | models.ErrorsErrorResponse | 500                        | application/json           |
 | models.SDKError            | 4XX, 5XX                   | \*/\*                      |
 
-## previewSubscriptionChange
+## ~~previewSubscriptionChange~~
 
+Deprecated: use POST /subscriptions/{id}/change/v2/preview, which keeps the same subscription. Use this endpoint only to change the billing interval or to change a parent subscription, which v2 does not support.
 Use when showing a customer the cost of a plan change before they confirm (e.g. upgrade/downgrade preview with proration).
+
+> :warning: **DEPRECATED**: This will be removed in a future release, please migrate away from it as soon as possible.
 
 ### Example Usage
 
@@ -1999,7 +2005,7 @@ const flexprice = new Flexprice({
 
 async function run() {
   const result = await flexprice.subscriptions.previewSubscriptionModify("<id>", {
-    type: "addon",
+    type: "line_item_change",
   });
 
   console.log(result);
@@ -2024,7 +2030,7 @@ const flexprice = new FlexpriceCore({
 
 async function run() {
   const res = await subscriptionsPreviewSubscriptionModify(flexprice, "<id>", {
-    type: "addon",
+    type: "line_item_change",
   });
   if (res.ok) {
     const { value: result } = res;

@@ -144,6 +144,15 @@ export type InvoiceResponse = {
   finalizedAt?: Date | undefined;
   fxConversion?: FxConversion | undefined;
   /**
+   * grouped_line_items is what to show a customer: line_items with one row per usage meter or fixed charge,
+   *
+   * @remarks
+   * however many prices or charge periods it was billed over. A combined row lists its sources in line_item_ids,
+   * has no price_id when they were not all billed at one rate, and reuses the id of its latest source. Omitted
+   * when nothing combines; show line_items then. Edits and credit notes always work on line_items.
+   */
+  groupedLineItems?: Array<InvoiceLineItemResponse> | undefined;
+  /**
    * hosted_invoice_url is the page where the customer can view, download and pay this invoice
    */
   hostedInvoiceUrl?: string | undefined;
@@ -306,6 +315,9 @@ export const InvoiceResponse$inboundSchema: z.ZodMiniType<
     environment_id: types.optional(types.string()),
     finalized_at: types.optional(types.date()),
     fx_conversion: types.optional(FxConversion$inboundSchema),
+    grouped_line_items: types.optional(
+      z.array(InvoiceLineItemResponse$inboundSchema),
+    ),
     hosted_invoice_url: types.optional(types.string()),
     id: types.optional(types.string()),
     idempotency_key: types.optional(types.string()),
@@ -373,6 +385,7 @@ export const InvoiceResponse$inboundSchema: z.ZodMiniType<
       "environment_id": "environmentId",
       "finalized_at": "finalizedAt",
       "fx_conversion": "fxConversion",
+      "grouped_line_items": "groupedLineItems",
       "hosted_invoice_url": "hostedInvoiceUrl",
       "idempotency_key": "idempotencyKey",
       "in_flight_charge": "inFlightCharge",

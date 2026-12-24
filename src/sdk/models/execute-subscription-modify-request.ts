@@ -40,6 +40,11 @@ import {
   SubModifyLineItemChangeRequest$outboundSchema,
 } from "./sub-modify-line-item-change-request.js";
 import {
+  SubModifyMarkupParams,
+  SubModifyMarkupParams$Outbound,
+  SubModifyMarkupParams$outboundSchema,
+} from "./sub-modify-markup-params.js";
+import {
   SubModifyQuantityChangeRequest,
   SubModifyQuantityChangeRequest$Outbound,
   SubModifyQuantityChangeRequest$outboundSchema,
@@ -67,6 +72,7 @@ export type ExecuteSubscriptionModifyRequest = {
   groupedInvoicingParams?: SubModifyGroupedInvoicingParams | undefined;
   inheritanceParams?: SubModifyInheritanceRequest | undefined;
   lineItemChangeParams?: SubModifyLineItemChangeRequest | undefined;
+  markupParams?: SubModifyMarkupParams | undefined;
   quantityChangeParams?: SubModifyQuantityChangeRequest | undefined;
   taxParams?: SubModifyTaxParams | undefined;
   trialEndParams?: SubModifyTrialEndRequest | undefined;
@@ -84,6 +90,7 @@ export type ExecuteSubscriptionModifyRequest$Outbound = {
     | undefined;
   inheritance_params?: SubModifyInheritanceRequest$Outbound | undefined;
   line_item_change_params?: SubModifyLineItemChangeRequest$Outbound | undefined;
+  markup_params?: SubModifyMarkupParams$Outbound | undefined;
   quantity_change_params?: SubModifyQuantityChangeRequest$Outbound | undefined;
   tax_params?: SubModifyTaxParams$Outbound | undefined;
   trial_end_params?: SubModifyTrialEndRequest$Outbound | undefined;
@@ -107,6 +114,7 @@ export const ExecuteSubscriptionModifyRequest$outboundSchema: z.ZodMiniType<
     lineItemChangeParams: z.optional(
       SubModifyLineItemChangeRequest$outboundSchema,
     ),
+    markupParams: z.optional(SubModifyMarkupParams$outboundSchema),
     quantityChangeParams: z.optional(
       SubModifyQuantityChangeRequest$outboundSchema,
     ),
@@ -122,6 +130,7 @@ export const ExecuteSubscriptionModifyRequest$outboundSchema: z.ZodMiniType<
       groupedInvoicingParams: "grouped_invoicing_params",
       inheritanceParams: "inheritance_params",
       lineItemChangeParams: "line_item_change_params",
+      markupParams: "markup_params",
       quantityChangeParams: "quantity_change_params",
       taxParams: "tax_params",
       trialEndParams: "trial_end_params",

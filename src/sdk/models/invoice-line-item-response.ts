@@ -65,6 +65,10 @@ export type InvoiceLineItemResponse = {
    * line_item_discount is the discount amount in invoice currency applied directly to this line item.
    */
   lineItemDiscount?: string | undefined;
+  /**
+   * line_item_ids are the line_items combined into this row; set only on combined rows of grouped_line_items
+   */
+  lineItemIds?: Array<string> | undefined;
   metadata?: { [k: string]: string } | undefined;
   meterDisplayName?: string | undefined;
   meterId?: string | undefined;
@@ -133,6 +137,7 @@ export const InvoiceLineItemResponse$inboundSchema: z.ZodMiniType<
     invoice_id: types.optional(types.string()),
     invoice_level_discount: types.optional(types.string()),
     line_item_discount: types.optional(types.string()),
+    line_item_ids: types.optional(z.array(types.string())),
     metadata: types.optional(z.record(z.string(), types.string())),
     meter_display_name: types.optional(types.string()),
     meter_id: types.optional(types.string()),
@@ -175,6 +180,7 @@ export const InvoiceLineItemResponse$inboundSchema: z.ZodMiniType<
       "invoice_id": "invoiceId",
       "invoice_level_discount": "invoiceLevelDiscount",
       "line_item_discount": "lineItemDiscount",
+      "line_item_ids": "lineItemIds",
       "meter_display_name": "meterDisplayName",
       "meter_id": "meterId",
       "parent_line_item_id": "parentLineItemId",

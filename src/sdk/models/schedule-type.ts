@@ -3,14 +3,18 @@
  */
 
 import * as z from "zod/v4-mini";
-import { ClosedEnum } from "../../types/enums.js";
+import * as openEnums from "../../types/enums.js";
+import { OpenEnum } from "../../types/enums.js";
 
 export const ScheduleType = {
   Immediate: "immediate",
   EndOfPeriod: "end_of_period",
 } as const;
-export type ScheduleType = ClosedEnum<typeof ScheduleType>;
+export type ScheduleType = OpenEnum<typeof ScheduleType>;
 
 /** @internal */
-export const ScheduleType$outboundSchema: z.ZodMiniEnum<typeof ScheduleType> = z
-  .enum(ScheduleType);
+export const ScheduleType$inboundSchema: z.ZodMiniType<ScheduleType, unknown> =
+  openEnums.inboundSchema(ScheduleType);
+/** @internal */
+export const ScheduleType$outboundSchema: z.ZodMiniType<string, ScheduleType> =
+  openEnums.outboundSchema(ScheduleType);
