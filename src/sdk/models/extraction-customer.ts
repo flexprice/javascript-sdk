@@ -14,6 +14,12 @@ import {
 import { SDKValidationError } from "./sdk-validation-error.js";
 
 export type ExtractionCustomer = {
+  addressCity?: ExtractionTerm | undefined;
+  addressCountry?: ExtractionTerm | undefined;
+  addressLine1?: ExtractionTerm | undefined;
+  addressLine2?: ExtractionTerm | undefined;
+  addressPostalCode?: ExtractionTerm | undefined;
+  addressState?: ExtractionTerm | undefined;
   billingAddress?: ExtractionTerm | undefined;
   billingEmail?: ExtractionTerm | undefined;
   legalName?: ExtractionTerm | undefined;
@@ -26,6 +32,12 @@ export const ExtractionCustomer$inboundSchema: z.ZodMiniType<
   unknown
 > = z.pipe(
   z.object({
+    address_city: types.optional(ExtractionTerm$inboundSchema),
+    address_country: types.optional(ExtractionTerm$inboundSchema),
+    address_line1: types.optional(ExtractionTerm$inboundSchema),
+    address_line2: types.optional(ExtractionTerm$inboundSchema),
+    address_postal_code: types.optional(ExtractionTerm$inboundSchema),
+    address_state: types.optional(ExtractionTerm$inboundSchema),
     billing_address: types.optional(ExtractionTerm$inboundSchema),
     billing_email: types.optional(ExtractionTerm$inboundSchema),
     legal_name: types.optional(ExtractionTerm$inboundSchema),
@@ -33,6 +45,12 @@ export const ExtractionCustomer$inboundSchema: z.ZodMiniType<
   }),
   z.transform((v) => {
     return remap$(v, {
+      "address_city": "addressCity",
+      "address_country": "addressCountry",
+      "address_line1": "addressLine1",
+      "address_line2": "addressLine2",
+      "address_postal_code": "addressPostalCode",
+      "address_state": "addressState",
       "billing_address": "billingAddress",
       "billing_email": "billingEmail",
       "legal_name": "legalName",

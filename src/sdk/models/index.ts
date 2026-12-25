@@ -195,6 +195,7 @@ export * from "./configuration-details.js";
 export * from "./confirm-bank-transaction-op.js";
 export * from "./confirm-bank-transaction-request.js";
 export * from "./contract-association-response.js";
+export * from "./contract-charge-kind.js";
 export * from "./contract-document.js";
 export * from "./contract-extraction-status.js";
 export * from "./contract-filter.js";

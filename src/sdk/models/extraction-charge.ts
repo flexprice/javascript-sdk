@@ -29,6 +29,7 @@ export type ExtractionCharge = {
   deliveryDate?: ExtractionTerm | undefined;
   includedQuantity?: ExtractionTerm | undefined;
   kind?: string | undefined;
+  listAmount?: ExtractionTerm | undefined;
   name?: ExtractionTerm | undefined;
   promiseName?: ExtractionTerm | undefined;
   removed?: boolean | undefined;
@@ -39,6 +40,10 @@ export type ExtractionCharge = {
   tiers?: Array<ExtractionTier> | undefined;
   trigger?: ExtractionTerm | undefined;
   unit?: ExtractionTerm | undefined;
+  /**
+   * Waived marks a zero amount the contract says is waived.
+   */
+  waived?: boolean | undefined;
 };
 
 /** @internal */
@@ -55,6 +60,7 @@ export const ExtractionCharge$inboundSchema: z.ZodMiniType<
     delivery_date: types.optional(ExtractionTerm$inboundSchema),
     included_quantity: types.optional(ExtractionTerm$inboundSchema),
     kind: types.optional(types.string()),
+    list_amount: types.optional(ExtractionTerm$inboundSchema),
     name: types.optional(ExtractionTerm$inboundSchema),
     promise_name: types.optional(ExtractionTerm$inboundSchema),
     removed: types.optional(types.boolean()),
@@ -65,6 +71,7 @@ export const ExtractionCharge$inboundSchema: z.ZodMiniType<
     tiers: types.optional(z.array(ExtractionTier$inboundSchema)),
     trigger: types.optional(ExtractionTerm$inboundSchema),
     unit: types.optional(ExtractionTerm$inboundSchema),
+    waived: types.optional(types.boolean()),
   }),
   z.transform((v) => {
     return remap$(v, {
@@ -73,6 +80,7 @@ export const ExtractionCharge$inboundSchema: z.ZodMiniType<
       "billing_timing": "billingTiming",
       "delivery_date": "deliveryDate",
       "included_quantity": "includedQuantity",
+      "list_amount": "listAmount",
       "promise_name": "promiseName",
       "revenue_recognition": "revenueRecognition",
       "service_end": "serviceEnd",

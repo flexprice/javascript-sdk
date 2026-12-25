@@ -4,7 +4,10 @@
 
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { ClosedEnum } from "../../types/enums.js";
+import {
+  ContractChargeKind,
+  ContractChargeKind$outboundSchema,
+} from "./contract-charge-kind.js";
 import {
   ContractReviewCustomer,
   ContractReviewCustomer$Outbound,
@@ -21,17 +24,11 @@ import {
   ContractReviewPromise$outboundSchema,
 } from "./contract-review-promise.js";
 
-export const AddCharge = {
-  RecurringFixed: "recurring_fixed",
-  OneTime: "one_time",
-} as const;
-export type AddCharge = ClosedEnum<typeof AddCharge>;
-
 export type SaveContractReviewRequest = {
   /**
    * AddCharges appends a blank charge of each kind after the existing ones; charges step only.
    */
-  addCharges?: Array<AddCharge> | undefined;
+  addCharges?: Array<ContractChargeKind> | undefined;
   /**
    * Confirmed replaces the step's confirmed term paths; omit it to keep them.
    */
@@ -59,11 +56,6 @@ export type SaveContractReviewRequest = {
 };
 
 /** @internal */
-export const AddCharge$outboundSchema: z.ZodMiniEnum<typeof AddCharge> = z.enum(
-  AddCharge,
-);
-
-/** @internal */
 export type SaveContractReviewRequest$Outbound = {
   add_charges?: Array<string> | undefined;
   confirmed?: Array<string> | undefined;
@@ -80,7 +72,7 @@ export const SaveContractReviewRequest$outboundSchema: z.ZodMiniType<
   SaveContractReviewRequest
 > = z.pipe(
   z.object({
-    addCharges: z.optional(z.array(AddCharge$outboundSchema)),
+    addCharges: z.optional(z.array(ContractChargeKind$outboundSchema)),
     confirmed: z.optional(z.array(z.string())),
     customer: z.optional(ContractReviewCustomer$outboundSchema),
     products: z.optional(
