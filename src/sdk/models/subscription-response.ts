@@ -118,6 +118,13 @@ export type SubscriptionResponsePaymentTerms = OpenEnum<
 
 export type SubscriptionResponse = {
   /**
+   * ActivatedAt is when the subscription first became active. An incomplete subscription with it had a renewal fail.
+   *
+   * @remarks
+   * It is null if the subscription never became active, or did so before this was recorded.
+   */
+  activatedAt?: Date | undefined;
+  /**
    * ActivePauseID references the current active pause configuration
    *
    * @remarks
@@ -336,6 +343,7 @@ export const SubscriptionResponse$inboundSchema: z.ZodMiniType<
   unknown
 > = z.pipe(
   z.object({
+    activated_at: types.optional(types.date()),
     active_pause_id: types.optional(types.string()),
     auto_invoice_threshold: types.optional(types.string()),
     billing_anchor: types.optional(types.date()),
@@ -412,6 +420,7 @@ export const SubscriptionResponse$inboundSchema: z.ZodMiniType<
   }),
   z.transform((v) => {
     return remap$(v, {
+      "activated_at": "activatedAt",
       "active_pause_id": "activePauseId",
       "auto_invoice_threshold": "autoInvoiceThreshold",
       "billing_anchor": "billingAnchor",
