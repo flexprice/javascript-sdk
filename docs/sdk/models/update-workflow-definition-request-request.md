@@ -8,7 +8,10 @@ import { UpdateWorkflowDefinitionRequestRequest } from "@flexprice/sdk/sdk/model
 let value: UpdateWorkflowDefinitionRequestRequest = {
   id: "<id>",
   body: {
-    definition: {},
+    definition: {
+      "key": "<value>",
+      "key1": "<value>",
+    },
     name: "<value>",
   },
 };

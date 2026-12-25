@@ -6,7 +6,10 @@
 import { CreateWorkflowDefinitionRequest } from "@flexprice/sdk/sdk/models";
 
 let value: CreateWorkflowDefinitionRequest = {
-  definition: {},
+  definition: {
+    "key": "<value>",
+    "key1": "<value>",
+  },
   lookupKey: "<value>",
   name: "<value>",
 };
@@ -14,8 +17,8 @@ let value: CreateWorkflowDefinitionRequest = {
 
 ## Fields
 
-| Field                                                                                                                 | Type                                                                                                                  | Required                                                                                                              | Description                                                                                                           |
-| --------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| `definition`                                                                                                          | [models.CreateWorkflowDefinitionRequestDefinition](../../sdk/models/create-workflow-definition-request-definition.md) | :heavy_check_mark:                                                                                                    | N/A                                                                                                                   |
-| `lookupKey`                                                                                                           | *string*                                                                                                              | :heavy_check_mark:                                                                                                    | N/A                                                                                                                   |
-| `name`                                                                                                                | *string*                                                                                                              | :heavy_check_mark:                                                                                                    | N/A                                                                                                                   |
+| Field                 | Type                  | Required              | Description           |
+| --------------------- | --------------------- | --------------------- | --------------------- |
+| `definition`          | Record<string, *any*> | :heavy_check_mark:    | N/A                   |
+| `lookupKey`           | *string*              | :heavy_check_mark:    | N/A                   |
+| `name`                | *string*              | :heavy_check_mark:    | N/A                   |

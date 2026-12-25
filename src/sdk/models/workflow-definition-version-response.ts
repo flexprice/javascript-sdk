@@ -14,12 +14,10 @@ import {
   WorkflowTriggerType$inboundSchema,
 } from "./workflow-trigger-type.js";
 
-export type WorkflowDefinitionVersionResponseDefinition = {};
-
 export type WorkflowDefinitionVersionResponse = {
   createdAt?: Date | undefined;
   createdBy?: string | undefined;
-  definition?: WorkflowDefinitionVersionResponseDefinition | undefined;
+  definition?: { [k: string]: any } | undefined;
   environmentId?: string | undefined;
   id?: string | undefined;
   schemaVersion?: number | undefined;
@@ -33,27 +31,6 @@ export type WorkflowDefinitionVersionResponse = {
 };
 
 /** @internal */
-export const WorkflowDefinitionVersionResponseDefinition$inboundSchema:
-  z.ZodMiniType<WorkflowDefinitionVersionResponseDefinition, unknown> = z
-    .object({});
-
-export function workflowDefinitionVersionResponseDefinitionFromJSON(
-  jsonString: string,
-): SafeParseResult<
-  WorkflowDefinitionVersionResponseDefinition,
-  SDKValidationError
-> {
-  return safeParse(
-    jsonString,
-    (x) =>
-      WorkflowDefinitionVersionResponseDefinition$inboundSchema.parse(
-        JSON.parse(x),
-      ),
-    `Failed to parse 'WorkflowDefinitionVersionResponseDefinition' from JSON`,
-  );
-}
-
-/** @internal */
 export const WorkflowDefinitionVersionResponse$inboundSchema: z.ZodMiniType<
   WorkflowDefinitionVersionResponse,
   unknown
@@ -61,9 +38,7 @@ export const WorkflowDefinitionVersionResponse$inboundSchema: z.ZodMiniType<
   z.object({
     created_at: types.optional(types.date()),
     created_by: types.optional(types.string()),
-    definition: types.optional(
-      z.lazy(() => WorkflowDefinitionVersionResponseDefinition$inboundSchema),
-    ),
+    definition: types.optional(z.record(z.string(), z.any())),
     environment_id: types.optional(types.string()),
     id: types.optional(types.string()),
     schema_version: types.optional(types.number()),

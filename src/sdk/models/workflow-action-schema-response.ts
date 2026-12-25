@@ -9,47 +9,15 @@ import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "./sdk-validation-error.js";
 
-export type InputSchema = {};
-
-export type OutputSchema = {};
-
 export type WorkflowActionSchemaResponse = {
   category?: string | undefined;
   description?: string | undefined;
-  inputSchema?: InputSchema | undefined;
+  inputSchema?: { [k: string]: any } | undefined;
   kind?: string | undefined;
   name?: string | undefined;
-  outputSchema?: OutputSchema | undefined;
+  outputSchema?: { [k: string]: any } | undefined;
   title?: string | undefined;
 };
-
-/** @internal */
-export const InputSchema$inboundSchema: z.ZodMiniType<InputSchema, unknown> = z
-  .object({});
-
-export function inputSchemaFromJSON(
-  jsonString: string,
-): SafeParseResult<InputSchema, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => InputSchema$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'InputSchema' from JSON`,
-  );
-}
-
-/** @internal */
-export const OutputSchema$inboundSchema: z.ZodMiniType<OutputSchema, unknown> =
-  z.object({});
-
-export function outputSchemaFromJSON(
-  jsonString: string,
-): SafeParseResult<OutputSchema, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => OutputSchema$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'OutputSchema' from JSON`,
-  );
-}
 
 /** @internal */
 export const WorkflowActionSchemaResponse$inboundSchema: z.ZodMiniType<
@@ -59,10 +27,10 @@ export const WorkflowActionSchemaResponse$inboundSchema: z.ZodMiniType<
   z.object({
     category: types.optional(types.string()),
     description: types.optional(types.string()),
-    input_schema: types.optional(z.lazy(() => InputSchema$inboundSchema)),
+    input_schema: types.optional(z.record(z.string(), z.any())),
     kind: types.optional(types.string()),
     name: types.optional(types.string()),
-    output_schema: types.optional(z.lazy(() => OutputSchema$inboundSchema)),
+    output_schema: types.optional(z.record(z.string(), z.any())),
     title: types.optional(types.string()),
   }),
   z.transform((v) => {

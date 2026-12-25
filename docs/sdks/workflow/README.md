@@ -28,7 +28,9 @@ const flexprice = new Flexprice({
 
 async function run() {
   const result = await flexprice.workflow.createWorkflowDefinition({
-    definition: {},
+    definition: {
+      "key": "<value>",
+    },
     lookupKey: "<value>",
     name: "<value>",
   });
@@ -55,7 +57,9 @@ const flexprice = new FlexpriceCore({
 
 async function run() {
   const res = await workflowCreateWorkflowDefinition(flexprice, {
-    definition: {},
+    definition: {
+      "key": "<value>",
+    },
     lookupKey: "<value>",
     name: "<value>",
   });
@@ -320,7 +324,10 @@ const flexprice = new Flexprice({
 
 async function run() {
   const result = await flexprice.workflow.updateWorkflowDefinition("<id>", {
-    definition: {},
+    definition: {
+      "key": "<value>",
+      "key1": "<value>",
+    },
     name: "<value>",
   });
 
@@ -346,7 +353,10 @@ const flexprice = new FlexpriceCore({
 
 async function run() {
   const res = await workflowUpdateWorkflowDefinition(flexprice, "<id>", {
-    definition: {},
+    definition: {
+      "key": "<value>",
+      "key1": "<value>",
+    },
     name: "<value>",
   });
   if (res.ok) {

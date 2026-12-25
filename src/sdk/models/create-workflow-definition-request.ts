@@ -5,38 +5,15 @@
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../../lib/primitives.js";
 
-export type CreateWorkflowDefinitionRequestDefinition = {};
-
 export type CreateWorkflowDefinitionRequest = {
-  definition: CreateWorkflowDefinitionRequestDefinition;
+  definition: { [k: string]: any };
   lookupKey: string;
   name: string;
 };
 
 /** @internal */
-export type CreateWorkflowDefinitionRequestDefinition$Outbound = {};
-
-/** @internal */
-export const CreateWorkflowDefinitionRequestDefinition$outboundSchema:
-  z.ZodMiniType<
-    CreateWorkflowDefinitionRequestDefinition$Outbound,
-    CreateWorkflowDefinitionRequestDefinition
-  > = z.object({});
-
-export function createWorkflowDefinitionRequestDefinitionToJSON(
-  createWorkflowDefinitionRequestDefinition:
-    CreateWorkflowDefinitionRequestDefinition,
-): string {
-  return JSON.stringify(
-    CreateWorkflowDefinitionRequestDefinition$outboundSchema.parse(
-      createWorkflowDefinitionRequestDefinition,
-    ),
-  );
-}
-
-/** @internal */
 export type CreateWorkflowDefinitionRequest$Outbound = {
-  definition: CreateWorkflowDefinitionRequestDefinition$Outbound;
+  definition: { [k: string]: any };
   lookup_key: string;
   name: string;
 };
@@ -47,9 +24,7 @@ export const CreateWorkflowDefinitionRequest$outboundSchema: z.ZodMiniType<
   CreateWorkflowDefinitionRequest
 > = z.pipe(
   z.object({
-    definition: z.lazy(() =>
-      CreateWorkflowDefinitionRequestDefinition$outboundSchema
-    ),
+    definition: z.record(z.string(), z.any()),
     lookupKey: z.string(),
     name: z.string(),
   }),

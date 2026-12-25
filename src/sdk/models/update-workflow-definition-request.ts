@@ -4,37 +4,14 @@
 
 import * as z from "zod/v4-mini";
 
-export type UpdateWorkflowDefinitionRequestDefinition = {};
-
 export type UpdateWorkflowDefinitionRequest = {
-  definition: UpdateWorkflowDefinitionRequestDefinition;
+  definition: { [k: string]: any };
   name: string;
 };
 
 /** @internal */
-export type UpdateWorkflowDefinitionRequestDefinition$Outbound = {};
-
-/** @internal */
-export const UpdateWorkflowDefinitionRequestDefinition$outboundSchema:
-  z.ZodMiniType<
-    UpdateWorkflowDefinitionRequestDefinition$Outbound,
-    UpdateWorkflowDefinitionRequestDefinition
-  > = z.object({});
-
-export function updateWorkflowDefinitionRequestDefinitionToJSON(
-  updateWorkflowDefinitionRequestDefinition:
-    UpdateWorkflowDefinitionRequestDefinition,
-): string {
-  return JSON.stringify(
-    UpdateWorkflowDefinitionRequestDefinition$outboundSchema.parse(
-      updateWorkflowDefinitionRequestDefinition,
-    ),
-  );
-}
-
-/** @internal */
 export type UpdateWorkflowDefinitionRequest$Outbound = {
-  definition: UpdateWorkflowDefinitionRequestDefinition$Outbound;
+  definition: { [k: string]: any };
   name: string;
 };
 
@@ -43,9 +20,7 @@ export const UpdateWorkflowDefinitionRequest$outboundSchema: z.ZodMiniType<
   UpdateWorkflowDefinitionRequest$Outbound,
   UpdateWorkflowDefinitionRequest
 > = z.object({
-  definition: z.lazy(() =>
-    UpdateWorkflowDefinitionRequestDefinition$outboundSchema
-  ),
+  definition: z.record(z.string(), z.any()),
   name: z.string(),
 });
 

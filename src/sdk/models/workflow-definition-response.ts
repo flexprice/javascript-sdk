@@ -10,14 +10,12 @@ import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "./sdk-validation-error.js";
 import { Status, Status$inboundSchema } from "./status.js";
 
-export type WorkflowDefinitionResponseDefinition = {};
-
 export type WorkflowDefinitionResponse = {
   createdAt?: Date | undefined;
   createdBy?: string | undefined;
   currentVersion?: number | undefined;
   currentVersionId?: string | undefined;
-  definition?: WorkflowDefinitionResponseDefinition | undefined;
+  definition?: { [k: string]: any } | undefined;
   environmentId?: string | undefined;
   id?: string | undefined;
   lookupKey?: string | undefined;
@@ -29,23 +27,6 @@ export type WorkflowDefinitionResponse = {
 };
 
 /** @internal */
-export const WorkflowDefinitionResponseDefinition$inboundSchema: z.ZodMiniType<
-  WorkflowDefinitionResponseDefinition,
-  unknown
-> = z.object({});
-
-export function workflowDefinitionResponseDefinitionFromJSON(
-  jsonString: string,
-): SafeParseResult<WorkflowDefinitionResponseDefinition, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) =>
-      WorkflowDefinitionResponseDefinition$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'WorkflowDefinitionResponseDefinition' from JSON`,
-  );
-}
-
-/** @internal */
 export const WorkflowDefinitionResponse$inboundSchema: z.ZodMiniType<
   WorkflowDefinitionResponse,
   unknown
@@ -55,9 +36,7 @@ export const WorkflowDefinitionResponse$inboundSchema: z.ZodMiniType<
     created_by: types.optional(types.string()),
     current_version: types.optional(types.number()),
     current_version_id: types.optional(types.string()),
-    definition: types.optional(
-      z.lazy(() => WorkflowDefinitionResponseDefinition$inboundSchema),
-    ),
+    definition: types.optional(z.record(z.string(), z.any())),
     environment_id: types.optional(types.string()),
     id: types.optional(types.string()),
     lookup_key: types.optional(types.string()),
