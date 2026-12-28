@@ -9,6 +9,7 @@ export const RevenueReportGroupBy = {
   CustomerId: "customer_id",
   ContractId: "contract_id",
   PobId: "pob_id",
+  ProductId: "product_id",
 } as const;
 export type RevenueReportGroupBy = ClosedEnum<typeof RevenueReportGroupBy>;
 

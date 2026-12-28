@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v4-mini";
+import { remap as remap$ } from "../../lib/primitives.js";
 import { safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
@@ -25,22 +26,35 @@ import {
 import { SDKValidationError } from "./sdk-validation-error.js";
 
 export type ProductReferences = {
+  addonPrices?: ListPricesResponse | undefined;
   commitments?: ListCommitmentsResponse | undefined;
   contracts?: ListContractsResponse | undefined;
   features?: ListFeaturesResponse | undefined;
-  prices?: ListPricesResponse | undefined;
+  planPrices?: ListPricesResponse | undefined;
+  subscriptionPrices?: ListPricesResponse | undefined;
 };
 
 /** @internal */
 export const ProductReferences$inboundSchema: z.ZodMiniType<
   ProductReferences,
   unknown
-> = z.object({
-  commitments: types.optional(ListCommitmentsResponse$inboundSchema),
-  contracts: types.optional(ListContractsResponse$inboundSchema),
-  features: types.optional(ListFeaturesResponse$inboundSchema),
-  prices: types.optional(ListPricesResponse$inboundSchema),
-});
+> = z.pipe(
+  z.object({
+    addon_prices: types.optional(ListPricesResponse$inboundSchema),
+    commitments: types.optional(ListCommitmentsResponse$inboundSchema),
+    contracts: types.optional(ListContractsResponse$inboundSchema),
+    features: types.optional(ListFeaturesResponse$inboundSchema),
+    plan_prices: types.optional(ListPricesResponse$inboundSchema),
+    subscription_prices: types.optional(ListPricesResponse$inboundSchema),
+  }),
+  z.transform((v) => {
+    return remap$(v, {
+      "addon_prices": "addonPrices",
+      "plan_prices": "planPrices",
+      "subscription_prices": "subscriptionPrices",
+    });
+  }),
+);
 
 export function productReferencesFromJSON(
   jsonString: string,

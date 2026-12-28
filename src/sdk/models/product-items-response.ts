@@ -7,9 +7,14 @@ import { remap as remap$ } from "../../lib/primitives.js";
 import { safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
+import {
+  ProductMovements,
+  ProductMovements$inboundSchema,
+} from "./product-movements.js";
 import { SDKValidationError } from "./sdk-validation-error.js";
 
 export type ProductItemsResponse = {
+  movements?: ProductMovements | undefined;
   workflowId?: string | undefined;
 };
 
@@ -19,6 +24,7 @@ export const ProductItemsResponse$inboundSchema: z.ZodMiniType<
   unknown
 > = z.pipe(
   z.object({
+    movements: types.optional(ProductMovements$inboundSchema),
     workflow_id: types.optional(types.string()),
   }),
   z.transform((v) => {

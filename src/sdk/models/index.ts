@@ -786,6 +786,8 @@ export * from "./process-payment-op.js";
 export * from "./product-filter.js";
 export * from "./product-items-request.js";
 export * from "./product-items-response.js";
+export * from "./product-movement-items.js";
+export * from "./product-movements.js";
 export * from "./product-reference-counts.js";
 export * from "./product-references.js";
 export * from "./product-response.js";

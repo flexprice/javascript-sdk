@@ -30,7 +30,7 @@ import { Result } from "../types/fp.js";
  * Change product
  *
  * @remarks
- * Use when moving one feature, price or commitment from its current product to this one. Its past invoices and revenue move in the background. An item whose last change is still running is refused.
+ * Use when moving one feature, price or commitment from its current product to this one. Its past invoices and revenue move in the background. Set preview to see what would move without changing anything. An item whose last change is still running is refused.
  */
 export function productsChangeProduct(
   client: FlexpriceCore,

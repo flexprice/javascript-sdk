@@ -30,7 +30,7 @@ import { Result } from "../types/fp.js";
  * Assign product
  *
  * @remarks
- * Use when features, prices or commitments have no product yet. Past invoices and revenue of the items move to the product in the background.
+ * Use when features, prices or commitments have no product yet. Past invoices and revenue of the items move to the product in the background. Set preview to see what would move without changing anything.
  */
 export function productsAssignProduct(
   client: FlexpriceCore,

@@ -39,6 +39,7 @@ export type WaterfallRequest = {
    */
   periodStart: string;
   pobIds?: Array<string> | undefined;
+  productIds?: Array<string> | undefined;
   /**
    * SubscriptionIDs keeps what the subscriptions' invoices and credit notes posted; contract revenue is not by subscription.
    */
@@ -58,6 +59,7 @@ export type WaterfallRequest$Outbound = {
   period_end: string;
   period_start: string;
   pob_ids?: Array<string> | undefined;
+  product_ids?: Array<string> | undefined;
   subscription_ids?: Array<string> | undefined;
 };
 
@@ -78,6 +80,7 @@ export const WaterfallRequest$outboundSchema: z.ZodMiniType<
     periodEnd: z.string(),
     periodStart: z.string(),
     pobIds: z.optional(z.array(z.string())),
+    productIds: z.optional(z.array(z.string())),
     subscriptionIds: z.optional(z.array(z.string())),
   }),
   z.transform((v) => {
@@ -89,6 +92,7 @@ export const WaterfallRequest$outboundSchema: z.ZodMiniType<
       periodEnd: "period_end",
       periodStart: "period_start",
       pobIds: "pob_ids",
+      productIds: "product_ids",
       subscriptionIds: "subscription_ids",
     });
   }),

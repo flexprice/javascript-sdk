@@ -125,7 +125,7 @@ export class Products extends ClientSDK {
    * Assign product
    *
    * @remarks
-   * Use when features, prices or commitments have no product yet. Past invoices and revenue of the items move to the product in the background.
+   * Use when features, prices or commitments have no product yet. Past invoices and revenue of the items move to the product in the background. Set preview to see what would move without changing anything.
    */
   async assignProduct(
     id: string,
@@ -144,7 +144,7 @@ export class Products extends ClientSDK {
    * Change product
    *
    * @remarks
-   * Use when moving one feature, price or commitment from its current product to this one. Its past invoices and revenue move in the background. An item whose last change is still running is refused.
+   * Use when moving one feature, price or commitment from its current product to this one. Its past invoices and revenue move in the background. Set preview to see what would move without changing anything. An item whose last change is still running is refused.
    */
   async changeProduct(
     id: string,

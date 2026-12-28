@@ -30,7 +30,7 @@ import { Result } from "../types/fp.js";
  * Get revenue waterfall
  *
  * @remarks
- * Use when showing revenue per customer, contract or performance obligation and month: actual (posted), pending (earned, not yet posted) and scheduled (invoiced, not yet earned), with optional month-end deferred and unbilled balances. Covers at most 36 months.
+ * Use when showing revenue per customer, contract, performance obligation or product and month: actual (posted), pending (earned, not yet posted) and scheduled (invoiced, not yet earned), with optional month-end deferred and unbilled balances. Covers at most 36 months.
  */
 export function revenueReportsGetRevenueWaterfall(
   client: FlexpriceCore,

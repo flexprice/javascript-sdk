@@ -8,6 +8,10 @@ import { remap as remap$ } from "../../lib/primitives.js";
 export type ProductItemsRequest = {
   commitmentIds?: Array<string> | undefined;
   featureIds?: Array<string> | undefined;
+  /**
+   * Preview returns what would move and changes nothing.
+   */
+  preview?: boolean | undefined;
   priceIds?: Array<string> | undefined;
 };
 
@@ -15,6 +19,7 @@ export type ProductItemsRequest = {
 export type ProductItemsRequest$Outbound = {
   commitment_ids?: Array<string> | undefined;
   feature_ids?: Array<string> | undefined;
+  preview?: boolean | undefined;
   price_ids?: Array<string> | undefined;
 };
 
@@ -26,6 +31,7 @@ export const ProductItemsRequest$outboundSchema: z.ZodMiniType<
   z.object({
     commitmentIds: z.optional(z.array(z.string())),
     featureIds: z.optional(z.array(z.string())),
+    preview: z.optional(z.boolean()),
     priceIds: z.optional(z.array(z.string())),
   }),
   z.transform((v) => {

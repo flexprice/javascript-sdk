@@ -50,6 +50,10 @@ export type ContractResponse = {
    * Name is the contract's name: the reviewer's, else "Customer · Contract type · Start month".
    */
   name?: string | undefined;
+  /**
+   * ProductValues is how the contract value splits across its products, by product ID. Set only by a search with product_ids.
+   */
+  productValues?: { [k: string]: string } | undefined;
   status?: Status | undefined;
   tenantId?: string | undefined;
   termEnd?: Date | undefined;
@@ -94,6 +98,7 @@ export const ContractResponse$inboundSchema: z.ZodMiniType<
     extraction_status: types.optional(ContractExtractionStatus$inboundSchema),
     id: types.optional(types.string()),
     name: types.optional(types.string()),
+    product_values: types.optional(z.record(z.string(), types.string())),
     status: types.optional(Status$inboundSchema),
     tenant_id: types.optional(types.string()),
     term_end: types.optional(types.date()),
@@ -111,6 +116,7 @@ export const ContractResponse$inboundSchema: z.ZodMiniType<
       "environment_id": "environmentId",
       "extraction_error": "extractionError",
       "extraction_status": "extractionStatus",
+      "product_values": "productValues",
       "tenant_id": "tenantId",
       "term_end": "termEnd",
       "term_start": "termStart",

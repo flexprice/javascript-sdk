@@ -28,6 +28,7 @@ export type RollforwardRow = {
    */
   period?: string | undefined;
   pobId?: string | undefined;
+  productId?: string | undefined;
 };
 
 /** @internal */
@@ -44,12 +45,14 @@ export const RollforwardRow$inboundSchema: z.ZodMiniType<
     opening: types.optional(types.string()),
     period: types.optional(types.string()),
     pob_id: types.optional(types.string()),
+    product_id: types.optional(types.string()),
   }),
   z.transform((v) => {
     return remap$(v, {
       "contract_id": "contractId",
       "customer_id": "customerId",
       "pob_id": "pobId",
+      "product_id": "productId",
     });
   }),
 );

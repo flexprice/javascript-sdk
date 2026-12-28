@@ -159,7 +159,10 @@ export type PriceResponse = {
    */
   overriddenPriceId?: string | undefined;
   /**
-   * OverrideCount is the number of subscription overrides of a plan or add-on price. Set only in a product's references.
+   * OverrideCount is the number of subscription overrides of a plan or add-on price. Set only when the request expands
+   *
+   * @remarks
+   * override_count.
    */
   overrideCount?: number | undefined;
   overrideSource?: PriceOverrideSource | undefined;

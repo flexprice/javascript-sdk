@@ -21,6 +21,11 @@ export type WaterfallRow = {
   contractId?: string | undefined;
   customerId?: string | undefined;
   pobId?: string | undefined;
+  productId?: string | undefined;
+  /**
+   * set with product_id, also for an archived product
+   */
+  productName?: string | undefined;
 };
 
 /** @internal */
@@ -31,12 +36,16 @@ export const WaterfallRow$inboundSchema: z.ZodMiniType<WaterfallRow, unknown> =
       contract_id: types.optional(types.string()),
       customer_id: types.optional(types.string()),
       pob_id: types.optional(types.string()),
+      product_id: types.optional(types.string()),
+      product_name: types.optional(types.string()),
     }),
     z.transform((v) => {
       return remap$(v, {
         "contract_id": "contractId",
         "customer_id": "customerId",
         "pob_id": "pobId",
+        "product_id": "productId",
+        "product_name": "productName",
       });
     }),
   );

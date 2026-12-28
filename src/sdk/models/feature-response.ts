@@ -41,6 +41,13 @@ export type FeatureResponse = {
   meter?: MeterResponse | undefined;
   meterId?: string | undefined;
   name?: string | undefined;
+  /**
+   * PriceCount is the number of current prices on the feature, overrides left out. Set only when the request expands
+   *
+   * @remarks
+   * price_count.
+   */
+  priceCount?: number | undefined;
   productId?: string | undefined;
   reportingUnit?: ReportingUnit | undefined;
   status?: Status | undefined;
@@ -71,6 +78,7 @@ export const FeatureResponse$inboundSchema: z.ZodMiniType<
     meter: types.optional(MeterResponse$inboundSchema),
     meter_id: types.optional(types.string()),
     name: types.optional(types.string()),
+    price_count: types.optional(types.number()),
     product_id: types.optional(types.string()),
     reporting_unit: types.optional(ReportingUnit$inboundSchema),
     status: types.optional(Status$inboundSchema),
@@ -90,6 +98,7 @@ export const FeatureResponse$inboundSchema: z.ZodMiniType<
       "group_id": "groupId",
       "lookup_key": "lookupKey",
       "meter_id": "meterId",
+      "price_count": "priceCount",
       "product_id": "productId",
       "reporting_unit": "reportingUnit",
       "tenant_id": "tenantId",

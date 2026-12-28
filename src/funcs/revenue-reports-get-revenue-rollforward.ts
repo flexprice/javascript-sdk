@@ -30,7 +30,7 @@ import { Result } from "../types/fp.js";
  * Get revenue rollforward
  *
  * @remarks
- * Use when explaining how deferred revenue, unbilled receivable or another ledger account moved in ended months: opening balance, movements by category (invoiced, earned, adjustments, payments, refunds) and closing balance, optionally per customer, contract or performance obligation.
+ * Use when explaining how deferred revenue, unbilled receivable or another ledger account moved in ended months: opening balance, movements by category (invoiced, earned, adjustments, payments, refunds) and closing balance, optionally per customer, contract, performance obligation or product.
  */
 export function revenueReportsGetRevenueRollforward(
   client: FlexpriceCore,
