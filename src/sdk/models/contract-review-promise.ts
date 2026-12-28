@@ -10,17 +10,14 @@ import * as types from "../../types/primitives.js";
 import {
   ContractPromiseKind,
   ContractPromiseKind$inboundSchema,
-  ContractPromiseKind$outboundSchema,
 } from "./contract-promise-kind.js";
 import {
   ContractServiceDurationUnit,
   ContractServiceDurationUnit$inboundSchema,
-  ContractServiceDurationUnit$outboundSchema,
 } from "./contract-service-duration-unit.js";
 import {
   RecognitionMethod,
   RecognitionMethod$inboundSchema,
-  RecognitionMethod$outboundSchema,
 } from "./recognition-method.js";
 import { SDKValidationError } from "./sdk-validation-error.js";
 
@@ -29,7 +26,12 @@ export type ContractReviewPromise = {
    * DeliveryDate is YYYY-MM-DD, point_in_time only.
    */
   deliveryDate?: Date | undefined;
+  /**
+   * FirstDay and LastDay bound the days the revenue is earned; ignored in a request.
+   */
+  firstDay?: Date | undefined;
   kind?: ContractPromiseKind | undefined;
+  lastDay?: Date | undefined;
   /**
    * Name is what the promise is called; Ferry AI names it after its product.
    */
@@ -70,7 +72,9 @@ export const ContractReviewPromise$inboundSchema: z.ZodMiniType<
 > = z.pipe(
   z.object({
     delivery_date: types.optional(types.date()),
+    first_day: types.optional(types.date()),
     kind: types.optional(ContractPromiseKind$inboundSchema),
+    last_day: types.optional(types.date()),
     name: types.optional(types.string()),
     product_id: types.optional(types.string()),
     product_name: types.optional(types.string()),
@@ -87,6 +91,8 @@ export const ContractReviewPromise$inboundSchema: z.ZodMiniType<
   z.transform((v) => {
     return remap$(v, {
       "delivery_date": "deliveryDate",
+      "first_day": "firstDay",
+      "last_day": "lastDay",
       "product_id": "productId",
       "product_name": "productName",
       "service_duration": "serviceDuration",
@@ -96,70 +102,7 @@ export const ContractReviewPromise$inboundSchema: z.ZodMiniType<
     });
   }),
 );
-/** @internal */
-export type ContractReviewPromise$Outbound = {
-  delivery_date?: string | undefined;
-  kind?: string | undefined;
-  name?: string | undefined;
-  product_id?: string | undefined;
-  product_name?: string | undefined;
-  recognition?: string | undefined;
-  service_duration?: number | undefined;
-  service_duration_unit?: string | undefined;
-  service_end?: string | undefined;
-  service_start?: string | undefined;
-  source?: string | undefined;
-  value?: string | undefined;
-};
 
-/** @internal */
-export const ContractReviewPromise$outboundSchema: z.ZodMiniType<
-  ContractReviewPromise$Outbound,
-  ContractReviewPromise
-> = z.pipe(
-  z.object({
-    deliveryDate: z.optional(z.pipe(
-      z.date(),
-      z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    )),
-    kind: z.optional(ContractPromiseKind$outboundSchema),
-    name: z.optional(z.string()),
-    productId: z.optional(z.string()),
-    productName: z.optional(z.string()),
-    recognition: z.optional(RecognitionMethod$outboundSchema),
-    serviceDuration: z.optional(z.int()),
-    serviceDurationUnit: z.optional(ContractServiceDurationUnit$outboundSchema),
-    serviceEnd: z.optional(z.pipe(
-      z.date(),
-      z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    )),
-    serviceStart: z.optional(z.pipe(
-      z.date(),
-      z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
-    )),
-    source: z.optional(z.string()),
-    value: z.optional(z.string()),
-  }),
-  z.transform((v) => {
-    return remap$(v, {
-      deliveryDate: "delivery_date",
-      productId: "product_id",
-      productName: "product_name",
-      serviceDuration: "service_duration",
-      serviceDurationUnit: "service_duration_unit",
-      serviceEnd: "service_end",
-      serviceStart: "service_start",
-    });
-  }),
-);
-
-export function contractReviewPromiseToJSON(
-  contractReviewPromise: ContractReviewPromise,
-): string {
-  return JSON.stringify(
-    ContractReviewPromise$outboundSchema.parse(contractReviewPromise),
-  );
-}
 export function contractReviewPromiseFromJSON(
   jsonString: string,
 ): SafeParseResult<ContractReviewPromise, SDKValidationError> {

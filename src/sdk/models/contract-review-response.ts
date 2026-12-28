@@ -47,7 +47,7 @@ export type ContractReviewResponse = {
    */
   productMatches?: { [k: string]: ContractProductMatch } | undefined;
   /**
-   * Products holds the saved product decisions by charge path.
+   * Products holds the choices by charge path: saved, else the clear match, else new; an uncertain match has none.
    */
   products?: { [k: string]: ContractReviewProduct } | undefined;
   /**

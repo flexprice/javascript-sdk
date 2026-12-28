@@ -16,9 +16,9 @@ let value: CompleteDraftRequest = {
       ],
     },
   ],
-  currency: "Dobra",
-  termEnd: new Date("2026-12-21T23:16:39.183Z"),
-  termStart: new Date("2024-04-21T14:21:18.769Z"),
+  currency: "Uzbekistan Sum",
+  termEnd: new Date("2026-02-10T02:46:54.844Z"),
+  termStart: new Date("2025-04-22T16:15:53.746Z"),
 };
 ```
 

@@ -9,6 +9,7 @@ import {
   GetContractDocumentAcceptEnum,
 } from "../funcs/contracts-get-contract-document.js";
 import { contractsGetContractReview } from "../funcs/contracts-get-contract-review.js";
+import { contractsGetContractSchedules } from "../funcs/contracts-get-contract-schedules.js";
 import { contractsGetContractValidations } from "../funcs/contracts-get-contract-validations.js";
 import { contractsGetContract } from "../funcs/contracts-get-contract.js";
 import { contractsQueryContract } from "../funcs/contracts-query-contract.js";
@@ -95,11 +96,11 @@ export class Contracts extends ClientSDK {
    * Complete draft contract
    *
    * @remarks
-   * Use after reviewing a draft contract. Creates its subscription from the charges, and the given performance obligations, as drafts. With activate true, then activates the contract and its subscription; if activation fails the contract stays a completed draft to activate again. With revenue recognition on, its performance obligations follow asynchronously: active, or satisfied once their service has ended.
+   * Use after reviewing a draft contract. Without a body, creates and activates an uploaded contract from its saved review, and is refused with the validations left in details while there are any. With one, creates its subscription from the charges, and the given performance obligations, as drafts. With activate true, then activates the contract and its subscription; if activation fails the contract stays a completed draft to activate again. With revenue recognition on, its performance obligations follow asynchronously: active, or satisfied once their service has ended.
    */
   async completeContractDraft(
     id: string,
-    body: models.CompleteDraftRequest,
+    body?: models.CompleteDraftRequest | undefined,
     options?: RequestOptions,
   ): Promise<models.ContractResponse> {
     return unwrapAsync(contractsCompleteContractDraft(
@@ -163,6 +164,23 @@ export class Contracts extends ClientSDK {
       id,
       step,
       body,
+      options,
+    ));
+  }
+
+  /**
+   * Get contract schedules
+   *
+   * @remarks
+   * Use to show what an uploaded contract will invoice, recognize as revenue and add to ARR, by month and by product, from its saved review. Empty while its term, prices or invoice frequencies are missing or don't fit. Amounts exclude tax.
+   */
+  async getContractSchedules(
+    id: string,
+    options?: RequestOptions,
+  ): Promise<models.ContractSchedulesResponse> {
+    return unwrapAsync(contractsGetContractSchedules(
+      this,
+      id,
       options,
     ));
   }

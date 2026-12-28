@@ -30,12 +30,12 @@ import { Result } from "../types/fp.js";
  * Complete draft contract
  *
  * @remarks
- * Use after reviewing a draft contract. Creates its subscription from the charges, and the given performance obligations, as drafts. With activate true, then activates the contract and its subscription; if activation fails the contract stays a completed draft to activate again. With revenue recognition on, its performance obligations follow asynchronously: active, or satisfied once their service has ended.
+ * Use after reviewing a draft contract. Without a body, creates and activates an uploaded contract from its saved review, and is refused with the validations left in details while there are any. With one, creates its subscription from the charges, and the given performance obligations, as drafts. With activate true, then activates the contract and its subscription; if activation fails the contract stays a completed draft to activate again. With revenue recognition on, its performance obligations follow asynchronously: active, or satisfied once their service has ended.
  */
 export function contractsCompleteContractDraft(
   client: FlexpriceCore,
   id: string,
-  body: models.CompleteDraftRequest,
+  body?: models.CompleteDraftRequest | undefined,
   options?: RequestOptions,
 ): APIPromise<
   Result<
@@ -62,7 +62,7 @@ export function contractsCompleteContractDraft(
 async function $do(
   client: FlexpriceCore,
   id: string,
-  body: models.CompleteDraftRequest,
+  body?: models.CompleteDraftRequest | undefined,
   options?: RequestOptions,
 ): Promise<
   [

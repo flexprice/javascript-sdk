@@ -19,10 +19,10 @@ import {
   ContractReviewProduct$outboundSchema,
 } from "./contract-review-product.js";
 import {
-  ContractReviewPromise,
-  ContractReviewPromise$Outbound,
-  ContractReviewPromise$outboundSchema,
-} from "./contract-review-promise.js";
+  ContractReviewPromiseInput,
+  ContractReviewPromiseInput$Outbound,
+  ContractReviewPromiseInput$outboundSchema,
+} from "./contract-review-promise-input.js";
 
 export type SaveContractReviewRequest = {
   /**
@@ -47,7 +47,7 @@ export type SaveContractReviewRequest = {
    * @remarks
    * replace the earlier changes; omit it to keep them. An amount or timing left out keeps following its product.
    */
-  promises?: Array<ContractReviewPromise> | undefined;
+  promises?: Array<ContractReviewPromiseInput> | undefined;
   /**
    * RemovedCharges replaces the removed charge paths, e.g. "charges[1]"; products step only. Omit it to keep them.
    */
@@ -64,7 +64,7 @@ export type SaveContractReviewRequest$Outbound = {
   confirmed?: Array<string> | undefined;
   customer?: ContractReviewCustomer$Outbound | undefined;
   products?: { [k: string]: ContractReviewProduct$Outbound } | undefined;
-  promises?: Array<ContractReviewPromise$Outbound> | undefined;
+  promises?: Array<ContractReviewPromiseInput$Outbound> | undefined;
   removed_charges?: Array<string> | undefined;
   values?: { [k: string]: string } | undefined;
 };
@@ -81,7 +81,7 @@ export const SaveContractReviewRequest$outboundSchema: z.ZodMiniType<
     products: z.optional(
       z.record(z.string(), ContractReviewProduct$outboundSchema),
     ),
-    promises: z.optional(z.array(ContractReviewPromise$outboundSchema)),
+    promises: z.optional(z.array(ContractReviewPromiseInput$outboundSchema)),
     removedCharges: z.optional(z.array(z.string())),
     values: z.optional(z.record(z.string(), z.string())),
   }),

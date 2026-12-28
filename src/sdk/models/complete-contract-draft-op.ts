@@ -15,15 +15,15 @@ export type CompleteContractDraftRequest = {
    */
   id: string;
   /**
-   * Customer, products, charges, performance obligations and activation
+   * Customer, products, charges, performance obligations and activation. Omit to use the saved review
    */
-  body: CompleteDraftRequest;
+  body?: CompleteDraftRequest | undefined;
 };
 
 /** @internal */
 export type CompleteContractDraftRequest$Outbound = {
   id: string;
-  body: CompleteDraftRequest$Outbound;
+  body?: CompleteDraftRequest$Outbound | undefined;
 };
 
 /** @internal */
@@ -32,7 +32,7 @@ export const CompleteContractDraftRequest$outboundSchema: z.ZodMiniType<
   CompleteContractDraftRequest
 > = z.object({
   id: z.string(),
-  body: CompleteDraftRequest$outboundSchema,
+  body: z.optional(CompleteDraftRequest$outboundSchema),
 });
 
 export function completeContractDraftRequestToJSON(
