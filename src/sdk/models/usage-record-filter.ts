@@ -41,10 +41,7 @@ export type UsageRecordFilter = {
   order?: UsageRecordFilterOrder | undefined;
   periodEnd?: Date | undefined;
   /**
-   * Exact-match on the window boundaries. Together with SubscriptionID these identify a single row:
-   *
-   * @remarks
-   * they are the columns the table's unique index is built on.
+   * A daily window may contain multiple incremental records.
    */
   periodStart?: Date | undefined;
   planId?: string | undefined;
