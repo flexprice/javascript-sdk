@@ -5,7 +5,58 @@
 ```typescript
 import { ProductResponse } from "@flexprice/sdk/sdk/models";
 
-let value: ProductResponse = {};
+let value: ProductResponse = {
+  references: {
+    features: {
+      items: [
+        {
+          meter: {
+            createdAt: new Date("2024-03-20T15:04:05Z"),
+            eventName: "api_request",
+            id: "550e8400-e29b-41d4-a716-446655440000",
+            name: "API Usage Meter",
+            status: "published",
+            tenantId: "tenant123",
+            updatedAt: new Date("2024-03-20T15:04:05Z"),
+          },
+        },
+      ],
+    },
+    prices: {
+      items: [
+        {
+          addon: {
+            prices: [
+              {
+                addon: {},
+                meter: {
+                  createdAt: new Date("2024-03-20T15:04:05Z"),
+                  eventName: "api_request",
+                  id: "550e8400-e29b-41d4-a716-446655440000",
+                  name: "API Usage Meter",
+                  status: "published",
+                  tenantId: "tenant123",
+                  updatedAt: new Date("2024-03-20T15:04:05Z"),
+                },
+                plan: {},
+              },
+            ],
+          },
+          meter: {
+            createdAt: new Date("2024-03-20T15:04:05Z"),
+            eventName: "api_request",
+            id: "550e8400-e29b-41d4-a716-446655440000",
+            name: "API Usage Meter",
+            status: "published",
+            tenantId: "tenant123",
+            updatedAt: new Date("2024-03-20T15:04:05Z"),
+          },
+          plan: {},
+        },
+      ],
+    },
+  },
+};
 ```
 
 ## Fields
@@ -17,5 +68,7 @@ let value: ProductResponse = {};
 | `id`                                                                                          | *string*                                                                                      | :heavy_minus_sign:                                                                            | N/A                                                                                           |
 | `lookupKey`                                                                                   | *string*                                                                                      | :heavy_minus_sign:                                                                            | N/A                                                                                           |
 | `name`                                                                                        | *string*                                                                                      | :heavy_minus_sign:                                                                            | N/A                                                                                           |
+| `referenceCounts`                                                                             | [models.ProductReferenceCounts](../../sdk/models/product-reference-counts.md)                 | :heavy_minus_sign:                                                                            | N/A                                                                                           |
+| `references`                                                                                  | [models.ProductReferences](../../sdk/models/product-references.md)                            | :heavy_minus_sign:                                                                            | N/A                                                                                           |
 | `status`                                                                                      | [models.Status](../../sdk/models/status.md)                                                   | :heavy_minus_sign:                                                                            | N/A                                                                                           |
 | `updatedAt`                                                                                   | [Date](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date) | :heavy_minus_sign:                                                                            | N/A                                                                                           |

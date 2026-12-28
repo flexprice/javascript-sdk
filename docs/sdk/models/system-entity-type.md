@@ -13,5 +13,5 @@ let value: SystemEntityType = "wallet";
 ## Values
 
 ```typescript
-"feature" | "customer" | "plan" | "addon" | "subscription" | "invoice" | "payment" | "credit_note" | "refund" | "bank_transaction" | "alias" | "wallet" | "entitlement" | "checkout_session" | "payment_method" | "price" | "event" | "commitment" | "billing_term" | "billing_instalment" | "contract" | "workflow_run" | Unrecognized<string>
+"feature" | "customer" | "plan" | "addon" | "subscription" | "invoice" | "payment" | "credit_note" | "refund" | "bank_transaction" | "alias" | "wallet" | "entitlement" | "checkout_session" | "payment_method" | "price" | "product" | "event" | "commitment" | "billing_term" | "billing_instalment" | "contract" | "workflow_run" | Unrecognized<string>
 ```

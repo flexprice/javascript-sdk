@@ -39,12 +39,21 @@ export type CommitmentFilter = {
   activeTo?: string | undefined;
   customerIds?: Array<string> | undefined;
   endTime?: Date | undefined;
+  /**
+   * ExcludeContractCharges leaves out commitments of a subscription that belongs to a contract.
+   */
+  excludeContractCharges?: boolean | undefined;
   expand?: string | undefined;
   filters?: Array<FilterCondition> | undefined;
   ids?: Array<string> | undefined;
   limit?: number | undefined;
+  /**
+   * NoProduct matches commitments with no product. It can not be combined with product_ids.
+   */
+  noProduct?: boolean | undefined;
   offset?: number | undefined;
   order?: CommitmentFilterOrder | undefined;
+  productIds?: Array<string> | undefined;
   scopeEntityIds?: Array<string> | undefined;
   scopeEntityType?: CommitmentScopeType | undefined;
   sort?: Array<SortCondition> | undefined;
@@ -65,12 +74,15 @@ export type CommitmentFilter$Outbound = {
   active_to?: string | undefined;
   customer_ids?: Array<string> | undefined;
   end_time?: string | undefined;
+  exclude_contract_charges?: boolean | undefined;
   expand?: string | undefined;
   filters?: Array<FilterCondition$Outbound> | undefined;
   ids?: Array<string> | undefined;
   limit?: number | undefined;
+  no_product?: boolean | undefined;
   offset?: number | undefined;
   order?: string | undefined;
+  product_ids?: Array<string> | undefined;
   scope_entity_ids?: Array<string> | undefined;
   scope_entity_type?: string | undefined;
   sort?: Array<SortCondition$Outbound> | undefined;
@@ -90,12 +102,15 @@ export const CommitmentFilter$outboundSchema: z.ZodMiniType<
     activeTo: z.optional(z.string()),
     customerIds: z.optional(z.array(z.string())),
     endTime: z.optional(z.pipe(z.date(), z.transform(v => v.toISOString()))),
+    excludeContractCharges: z.optional(z.boolean()),
     expand: z.optional(z.string()),
     filters: z.optional(z.array(FilterCondition$outboundSchema)),
     ids: z.optional(z.array(z.string())),
     limit: z.optional(z.int()),
+    noProduct: z.optional(z.boolean()),
     offset: z.optional(z.int()),
     order: z.optional(CommitmentFilterOrder$outboundSchema),
+    productIds: z.optional(z.array(z.string())),
     scopeEntityIds: z.optional(z.array(z.string())),
     scopeEntityType: z.optional(CommitmentScopeType$outboundSchema),
     sort: z.optional(z.array(SortCondition$outboundSchema)),
@@ -110,6 +125,9 @@ export const CommitmentFilter$outboundSchema: z.ZodMiniType<
       activeTo: "active_to",
       customerIds: "customer_ids",
       endTime: "end_time",
+      excludeContractCharges: "exclude_contract_charges",
+      noProduct: "no_product",
+      productIds: "product_ids",
       scopeEntityIds: "scope_entity_ids",
       scopeEntityType: "scope_entity_type",
       startTime: "start_time",

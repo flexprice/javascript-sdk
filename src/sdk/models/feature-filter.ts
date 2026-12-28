@@ -39,8 +39,13 @@ export type FeatureFilter = {
   lookupKeys?: Array<string> | undefined;
   meterIds?: Array<string> | undefined;
   nameContains?: string | undefined;
+  /**
+   * NoProduct matches features with no product. It can not be combined with product_ids.
+   */
+  noProduct?: boolean | undefined;
   offset?: number | undefined;
   order?: FeatureFilterOrder | undefined;
+  productIds?: Array<string> | undefined;
   sort?: Array<SortCondition> | undefined;
   startTime?: Date | undefined;
   status?: Status | undefined;
@@ -62,8 +67,10 @@ export type FeatureFilter$Outbound = {
   lookup_keys?: Array<string> | undefined;
   meter_ids?: Array<string> | undefined;
   name_contains?: string | undefined;
+  no_product?: boolean | undefined;
   offset?: number | undefined;
   order?: string | undefined;
+  product_ids?: Array<string> | undefined;
   sort?: Array<SortCondition$Outbound> | undefined;
   start_time?: string | undefined;
   status?: string | undefined;
@@ -84,8 +91,10 @@ export const FeatureFilter$outboundSchema: z.ZodMiniType<
     lookupKeys: z.optional(z.array(z.string())),
     meterIds: z.optional(z.array(z.string())),
     nameContains: z.optional(z.string()),
+    noProduct: z.optional(z.boolean()),
     offset: z.optional(z.int()),
     order: z.optional(FeatureFilterOrder$outboundSchema),
+    productIds: z.optional(z.array(z.string())),
     sort: z.optional(z.array(SortCondition$outboundSchema)),
     startTime: z.optional(z.pipe(z.date(), z.transform(v => v.toISOString()))),
     status: z.optional(Status$outboundSchema),
@@ -98,6 +107,8 @@ export const FeatureFilter$outboundSchema: z.ZodMiniType<
       lookupKeys: "lookup_keys",
       meterIds: "meter_ids",
       nameContains: "name_contains",
+      noProduct: "no_product",
+      productIds: "product_ids",
       startTime: "start_time",
     });
   }),

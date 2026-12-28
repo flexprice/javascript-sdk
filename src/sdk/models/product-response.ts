@@ -7,6 +7,14 @@ import { remap as remap$ } from "../../lib/primitives.js";
 import { safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
+import {
+  ProductReferenceCounts,
+  ProductReferenceCounts$inboundSchema,
+} from "./product-reference-counts.js";
+import {
+  ProductReferences,
+  ProductReferences$inboundSchema,
+} from "./product-references.js";
 import { SDKValidationError } from "./sdk-validation-error.js";
 import { Status, Status$inboundSchema } from "./status.js";
 
@@ -16,6 +24,8 @@ export type ProductResponse = {
   id?: string | undefined;
   lookupKey?: string | undefined;
   name?: string | undefined;
+  referenceCounts?: ProductReferenceCounts | undefined;
+  references?: ProductReferences | undefined;
   status?: Status | undefined;
   updatedAt?: Date | undefined;
 };
@@ -31,6 +41,8 @@ export const ProductResponse$inboundSchema: z.ZodMiniType<
     id: types.optional(types.string()),
     lookup_key: types.optional(types.string()),
     name: types.optional(types.string()),
+    reference_counts: types.optional(ProductReferenceCounts$inboundSchema),
+    references: types.optional(ProductReferences$inboundSchema),
     status: types.optional(Status$inboundSchema),
     updated_at: types.optional(types.date()),
   }),
@@ -38,6 +50,7 @@ export const ProductResponse$inboundSchema: z.ZodMiniType<
     return remap$(v, {
       "created_at": "createdAt",
       "lookup_key": "lookupKey",
+      "reference_counts": "referenceCounts",
       "updated_at": "updatedAt",
     });
   }),

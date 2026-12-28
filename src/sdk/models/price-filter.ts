@@ -32,6 +32,14 @@ export type PriceFilter = {
   endTime?: Date | undefined;
   entityIds?: Array<string> | undefined;
   entityType?: PriceEntityType | undefined;
+  /**
+   * ExcludeContractCharges leaves out prices of a subscription that belongs to a contract.
+   */
+  excludeContractCharges?: boolean | undefined;
+  /**
+   * ExcludeOverrides leaves out subscription prices that override a plan or add-on price.
+   */
+  excludeOverrides?: boolean | undefined;
   expand?: string | undefined;
   /**
    * DSL filters
@@ -39,6 +47,10 @@ export type PriceFilter = {
   filters?: Array<FilterCondition> | undefined;
   limit?: number | undefined;
   meterIds?: Array<string> | undefined;
+  /**
+   * NoProduct matches prices with no product. It can not be combined with product_ids.
+   */
+  noProduct?: boolean | undefined;
   offset?: number | undefined;
   order?: PriceFilterOrder | undefined;
   parentPriceId?: string | undefined;
@@ -75,10 +87,13 @@ export type PriceFilter$Outbound = {
   end_time?: string | undefined;
   entity_ids?: Array<string> | undefined;
   entity_type?: string | undefined;
+  exclude_contract_charges?: boolean | undefined;
+  exclude_overrides?: boolean | undefined;
   expand?: string | undefined;
   filters?: Array<FilterCondition$Outbound> | undefined;
   limit?: number | undefined;
   meter_ids?: Array<string> | undefined;
+  no_product?: boolean | undefined;
   offset?: number | undefined;
   order?: string | undefined;
   parent_price_id?: string | undefined;
@@ -104,10 +119,13 @@ export const PriceFilter$outboundSchema: z.ZodMiniType<
     endTime: z.optional(z.pipe(z.date(), z.transform(v => v.toISOString()))),
     entityIds: z.optional(z.array(z.string())),
     entityType: z.optional(PriceEntityType$outboundSchema),
+    excludeContractCharges: z.optional(z.boolean()),
+    excludeOverrides: z.optional(z.boolean()),
     expand: z.optional(z.string()),
     filters: z.optional(z.array(FilterCondition$outboundSchema)),
     limit: z.optional(z.int()),
     meterIds: z.optional(z.array(z.string())),
+    noProduct: z.optional(z.boolean()),
     offset: z.optional(z.int()),
     order: z.optional(PriceFilterOrder$outboundSchema),
     parentPriceId: z.optional(z.string()),
@@ -128,7 +146,10 @@ export const PriceFilter$outboundSchema: z.ZodMiniType<
       endTime: "end_time",
       entityIds: "entity_ids",
       entityType: "entity_type",
+      excludeContractCharges: "exclude_contract_charges",
+      excludeOverrides: "exclude_overrides",
       meterIds: "meter_ids",
+      noProduct: "no_product",
       parentPriceId: "parent_price_id",
       planIds: "plan_ids",
       priceIds: "price_ids",

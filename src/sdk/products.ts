@@ -72,11 +72,13 @@ export class Products extends ClientSDK {
    */
   async getProduct(
     id: string,
+    expand?: string | undefined,
     options?: RequestOptions,
   ): Promise<models.ProductResponse> {
     return unwrapAsync(productsGetProduct(
       this,
       id,
+      expand,
       options,
     ));
   }
@@ -104,7 +106,7 @@ export class Products extends ClientSDK {
    * Delete product
    *
    * @remarks
-   * Use when retiring a product. Fails while any published price references it.
+   * Use when retiring a product. Fails with the references in the error details while a feature, price, commitment, or draft or active contract uses it.
    */
   async deleteProduct(
     id: string,

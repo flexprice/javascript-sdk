@@ -23,6 +23,7 @@ export const SystemEntityType = {
   CheckoutSession: "checkout_session",
   PaymentMethod: "payment_method",
   Price: "price",
+  Product: "product",
   Event: "event",
   Commitment: "commitment",
   BillingTerm: "billing_term",

@@ -158,6 +158,10 @@ export type PriceResponse = {
    * from. Set only when override_source is MARKUP.
    */
   overriddenPriceId?: string | undefined;
+  /**
+   * OverrideCount is the number of subscription overrides of a plan or add-on price. Set only in a product's references.
+   */
+  overrideCount?: number | undefined;
   overrideSource?: PriceOverrideSource | undefined;
   /**
    * ParentPriceID references the root price (always set for price lineage tracking)
@@ -253,6 +257,7 @@ export const PriceResponse$inboundSchema: z.ZodMiniType<
     meter_id: types.optional(types.string()),
     min_quantity: z.optional(z.nullable(types.string())),
     overridden_price_id: types.optional(types.string()),
+    override_count: types.optional(types.number()),
     override_source: types.optional(PriceOverrideSource$inboundSchema),
     parent_price_id: types.optional(types.string()),
     plan: types.optional(z.lazy(() => PlanResponse$inboundSchema)),
@@ -301,6 +306,7 @@ export const PriceResponse$inboundSchema: z.ZodMiniType<
       "meter_id": "meterId",
       "min_quantity": "minQuantity",
       "overridden_price_id": "overriddenPriceId",
+      "override_count": "overrideCount",
       "override_source": "overrideSource",
       "parent_price_id": "parentPriceId",
       "price_unit": "priceUnit",

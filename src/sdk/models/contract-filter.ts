@@ -38,6 +38,10 @@ export type ContractFilter = {
   limit?: number | undefined;
   offset?: number | undefined;
   order?: ContractFilterOrder | undefined;
+  /**
+   * ProductIDs matches contracts with a performance obligation on any of the products.
+   */
+  productIds?: Array<string> | undefined;
   sort?: Array<SortCondition> | undefined;
   startTime?: Date | undefined;
   status?: Status | undefined;
@@ -61,6 +65,7 @@ export type ContractFilter$Outbound = {
   limit?: number | undefined;
   offset?: number | undefined;
   order?: string | undefined;
+  product_ids?: Array<string> | undefined;
   sort?: Array<SortCondition$Outbound> | undefined;
   start_time?: string | undefined;
   status?: string | undefined;
@@ -83,6 +88,7 @@ export const ContractFilter$outboundSchema: z.ZodMiniType<
     limit: z.optional(z.int()),
     offset: z.optional(z.int()),
     order: z.optional(ContractFilterOrder$outboundSchema),
+    productIds: z.optional(z.array(z.string())),
     sort: z.optional(z.array(SortCondition$outboundSchema)),
     startTime: z.optional(z.pipe(z.date(), z.transform(v => v.toISOString()))),
     status: z.optional(Status$outboundSchema),
@@ -95,6 +101,7 @@ export const ContractFilter$outboundSchema: z.ZodMiniType<
       customerIds: "customer_ids",
       endTime: "end_time",
       endedAtGte: "ended_at_gte",
+      productIds: "product_ids",
       startTime: "start_time",
       subscriptionIds: "subscription_ids",
     });

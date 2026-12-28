@@ -9,11 +9,16 @@ export type GetProductRequest = {
    * Product ID
    */
   id: string;
+  /**
+   * Set to references to include what uses the product
+   */
+  expand?: string | undefined;
 };
 
 /** @internal */
 export type GetProductRequest$Outbound = {
   id: string;
+  expand?: string | undefined;
 };
 
 /** @internal */
@@ -22,6 +27,7 @@ export const GetProductRequest$outboundSchema: z.ZodMiniType<
   GetProductRequest
 > = z.object({
   id: z.string(),
+  expand: z.optional(z.string()),
 });
 
 export function getProductRequestToJSON(

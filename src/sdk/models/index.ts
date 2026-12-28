@@ -766,6 +766,8 @@ export * from "./price-unit-type.js";
 export * from "./process-credit-note-op.js";
 export * from "./process-payment-op.js";
 export * from "./product-filter.js";
+export * from "./product-reference-counts.js";
+export * from "./product-references.js";
 export * from "./product-response.js";
 export * from "./proration-behavior.js";
 export * from "./proration-detail.js";

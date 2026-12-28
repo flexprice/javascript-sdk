@@ -30,7 +30,7 @@ import { Result } from "../types/fp.js";
  * Delete product
  *
  * @remarks
- * Use when retiring a product. Fails while any published price references it.
+ * Use when retiring a product. Fails with the references in the error details while a feature, price, commitment, or draft or active contract uses it.
  */
 export function productsDeleteProduct(
   client: FlexpriceCore,
