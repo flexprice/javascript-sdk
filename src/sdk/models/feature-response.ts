@@ -41,6 +41,7 @@ export type FeatureResponse = {
   meter?: MeterResponse | undefined;
   meterId?: string | undefined;
   name?: string | undefined;
+  productId?: string | undefined;
   reportingUnit?: ReportingUnit | undefined;
   status?: Status | undefined;
   tenantId?: string | undefined;
@@ -70,6 +71,7 @@ export const FeatureResponse$inboundSchema: z.ZodMiniType<
     meter: types.optional(MeterResponse$inboundSchema),
     meter_id: types.optional(types.string()),
     name: types.optional(types.string()),
+    product_id: types.optional(types.string()),
     reporting_unit: types.optional(ReportingUnit$inboundSchema),
     status: types.optional(Status$inboundSchema),
     tenant_id: types.optional(types.string()),
@@ -88,6 +90,7 @@ export const FeatureResponse$inboundSchema: z.ZodMiniType<
       "group_id": "groupId",
       "lookup_key": "lookupKey",
       "meter_id": "meterId",
+      "product_id": "productId",
       "reporting_unit": "reportingUnit",
       "tenant_id": "tenantId",
       "unit_plural": "unitPlural",

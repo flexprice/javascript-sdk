@@ -33,6 +33,7 @@ export type Feature = {
   metadata?: { [k: string]: string } | undefined;
   meterId?: string | undefined;
   name?: string | undefined;
+  productId?: string | undefined;
   reportingUnit?: ReportingUnit | undefined;
   status?: Status | undefined;
   tenantId?: string | undefined;
@@ -58,6 +59,7 @@ export const Feature$inboundSchema: z.ZodMiniType<Feature, unknown> = z.pipe(
     metadata: types.optional(z.record(z.string(), types.string())),
     meter_id: types.optional(types.string()),
     name: types.optional(types.string()),
+    product_id: types.optional(types.string()),
     reporting_unit: types.optional(ReportingUnit$inboundSchema),
     status: types.optional(Status$inboundSchema),
     tenant_id: types.optional(types.string()),
@@ -76,6 +78,7 @@ export const Feature$inboundSchema: z.ZodMiniType<Feature, unknown> = z.pipe(
       "group_id": "groupId",
       "lookup_key": "lookupKey",
       "meter_id": "meterId",
+      "product_id": "productId",
       "reporting_unit": "reportingUnit",
       "tenant_id": "tenantId",
       "unit_plural": "unitPlural",

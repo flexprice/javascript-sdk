@@ -33,6 +33,10 @@ export type CreateFeatureRequest = {
   meter?: CreateMeterRequest | undefined;
   meterId?: string | undefined;
   name: string;
+  /**
+   * ProductID is the product a new usage price on this feature takes when it is created without one
+   */
+  productId?: string | undefined;
   reportingUnit?: ReportingUnit | undefined;
   type: FeatureType;
   unitPlural?: string | undefined;
@@ -49,6 +53,7 @@ export type CreateFeatureRequest$Outbound = {
   meter?: CreateMeterRequest$Outbound | undefined;
   meter_id?: string | undefined;
   name: string;
+  product_id?: string | undefined;
   reporting_unit?: ReportingUnit$Outbound | undefined;
   type: string;
   unit_plural?: string | undefined;
@@ -69,6 +74,7 @@ export const CreateFeatureRequest$outboundSchema: z.ZodMiniType<
     meter: z.optional(CreateMeterRequest$outboundSchema),
     meterId: z.optional(z.string()),
     name: z.string(),
+    productId: z.optional(z.string()),
     reportingUnit: z.optional(ReportingUnit$outboundSchema),
     type: FeatureType$outboundSchema,
     unitPlural: z.optional(z.string()),
@@ -80,6 +86,7 @@ export const CreateFeatureRequest$outboundSchema: z.ZodMiniType<
       groupId: "group_id",
       lookupKey: "lookup_key",
       meterId: "meter_id",
+      productId: "product_id",
       reportingUnit: "reporting_unit",
       unitPlural: "unit_plural",
       unitSingular: "unit_singular",
