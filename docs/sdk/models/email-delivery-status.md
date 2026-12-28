@@ -13,5 +13,5 @@ let value: EmailDeliveryStatus = "bounced";
 ## Values
 
 ```typescript
-"queued" | "sent" | "delivery_delayed" | "delivered" | "bounced" | "complained" | "failed" | "suppressed" | "skipped" | Unrecognized<string>
+"queued" | "sent" | "delivery_delayed" | "delivered" | "bounced" | "complained" | "failed" | "suppressed" | "skipped" | "received" | Unrecognized<string>
 ```

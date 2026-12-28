@@ -16,6 +16,7 @@ export const EmailDeliveryStatus = {
   Failed: "failed",
   Suppressed: "suppressed",
   Skipped: "skipped",
+  Received: "received",
 } as const;
 export type EmailDeliveryStatus = OpenEnum<typeof EmailDeliveryStatus>;
 

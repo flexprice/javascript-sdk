@@ -9,6 +9,8 @@ import { OpenEnum } from "../../types/enums.js";
 export const EmailTrigger = {
   Auto: "auto",
   Manual: "manual",
+  Inbound: "inbound",
+  External: "external",
 } as const;
 export type EmailTrigger = OpenEnum<typeof EmailTrigger>;
 

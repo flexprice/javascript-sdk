@@ -9,6 +9,7 @@ import { OpenEnum } from "../../types/enums.js";
 export const EmailProvider = {
   Resend: "resend",
   Local: "local",
+  Nylas: "nylas",
 } as const;
 export type EmailProvider = OpenEnum<typeof EmailProvider>;
 

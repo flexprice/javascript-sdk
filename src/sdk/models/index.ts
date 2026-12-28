@@ -362,6 +362,7 @@ export * from "./draft-and-compute-subscription-op.js";
 export * from "./duration-unit.js";
 export * from "./duration.js";
 export * from "./email-delivery-status.js";
+export * from "./email-direction.js";
 export * from "./email-log-filter.js";
 export * from "./email-log-response.js";
 export * from "./email-provider.js";

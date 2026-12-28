@@ -5,7 +5,7 @@
 ```typescript
 import { EmailProvider } from "@flexprice/sdk/sdk/models";
 
-let value: EmailProvider = "resend";
+let value: EmailProvider = "local";
 
 // Open enum: unrecognized values are captured as Unrecognized<string>
 ```
@@ -13,5 +13,5 @@ let value: EmailProvider = "resend";
 ## Values
 
 ```typescript
-"resend" | "local" | Unrecognized<string>
+"resend" | "local" | "nylas" | Unrecognized<string>
 ```

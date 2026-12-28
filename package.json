@@ -1,6 +1,6 @@
 {
   "name": "@flexprice/sdk",
-  "version": "2.1.62-dev.11",
+  "version": "2.1.62-dev.12",
   "author": "FlexPrice",
   "engines": {
     "node": ">=18"
@@ -49,6 +49,6 @@
   "dependencies": {
     "zod": "^3.25.65 || ^4.0.0"
   },
-  "flexpriceCommit": "5919610b10750d9f8cb53425694dee1e96a23b60",
-  "flexpriceSdkHash": "790ee9024ba40dc01385c18b22b55793f00499aee66a71664fd6b6847027db5c"
+  "flexpriceCommit": "0d2fce87ac9d66f6ebe67c2928ac4fe67e037911",
+  "flexpriceSdkHash": "89a17bc0e8cfcda439a30752b0a78933af1d38175505d1080a471988ffe1ddd9"
 }

@@ -5,7 +5,7 @@
 ```typescript
 import { EmailTemplateKey } from "@flexprice/sdk/sdk/models";
 
-let value: EmailTemplateKey = "invoice_payment_reminder";
+let value: EmailTemplateKey = "dunning_reply";
 
 // Open enum: unrecognized values are captured as Unrecognized<string>
 ```
@@ -13,5 +13,5 @@ let value: EmailTemplateKey = "invoice_payment_reminder";
 ## Values
 
 ```typescript
-"invoice_finalized" | "invoice_payment_reminder" | Unrecognized<string>
+"invoice_finalized" | "invoice_payment_reminder" | "dunning_reply" | "customer_reply" | "mailbox_message" | Unrecognized<string>
 ```

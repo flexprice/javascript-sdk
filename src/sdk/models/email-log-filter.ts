@@ -9,6 +9,10 @@ import {
   EmailDeliveryStatus,
   EmailDeliveryStatus$outboundSchema,
 } from "./email-delivery-status.js";
+import {
+  EmailDirection,
+  EmailDirection$outboundSchema,
+} from "./email-direction.js";
 import { EmailTrigger, EmailTrigger$outboundSchema } from "./email-trigger.js";
 import { Status, Status$outboundSchema } from "./status.js";
 import {
@@ -25,6 +29,7 @@ export type EmailLogFilterOrder = ClosedEnum<typeof EmailLogFilterOrder>;
 export type EmailLogFilter = {
   customerIds?: Array<string> | undefined;
   deliveryStatuses?: Array<EmailDeliveryStatus> | undefined;
+  direction?: EmailDirection | undefined;
   endTime?: Date | undefined;
   entityIds?: Array<string> | undefined;
   entityType?: SystemEntityType | undefined;
@@ -47,6 +52,7 @@ export const EmailLogFilterOrder$outboundSchema: z.ZodMiniEnum<
 export type EmailLogFilter$Outbound = {
   customer_ids?: Array<string> | undefined;
   delivery_statuses?: Array<string> | undefined;
+  direction?: string | undefined;
   end_time?: string | undefined;
   entity_ids?: Array<string> | undefined;
   entity_type?: string | undefined;
@@ -68,6 +74,7 @@ export const EmailLogFilter$outboundSchema: z.ZodMiniType<
   z.object({
     customerIds: z.optional(z.array(z.string())),
     deliveryStatuses: z.optional(z.array(EmailDeliveryStatus$outboundSchema)),
+    direction: z.optional(EmailDirection$outboundSchema),
     endTime: z.optional(z.pipe(z.date(), z.transform(v => v.toISOString()))),
     entityIds: z.optional(z.array(z.string())),
     entityType: z.optional(SystemEntityType$outboundSchema),

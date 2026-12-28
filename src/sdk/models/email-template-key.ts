@@ -9,6 +9,9 @@ import { OpenEnum } from "../../types/enums.js";
 export const EmailTemplateKey = {
   InvoiceFinalized: "invoice_finalized",
   InvoicePaymentReminder: "invoice_payment_reminder",
+  DunningReply: "dunning_reply",
+  CustomerReply: "customer_reply",
+  MailboxMessage: "mailbox_message",
 } as const;
 export type EmailTemplateKey = OpenEnum<typeof EmailTemplateKey>;
 

@@ -5,7 +5,7 @@
 ```typescript
 import { EmailTrigger } from "@flexprice/sdk/sdk/models";
 
-let value: EmailTrigger = "auto";
+let value: EmailTrigger = "manual";
 
 // Open enum: unrecognized values are captured as Unrecognized<string>
 ```
@@ -13,5 +13,5 @@ let value: EmailTrigger = "auto";
 ## Values
 
 ```typescript
-"auto" | "manual" | Unrecognized<string>
+"auto" | "manual" | "inbound" | "external" | Unrecognized<string>
 ```

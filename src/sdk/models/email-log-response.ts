@@ -12,6 +12,10 @@ import {
   EmailDeliveryStatus$inboundSchema,
 } from "./email-delivery-status.js";
 import {
+  EmailDirection,
+  EmailDirection$inboundSchema,
+} from "./email-direction.js";
+import {
   EmailProvider,
   EmailProvider$inboundSchema,
 } from "./email-provider.js";
@@ -28,19 +32,47 @@ import {
 } from "./system-entity-type.js";
 
 export type EmailLogResponse = {
+  /**
+   * AnsweredEmailLogID is the thread message a console reply answers.
+   */
+  answeredEmailLogId?: string | undefined;
+  attachments?: Array<string> | undefined;
+  /**
+   * BodyText is what the sender wrote, without the quoted history.
+   */
+  bodyText?: string | undefined;
   ccAddresses?: Array<string> | undefined;
+  /**
+   * ConnectionID is the connected mailbox that sent or received the email.
+   */
+  connectionId?: string | undefined;
   createdAt?: Date | undefined;
   createdBy?: string | undefined;
   customerId?: string | undefined;
   deliveredAt?: Date | undefined;
   deliveryStatus?: EmailDeliveryStatus | undefined;
+  direction?: EmailDirection | undefined;
+  emailThreadId?: string | undefined;
   entityId?: string | undefined;
   entityType?: SystemEntityType | undefined;
   environmentId?: string | undefined;
   fromAddress?: string | undefined;
+  fromName?: string | undefined;
   id?: string | undefined;
   idempotencyKey?: string | undefined;
   metadata?: { [k: string]: string } | undefined;
+  /**
+   * NextAttemptAt is when a queued email waiting out a provider rate limit may be tried again.
+   */
+  nextAttemptAt?: Date | undefined;
+  pendingProviderThreadCursor?: string | undefined;
+  /**
+   * PendingProviderThreadID is the provider thread of a sent email whose thread is not yet fully recorded, and
+   *
+   * @remarks
+   * PendingProviderThreadCursor the page of it to read next.
+   */
+  pendingProviderThreadId?: string | undefined;
   provider?: EmailProvider | undefined;
   providerMessageId?: string | undefined;
   replyTo?: string | undefined;
@@ -62,19 +94,29 @@ export const EmailLogResponse$inboundSchema: z.ZodMiniType<
   unknown
 > = z.pipe(
   z.object({
+    answered_email_log_id: types.optional(types.string()),
+    attachments: types.optional(z.array(types.string())),
+    body_text: types.optional(types.string()),
     cc_addresses: types.optional(z.array(types.string())),
+    connection_id: types.optional(types.string()),
     created_at: types.optional(types.date()),
     created_by: types.optional(types.string()),
     customer_id: types.optional(types.string()),
     delivered_at: types.optional(types.date()),
     delivery_status: types.optional(EmailDeliveryStatus$inboundSchema),
+    direction: types.optional(EmailDirection$inboundSchema),
+    email_thread_id: types.optional(types.string()),
     entity_id: types.optional(types.string()),
     entity_type: types.optional(SystemEntityType$inboundSchema),
     environment_id: types.optional(types.string()),
     from_address: types.optional(types.string()),
+    from_name: types.optional(types.string()),
     id: types.optional(types.string()),
     idempotency_key: types.optional(types.string()),
     metadata: types.optional(z.record(z.string(), types.string())),
+    next_attempt_at: types.optional(types.date()),
+    pending_provider_thread_cursor: types.optional(types.string()),
+    pending_provider_thread_id: types.optional(types.string()),
     provider: types.optional(EmailProvider$inboundSchema),
     provider_message_id: types.optional(types.string()),
     reply_to: types.optional(types.string()),
@@ -91,17 +133,25 @@ export const EmailLogResponse$inboundSchema: z.ZodMiniType<
   }),
   z.transform((v) => {
     return remap$(v, {
+      "answered_email_log_id": "answeredEmailLogId",
+      "body_text": "bodyText",
       "cc_addresses": "ccAddresses",
+      "connection_id": "connectionId",
       "created_at": "createdAt",
       "created_by": "createdBy",
       "customer_id": "customerId",
       "delivered_at": "deliveredAt",
       "delivery_status": "deliveryStatus",
+      "email_thread_id": "emailThreadId",
       "entity_id": "entityId",
       "entity_type": "entityType",
       "environment_id": "environmentId",
       "from_address": "fromAddress",
+      "from_name": "fromName",
       "idempotency_key": "idempotencyKey",
+      "next_attempt_at": "nextAttemptAt",
+      "pending_provider_thread_cursor": "pendingProviderThreadCursor",
+      "pending_provider_thread_id": "pendingProviderThreadId",
       "provider_message_id": "providerMessageId",
       "reply_to": "replyTo",
       "sent_at": "sentAt",
