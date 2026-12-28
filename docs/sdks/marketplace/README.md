@@ -24,7 +24,7 @@ async function run() {
   const result = await flexprice.marketplace.postMarketplaceAgreements({
     customerId: "<id>",
     planId: "<id>",
-    provider: "tabs",
+    provider: "nylas",
     subscriptionId: "<id>",
   });
 
@@ -52,7 +52,7 @@ async function run() {
   const res = await marketplacePostMarketplaceAgreements(flexprice, {
     customerId: "<id>",
     planId: "<id>",
-    provider: "tabs",
+    provider: "nylas",
     subscriptionId: "<id>",
   });
   if (res.ok) {

@@ -5,7 +5,7 @@
 ```typescript
 import { SecretProvider } from "@flexprice/sdk/sdk/models";
 
-let value: SecretProvider = "nomod";
+let value: SecretProvider = "moyasar";
 
 // Open enum: unrecognized values are captured as Unrecognized<string>
 ```
@@ -13,5 +13,5 @@ let value: SecretProvider = "nomod";
 ## Values
 
 ```typescript
-"flexprice" | "stripe" | "s3" | "gcs" | "hubspot" | "razorpay" | "chargebee" | "quickbooks" | "zoho_books" | "nomod" | "moyasar" | "paddle" | "whop" | "tabs" | "aws_marketplace" | "gcp_marketplace" | "azure_marketplace" | Unrecognized<string>
+"flexprice" | "stripe" | "s3" | "gcs" | "hubspot" | "razorpay" | "chargebee" | "quickbooks" | "zoho_books" | "nomod" | "moyasar" | "paddle" | "whop" | "tabs" | "nylas" | "aws_marketplace" | "gcp_marketplace" | "azure_marketplace" | Unrecognized<string>
 ```

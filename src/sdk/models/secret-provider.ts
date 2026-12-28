@@ -21,6 +21,7 @@ export const SecretProvider = {
   Paddle: "paddle",
   Whop: "whop",
   Tabs: "tabs",
+  Nylas: "nylas",
   AwsMarketplace: "aws_marketplace",
   GcpMarketplace: "gcp_marketplace",
   AzureMarketplace: "azure_marketplace",

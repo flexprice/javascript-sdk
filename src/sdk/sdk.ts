@@ -13,6 +13,7 @@ import { BillingEntities } from "./billing-entities.js";
 import { Checkout } from "./checkout.js";
 import { Collections } from "./collections.js";
 import { Commitments } from "./commitments.js";
+import { Connections } from "./connections.js";
 import { Contracts } from "./contracts.js";
 import { Costs } from "./costs.js";
 import { CouponAssociations } from "./coupon-associations.js";
@@ -106,6 +107,11 @@ export class Flexprice extends ClientSDK {
   private _commitments?: Commitments;
   get commitments(): Commitments {
     return (this._commitments ??= new Commitments(this._options));
+  }
+
+  private _connections?: Connections;
+  get connections(): Connections {
+    return (this._connections ??= new Connections(this._options));
   }
 
   private _contracts?: Contracts;
