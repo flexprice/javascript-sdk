@@ -5,57 +5,31 @@
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../../lib/primitives.js";
 import { safeParse } from "../../lib/schemas.js";
-import * as openEnums from "../../types/enums.js";
-import { ClosedEnum, OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
+import {
+  ContractPromiseKind,
+  ContractPromiseKind$inboundSchema,
+  ContractPromiseKind$outboundSchema,
+} from "./contract-promise-kind.js";
+import {
+  ContractServiceDurationUnit,
+  ContractServiceDurationUnit$inboundSchema,
+  ContractServiceDurationUnit$outboundSchema,
+} from "./contract-service-duration-unit.js";
+import {
+  RecognitionMethod,
+  RecognitionMethod$inboundSchema,
+  RecognitionMethod$outboundSchema,
+} from "./recognition-method.js";
 import { SDKValidationError } from "./sdk-validation-error.js";
-
-/**
- * Kind is fixed; only fixed promises count towards the contract value.
- */
-export const Kind = {
-  Fixed: "fixed",
-} as const;
-/**
- * Kind is fixed; only fixed promises count towards the contract value.
- */
-export type Kind = ClosedEnum<typeof Kind>;
-
-/**
- * Recognition is straight_line (over ServiceDuration, or from ServiceStart to ServiceEnd) or point_in_time
- *
- * @remarks
- * (on DeliveryDate).
- */
-export const Recognition = {
-  StraightLine: "straight_line",
-  PointInTime: "point_in_time",
-} as const;
-/**
- * Recognition is straight_line (over ServiceDuration, or from ServiceStart to ServiceEnd) or point_in_time
- *
- * @remarks
- * (on DeliveryDate).
- */
-export type Recognition = OpenEnum<typeof Recognition>;
-
-export const ServiceDurationUnit = {
-  Day: "day",
-  Month: "month",
-  Year: "year",
-} as const;
-export type ServiceDurationUnit = OpenEnum<typeof ServiceDurationUnit>;
 
 export type ContractReviewPromise = {
   /**
    * DeliveryDate is YYYY-MM-DD, point_in_time only.
    */
   deliveryDate?: Date | undefined;
-  /**
-   * Kind is fixed; only fixed promises count towards the contract value.
-   */
-  kind: Kind;
+  kind?: ContractPromiseKind | undefined;
   /**
    * Name is what the promise is called; Ferry AI names it after its product.
    */
@@ -65,13 +39,7 @@ export type ContractReviewPromise = {
    */
   productId?: string | undefined;
   productName?: string | undefined;
-  /**
-   * Recognition is straight_line (over ServiceDuration, or from ServiceStart to ServiceEnd) or point_in_time
-   *
-   * @remarks
-   * (on DeliveryDate).
-   */
-  recognition: Recognition;
+  recognition?: RecognitionMethod | undefined;
   /**
    * ServiceDuration is a straight_line duration in ServiceDurationUnit (day, month or year), counted from the
    *
@@ -79,7 +47,7 @@ export type ContractReviewPromise = {
    * contract's effective date; set it or the period, never both.
    */
   serviceDuration?: number | undefined;
-  serviceDurationUnit?: ServiceDurationUnit | undefined;
+  serviceDurationUnit?: ContractServiceDurationUnit | undefined;
   serviceEnd?: Date | undefined;
   /**
    * ServiceStart and ServiceEnd are a straight_line period, YYYY-MM-DD.
@@ -90,34 +58,10 @@ export type ContractReviewPromise = {
    */
   source?: string | undefined;
   /**
-   * Value is a plain decimal in the contract's currency.
+   * Value is a plain decimal in the contract's currency; empty when it was cleared.
    */
-  value: string;
+  value?: string | undefined;
 };
-
-/** @internal */
-export const Kind$inboundSchema: z.ZodMiniEnum<typeof Kind> = z.enum(Kind);
-/** @internal */
-export const Kind$outboundSchema: z.ZodMiniEnum<typeof Kind> =
-  Kind$inboundSchema;
-
-/** @internal */
-export const Recognition$inboundSchema: z.ZodMiniType<Recognition, unknown> =
-  openEnums.inboundSchema(Recognition);
-/** @internal */
-export const Recognition$outboundSchema: z.ZodMiniType<string, Recognition> =
-  openEnums.outboundSchema(Recognition);
-
-/** @internal */
-export const ServiceDurationUnit$inboundSchema: z.ZodMiniType<
-  ServiceDurationUnit,
-  unknown
-> = openEnums.inboundSchema(ServiceDurationUnit);
-/** @internal */
-export const ServiceDurationUnit$outboundSchema: z.ZodMiniType<
-  string,
-  ServiceDurationUnit
-> = openEnums.outboundSchema(ServiceDurationUnit);
 
 /** @internal */
 export const ContractReviewPromise$inboundSchema: z.ZodMiniType<
@@ -126,17 +70,19 @@ export const ContractReviewPromise$inboundSchema: z.ZodMiniType<
 > = z.pipe(
   z.object({
     delivery_date: types.optional(types.date()),
-    kind: Kind$inboundSchema,
+    kind: types.optional(ContractPromiseKind$inboundSchema),
     name: types.optional(types.string()),
     product_id: types.optional(types.string()),
     product_name: types.optional(types.string()),
-    recognition: Recognition$inboundSchema,
+    recognition: types.optional(RecognitionMethod$inboundSchema),
     service_duration: types.optional(types.number()),
-    service_duration_unit: types.optional(ServiceDurationUnit$inboundSchema),
+    service_duration_unit: types.optional(
+      ContractServiceDurationUnit$inboundSchema,
+    ),
     service_end: types.optional(types.date()),
     service_start: types.optional(types.date()),
     source: types.optional(types.string()),
-    value: types.string(),
+    value: types.optional(types.string()),
   }),
   z.transform((v) => {
     return remap$(v, {
@@ -153,17 +99,17 @@ export const ContractReviewPromise$inboundSchema: z.ZodMiniType<
 /** @internal */
 export type ContractReviewPromise$Outbound = {
   delivery_date?: string | undefined;
-  kind: string;
+  kind?: string | undefined;
   name?: string | undefined;
   product_id?: string | undefined;
   product_name?: string | undefined;
-  recognition: string;
+  recognition?: string | undefined;
   service_duration?: number | undefined;
   service_duration_unit?: string | undefined;
   service_end?: string | undefined;
   service_start?: string | undefined;
   source?: string | undefined;
-  value: string;
+  value?: string | undefined;
 };
 
 /** @internal */
@@ -176,13 +122,13 @@ export const ContractReviewPromise$outboundSchema: z.ZodMiniType<
       z.date(),
       z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
     )),
-    kind: Kind$outboundSchema,
+    kind: z.optional(ContractPromiseKind$outboundSchema),
     name: z.optional(z.string()),
     productId: z.optional(z.string()),
     productName: z.optional(z.string()),
-    recognition: Recognition$outboundSchema,
+    recognition: z.optional(RecognitionMethod$outboundSchema),
     serviceDuration: z.optional(z.int()),
-    serviceDurationUnit: z.optional(ServiceDurationUnit$outboundSchema),
+    serviceDurationUnit: z.optional(ContractServiceDurationUnit$outboundSchema),
     serviceEnd: z.optional(z.pipe(
       z.date(),
       z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
@@ -192,7 +138,7 @@ export const ContractReviewPromise$outboundSchema: z.ZodMiniType<
       z.transform(v => v.toISOString().slice(0, "YYYY-MM-DD".length)),
     )),
     source: z.optional(z.string()),
-    value: z.string(),
+    value: z.optional(z.string()),
   }),
   z.transform((v) => {
     return remap$(v, {

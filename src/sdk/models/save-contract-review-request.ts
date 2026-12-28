@@ -26,27 +26,30 @@ import {
 
 export type SaveContractReviewRequest = {
   /**
-   * AddCharges appends a blank charge of each kind after the existing ones; charges step only.
+   * AddCharges appends a blank charge of each kind after the existing ones; products step only.
    */
   addCharges?: Array<ContractChargeKind> | undefined;
   /**
-   * Confirmed replaces the step's confirmed term paths; omit it to keep them.
+   * Confirmed adds to the confirmed term paths.
    */
   confirmed?: Array<string> | undefined;
   customer?: ContractReviewCustomer | undefined;
   /**
-   * Products replaces the product decisions by charge path, e.g. "charges[0]"; charges step only.
+   * Products replaces the product decisions by charge path, e.g. "charges[0]"; products step only.
    *
    * @remarks
    * Omit it to keep them.
    */
   products?: { [k: string]: ContractReviewProduct } | undefined;
   /**
-   * Promises replaces the performance obligations; promises step only. Omit it to keep them.
+   * Promises are the revenue lines the reviewer changed, each naming its product in source; revenue step only. They
+   *
+   * @remarks
+   * replace the earlier changes; omit it to keep them. An amount or timing left out keeps following its product.
    */
   promises?: Array<ContractReviewPromise> | undefined;
   /**
-   * RemovedCharges replaces the removed charge paths, e.g. "charges[1]"; charges step only. Omit it to keep them.
+   * RemovedCharges replaces the removed charge paths, e.g. "charges[1]"; products step only. Omit it to keep them.
    */
   removedCharges?: Array<string> | undefined;
   /**

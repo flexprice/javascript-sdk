@@ -9,6 +9,7 @@ import {
   GetContractDocumentAcceptEnum,
 } from "../funcs/contracts-get-contract-document.js";
 import { contractsGetContractReview } from "../funcs/contracts-get-contract-review.js";
+import { contractsGetContractValidations } from "../funcs/contracts-get-contract-validations.js";
 import { contractsGetContract } from "../funcs/contracts-get-contract.js";
 import { contractsQueryContract } from "../funcs/contracts-query-contract.js";
 import { contractsSaveContractReviewStep } from "../funcs/contracts-save-contract-review-step.js";
@@ -149,7 +150,7 @@ export class Contracts extends ClientSDK {
    * Save contract review step
    *
    * @remarks
-   * Use to save one review step (overview, customer, charges, promises or terms) of an uploaded contract: edited term values, confirmed terms, on the customer step the customer decision, on the charges step added and removed charges, and on the promises step the performance obligations.
+   * Use to save one review step (overview, products, invoicing or revenue) of an uploaded contract: edited term values, confirmed terms, on overview the customer decision, on products the product decisions and added and removed charges, and on revenue the performance obligations. The older steps customer, charges, promises and terms still work. Refused once the contract is created.
    */
   async saveContractReviewStep(
     id: string,
@@ -162,6 +163,23 @@ export class Contracts extends ClientSDK {
       id,
       step,
       body,
+      options,
+    ));
+  }
+
+  /**
+   * Get contract validations
+   *
+   * @remarks
+   * Use to list what still stops an uploaded contract from being created from its saved review, for every stage at once. Empty when it can be created, and once it is.
+   */
+  async getContractValidations(
+    id: string,
+    options?: RequestOptions,
+  ): Promise<models.ContractValidationsResponse> {
+    return unwrapAsync(contractsGetContractValidations(
+      this,
+      id,
       options,
     ));
   }

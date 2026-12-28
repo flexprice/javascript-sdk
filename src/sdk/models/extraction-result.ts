@@ -47,10 +47,6 @@ import {
   ExtractionTerm,
   ExtractionTerm$inboundSchema,
 } from "./extraction-term.js";
-import {
-  ExtractionToCheck,
-  ExtractionToCheck$inboundSchema,
-} from "./extraction-to-check.js";
 import { SDKValidationError } from "./sdk-validation-error.js";
 
 export type ExtractionResult = {
@@ -67,7 +63,6 @@ export type ExtractionResult = {
   documents?: Array<ExtractionDocument> | undefined;
   doubts?: Array<string> | undefined;
   term?: ExtractionContractTerm | undefined;
-  toCheck?: ExtractionToCheck | undefined;
 };
 
 /** @internal */
@@ -89,7 +84,6 @@ export const ExtractionResult$inboundSchema: z.ZodMiniType<
     documents: types.optional(z.array(ExtractionDocument$inboundSchema)),
     doubts: types.optional(z.array(types.string())),
     term: types.optional(ExtractionContractTerm$inboundSchema),
-    to_check: types.optional(ExtractionToCheck$inboundSchema),
   }),
   z.transform((v) => {
     return remap$(v, {
@@ -97,7 +91,6 @@ export const ExtractionResult$inboundSchema: z.ZodMiniType<
       "contract_type": "contractType",
       "contract_value": "contractValue",
       "customer_match": "customerMatch",
-      "to_check": "toCheck",
     });
   }),
 );

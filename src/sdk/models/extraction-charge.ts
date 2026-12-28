@@ -31,6 +31,10 @@ export type ExtractionCharge = {
   kind?: string | undefined;
   listAmount?: ExtractionTerm | undefined;
   name?: ExtractionTerm | undefined;
+  /**
+   * ProductID is the one existing product the charge's name matched when the contract was read.
+   */
+  productId?: string | undefined;
   promiseName?: ExtractionTerm | undefined;
   removed?: boolean | undefined;
   revenueRecognition?: ExtractionTerm | undefined;
@@ -62,6 +66,7 @@ export const ExtractionCharge$inboundSchema: z.ZodMiniType<
     kind: types.optional(types.string()),
     list_amount: types.optional(ExtractionTerm$inboundSchema),
     name: types.optional(ExtractionTerm$inboundSchema),
+    product_id: types.optional(types.string()),
     promise_name: types.optional(ExtractionTerm$inboundSchema),
     removed: types.optional(types.boolean()),
     revenue_recognition: types.optional(ExtractionTerm$inboundSchema),
@@ -81,6 +86,7 @@ export const ExtractionCharge$inboundSchema: z.ZodMiniType<
       "delivery_date": "deliveryDate",
       "included_quantity": "includedQuantity",
       "list_amount": "listAmount",
+      "product_id": "productId",
       "promise_name": "promiseName",
       "revenue_recognition": "revenueRecognition",
       "service_end": "serviceEnd",

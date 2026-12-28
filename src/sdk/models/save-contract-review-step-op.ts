@@ -15,6 +15,9 @@ import {
  */
 export const Step = {
   Overview: "overview",
+  Products: "products",
+  Invoicing: "invoicing",
+  Revenue: "revenue",
   Customer: "customer",
   Charges: "charges",
   Promises: "promises",

@@ -7,6 +7,10 @@ import { remap as remap$ } from "../../lib/primitives.js";
 import { safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
+import {
+  ContractProductMatchReason,
+  ContractProductMatchReason$inboundSchema,
+} from "./contract-product-match-reason.js";
 import { SDKValidationError } from "./sdk-validation-error.js";
 
 export type ContractProductCandidate = {
@@ -14,10 +18,7 @@ export type ContractProductCandidate = {
   lookupKey?: string | undefined;
   name?: string | undefined;
   productId?: string | undefined;
-  /**
-   * Reason is exact_name, lookup_key or similar_name.
-   */
-  reason?: string | undefined;
+  reason?: ContractProductMatchReason | undefined;
 };
 
 /** @internal */
@@ -30,7 +31,7 @@ export const ContractProductCandidate$inboundSchema: z.ZodMiniType<
     lookup_key: types.optional(types.string()),
     name: types.optional(types.string()),
     product_id: types.optional(types.string()),
-    reason: types.optional(types.string()),
+    reason: types.optional(ContractProductMatchReason$inboundSchema),
   }),
   z.transform((v) => {
     return remap$(v, {

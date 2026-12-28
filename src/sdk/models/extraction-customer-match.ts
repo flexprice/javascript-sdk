@@ -8,6 +8,10 @@ import { safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import {
+  ContractCustomerMatchStatus,
+  ContractCustomerMatchStatus$inboundSchema,
+} from "./contract-customer-match-status.js";
+import {
   ExtractionMatchCandidate,
   ExtractionMatchCandidate$inboundSchema,
 } from "./extraction-match-candidate.js";
@@ -21,7 +25,7 @@ export type ExtractionCustomerMatch = {
   model?: string | undefined;
   name?: string | undefined;
   reason?: string | undefined;
-  status?: string | undefined;
+  status?: ContractCustomerMatchStatus | undefined;
   steps?: number | undefined;
 };
 
@@ -38,7 +42,7 @@ export const ExtractionCustomerMatch$inboundSchema: z.ZodMiniType<
     model: types.optional(types.string()),
     name: types.optional(types.string()),
     reason: types.optional(types.string()),
-    status: types.optional(types.string()),
+    status: types.optional(ContractCustomerMatchStatus$inboundSchema),
     steps: types.optional(types.number()),
   }),
   z.transform((v) => {

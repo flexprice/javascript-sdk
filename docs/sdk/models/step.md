@@ -7,11 +7,11 @@ Review step
 ```typescript
 import { Step } from "@flexprice/sdk/sdk/models";
 
-let value: Step = "charges";
+let value: Step = "revenue";
 ```
 
 ## Values
 
 ```typescript
-"overview" | "customer" | "charges" | "promises" | "terms"
+"overview" | "products" | "invoicing" | "revenue" | "customer" | "charges" | "promises" | "terms"
 ```

@@ -11,15 +11,16 @@ import {
   ContractProductCandidate,
   ContractProductCandidate$inboundSchema,
 } from "./contract-product-candidate.js";
+import {
+  ContractProductMatchStatus,
+  ContractProductMatchStatus$inboundSchema,
+} from "./contract-product-match-status.js";
 import { SDKValidationError } from "./sdk-validation-error.js";
 
 export type ContractProductMatch = {
   candidates?: Array<ContractProductCandidate> | undefined;
   productId?: string | undefined;
-  /**
-   * Status is matched, possible, new or unavailable.
-   */
-  status?: string | undefined;
+  status?: ContractProductMatchStatus | undefined;
 };
 
 /** @internal */
@@ -30,7 +31,7 @@ export const ContractProductMatch$inboundSchema: z.ZodMiniType<
   z.object({
     candidates: types.optional(z.array(ContractProductCandidate$inboundSchema)),
     product_id: types.optional(types.string()),
-    status: types.optional(types.string()),
+    status: types.optional(ContractProductMatchStatus$inboundSchema),
   }),
   z.transform((v) => {
     return remap$(v, {

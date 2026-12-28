@@ -5,35 +5,23 @@
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../../lib/primitives.js";
 import { safeParse } from "../../lib/schemas.js";
-import * as openEnums from "../../types/enums.js";
-import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
+import {
+  ContractReviewChoice,
+  ContractReviewChoice$inboundSchema,
+  ContractReviewChoice$outboundSchema,
+} from "./contract-review-choice.js";
 import { SDKValidationError } from "./sdk-validation-error.js";
 
-export const ContractReviewProductChoice = {
-  Existing: "existing",
-  New: "new",
-} as const;
-export type ContractReviewProductChoice = OpenEnum<
-  typeof ContractReviewProductChoice
->;
-
 export type ContractReviewProduct = {
-  choice: ContractReviewProductChoice;
+  choice: ContractReviewChoice;
+  /**
+   * Name is a new product's name.
+   */
+  name?: string | undefined;
   productId?: string | undefined;
 };
-
-/** @internal */
-export const ContractReviewProductChoice$inboundSchema: z.ZodMiniType<
-  ContractReviewProductChoice,
-  unknown
-> = openEnums.inboundSchema(ContractReviewProductChoice);
-/** @internal */
-export const ContractReviewProductChoice$outboundSchema: z.ZodMiniType<
-  string,
-  ContractReviewProductChoice
-> = openEnums.outboundSchema(ContractReviewProductChoice);
 
 /** @internal */
 export const ContractReviewProduct$inboundSchema: z.ZodMiniType<
@@ -41,7 +29,8 @@ export const ContractReviewProduct$inboundSchema: z.ZodMiniType<
   unknown
 > = z.pipe(
   z.object({
-    choice: ContractReviewProductChoice$inboundSchema,
+    choice: ContractReviewChoice$inboundSchema,
+    name: types.optional(types.string()),
     product_id: types.optional(types.string()),
   }),
   z.transform((v) => {
@@ -53,6 +42,7 @@ export const ContractReviewProduct$inboundSchema: z.ZodMiniType<
 /** @internal */
 export type ContractReviewProduct$Outbound = {
   choice: string;
+  name?: string | undefined;
   product_id?: string | undefined;
 };
 
@@ -62,7 +52,8 @@ export const ContractReviewProduct$outboundSchema: z.ZodMiniType<
   ContractReviewProduct
 > = z.pipe(
   z.object({
-    choice: ContractReviewProductChoice$outboundSchema,
+    choice: ContractReviewChoice$outboundSchema,
+    name: z.optional(z.string()),
     productId: z.optional(z.string()),
   }),
   z.transform((v) => {

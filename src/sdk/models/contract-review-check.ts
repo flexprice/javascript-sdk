@@ -6,12 +6,16 @@ import * as z from "zod/v4-mini";
 import { safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
+import {
+  ContractReviewStep,
+  ContractReviewStep$inboundSchema,
+} from "./contract-review-step.js";
 import { SDKValidationError } from "./sdk-validation-error.js";
 
 export type ContractReviewCheck = {
   message?: string | undefined;
   path?: string | undefined;
-  step?: string | undefined;
+  step?: ContractReviewStep | undefined;
 };
 
 /** @internal */
@@ -21,7 +25,7 @@ export const ContractReviewCheck$inboundSchema: z.ZodMiniType<
 > = z.object({
   message: types.optional(types.string()),
   path: types.optional(types.string()),
-  step: types.optional(types.string()),
+  step: types.optional(ContractReviewStep$inboundSchema),
 });
 
 export function contractReviewCheckFromJSON(

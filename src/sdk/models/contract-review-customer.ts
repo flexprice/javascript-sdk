@@ -5,35 +5,19 @@
 import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../../lib/primitives.js";
 import { safeParse } from "../../lib/schemas.js";
-import * as openEnums from "../../types/enums.js";
-import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
+import {
+  ContractReviewChoice,
+  ContractReviewChoice$inboundSchema,
+  ContractReviewChoice$outboundSchema,
+} from "./contract-review-choice.js";
 import { SDKValidationError } from "./sdk-validation-error.js";
 
-export const ContractReviewCustomerChoice = {
-  Existing: "existing",
-  New: "new",
-} as const;
-export type ContractReviewCustomerChoice = OpenEnum<
-  typeof ContractReviewCustomerChoice
->;
-
 export type ContractReviewCustomer = {
-  choice: ContractReviewCustomerChoice;
+  choice: ContractReviewChoice;
   customerId?: string | undefined;
 };
-
-/** @internal */
-export const ContractReviewCustomerChoice$inboundSchema: z.ZodMiniType<
-  ContractReviewCustomerChoice,
-  unknown
-> = openEnums.inboundSchema(ContractReviewCustomerChoice);
-/** @internal */
-export const ContractReviewCustomerChoice$outboundSchema: z.ZodMiniType<
-  string,
-  ContractReviewCustomerChoice
-> = openEnums.outboundSchema(ContractReviewCustomerChoice);
 
 /** @internal */
 export const ContractReviewCustomer$inboundSchema: z.ZodMiniType<
@@ -41,7 +25,7 @@ export const ContractReviewCustomer$inboundSchema: z.ZodMiniType<
   unknown
 > = z.pipe(
   z.object({
-    choice: ContractReviewCustomerChoice$inboundSchema,
+    choice: ContractReviewChoice$inboundSchema,
     customer_id: types.optional(types.string()),
   }),
   z.transform((v) => {
@@ -62,7 +46,7 @@ export const ContractReviewCustomer$outboundSchema: z.ZodMiniType<
   ContractReviewCustomer
 > = z.pipe(
   z.object({
-    choice: ContractReviewCustomerChoice$outboundSchema,
+    choice: ContractReviewChoice$outboundSchema,
     customerId: z.optional(z.string()),
   }),
   z.transform((v) => {

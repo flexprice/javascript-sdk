@@ -1,11 +1,11 @@
-# ServiceDurationUnit
+# ContractServiceDurationUnit
 
 ## Example Usage
 
 ```typescript
-import { ServiceDurationUnit } from "@flexprice/sdk/sdk/models";
+import { ContractServiceDurationUnit } from "@flexprice/sdk/sdk/models";
 
-let value: ServiceDurationUnit = "day";
+let value: ContractServiceDurationUnit = "month";
 
 // Open enum: unrecognized values are captured as Unrecognized<string>
 ```

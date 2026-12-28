@@ -35,7 +35,7 @@ import { SDKValidationError } from "./sdk-validation-error.js";
 
 export type ContractReviewResponse = {
   /**
-   * Checks are what does not add up across the contract, each counted in to_check under its step.
+   * Checks are what does not add up across the contract.
    */
   checks?: Array<ContractReviewCheck> | undefined;
   confirmed?: Array<string> | undefined;
@@ -55,6 +55,10 @@ export type ContractReviewResponse = {
    */
   promises?: Array<ContractReviewPromise> | undefined;
   result?: ExtractionResult | undefined;
+  /**
+   * Revenue has one line per billed product: Ferry AI's, with the reviewer's changes from the revenue step.
+   */
+  revenue?: Array<ContractReviewPromise> | undefined;
   /**
    * SuggestedPromises are Ferry AI's promises, one per charge, whatever has been saved.
    */
@@ -80,6 +84,7 @@ export const ContractReviewResponse$inboundSchema: z.ZodMiniType<
     ),
     promises: types.optional(z.array(ContractReviewPromise$inboundSchema)),
     result: types.optional(ExtractionResult$inboundSchema),
+    revenue: types.optional(z.array(ContractReviewPromise$inboundSchema)),
     suggested_promises: types.optional(
       z.array(ContractReviewPromise$inboundSchema),
     ),
