@@ -13,7 +13,7 @@ export class RevenueRecognition extends ClientSDK {
    * Recognize revenue
    *
    * @remarks
-   * Use to recognize revenue now instead of waiting for the daily run, for one contract, one customer or the whole environment. Posts billing the hooks missed, then recomputes the non-finalized (preview and draft) recognition entries; finalized entries are never changed. Runs in the background; poll GET /revenue_recognition/recognize/{workflow_id}.
+   * Use to recognize revenue now instead of waiting for the daily run, for one contract, one customer or the whole environment. Posts billing the hooks missed, then recomputes the recognition entries. Runs in the background; poll GET /revenue_recognition/recognize/{workflow_id}.
    */
   async recognizeRevenue(
     request: models.RecognizeRevenueRequest,

@@ -9,7 +9,6 @@ import { OpenEnum } from "../../types/enums.js";
 export const JournalEntryStatus = {
   Preview: "preview",
   Draft: "draft",
-  Finalized: "finalized",
 } as const;
 export type JournalEntryStatus = OpenEnum<typeof JournalEntryStatus>;
 

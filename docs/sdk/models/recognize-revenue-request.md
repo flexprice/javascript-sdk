@@ -12,6 +12,5 @@ let value: RecognizeRevenueRequest = {};
 
 | Field              | Type               | Required           | Description        |
 | ------------------ | ------------------ | ------------------ | ------------------ |
-| `asOf`             | *string*           | :heavy_minus_sign: | N/A                |
 | `contractId`       | *string*           | :heavy_minus_sign: | N/A                |
 | `customerId`       | *string*           | :heavy_minus_sign: | N/A                |

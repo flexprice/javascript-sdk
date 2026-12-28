@@ -13,5 +13,5 @@ let value: JournalEntryStatus = "preview";
 ## Values
 
 ```typescript
-"preview" | "draft" | "finalized" | Unrecognized<string>
+"preview" | "draft" | Unrecognized<string>
 ```

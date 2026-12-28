@@ -39,10 +39,6 @@ export type RollforwardRequest = {
    */
   periodStart: string;
   pobIds?: Array<string> | undefined;
-  /**
-   * only entries posted at or before it: the books as they were then
-   */
-  postedBy?: string | undefined;
 };
 
 /** @internal */
@@ -57,7 +53,6 @@ export type RollforwardRequest$Outbound = {
   period_end?: string | undefined;
   period_start: string;
   pob_ids?: Array<string> | undefined;
-  posted_by?: string | undefined;
 };
 
 /** @internal */
@@ -76,7 +71,6 @@ export const RollforwardRequest$outboundSchema: z.ZodMiniType<
     periodEnd: z.optional(z.string()),
     periodStart: z.string(),
     pobIds: z.optional(z.array(z.string())),
-    postedBy: z.optional(z.string()),
   }),
   z.transform((v) => {
     return remap$(v, {
@@ -86,7 +80,6 @@ export const RollforwardRequest$outboundSchema: z.ZodMiniType<
       periodEnd: "period_end",
       periodStart: "period_start",
       pobIds: "pob_ids",
-      postedBy: "posted_by",
     });
   }),
 );

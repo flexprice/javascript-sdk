@@ -28,7 +28,7 @@ export type PerformanceObligationResponse = {
   contractId?: string | undefined;
   createdAt?: Date | undefined;
   /**
-   * EarnedToDate is the revenue its posted (draft and finalized) journal entries recognized; previews are left out.
+   * EarnedToDate is the revenue its posted journal entries recognized; previews are left out.
    */
   earnedToDate?: string | undefined;
   id?: string | undefined;

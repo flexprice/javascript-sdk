@@ -6,14 +6,12 @@ import * as z from "zod/v4-mini";
 import { remap as remap$ } from "../../lib/primitives.js";
 
 export type RecognizeRevenueRequest = {
-  asOf?: string | undefined;
   contractId?: string | undefined;
   customerId?: string | undefined;
 };
 
 /** @internal */
 export type RecognizeRevenueRequest$Outbound = {
-  as_of?: string | undefined;
   contract_id?: string | undefined;
   customer_id?: string | undefined;
 };
@@ -24,13 +22,11 @@ export const RecognizeRevenueRequest$outboundSchema: z.ZodMiniType<
   RecognizeRevenueRequest
 > = z.pipe(
   z.object({
-    asOf: z.optional(z.string()),
     contractId: z.optional(z.string()),
     customerId: z.optional(z.string()),
   }),
   z.transform((v) => {
     return remap$(v, {
-      asOf: "as_of",
       contractId: "contract_id",
       customerId: "customer_id",
     });
