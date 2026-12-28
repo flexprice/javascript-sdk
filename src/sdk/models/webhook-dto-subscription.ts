@@ -51,12 +51,6 @@ import {
   WebhookDtoPlan$Outbound,
   WebhookDtoPlan$outboundSchema,
 } from "./webhook-dto-plan.js";
-import {
-  WebhookDtoSubscriptionLineItem,
-  WebhookDtoSubscriptionLineItem$inboundSchema,
-  WebhookDtoSubscriptionLineItem$Outbound,
-  WebhookDtoSubscriptionLineItem$outboundSchema,
-} from "./webhook-dto-subscription-line-item.js";
 
 export type WebhookDtoSubscription = {
   billingCadence?: BillingCadence | undefined;
@@ -74,7 +68,6 @@ export type WebhookDtoSubscription = {
   endDate?: Date | undefined;
   id?: string | undefined;
   invoicingCustomerId?: string | undefined;
-  lineItems?: Array<WebhookDtoSubscriptionLineItem> | undefined;
   lookupKey?: string | undefined;
   metadata?: { [k: string]: string } | undefined;
   parentSubscriptionId?: string | undefined;
@@ -111,9 +104,6 @@ export const WebhookDtoSubscription$inboundSchema: z.ZodMiniType<
     end_date: types.optional(types.date()),
     id: types.optional(types.string()),
     invoicing_customer_id: types.optional(types.string()),
-    line_items: types.optional(
-      z.array(WebhookDtoSubscriptionLineItem$inboundSchema),
-    ),
     lookup_key: types.optional(types.string()),
     metadata: types.optional(z.record(z.string(), types.string())),
     parent_subscription_id: types.optional(types.string()),
@@ -140,7 +130,6 @@ export const WebhookDtoSubscription$inboundSchema: z.ZodMiniType<
       "customer_id": "customerId",
       "end_date": "endDate",
       "invoicing_customer_id": "invoicingCustomerId",
-      "line_items": "lineItems",
       "lookup_key": "lookupKey",
       "parent_subscription_id": "parentSubscriptionId",
       "pause_status": "pauseStatus",
@@ -170,7 +159,6 @@ export type WebhookDtoSubscription$Outbound = {
   end_date?: string | undefined;
   id?: string | undefined;
   invoicing_customer_id?: string | undefined;
-  line_items?: Array<WebhookDtoSubscriptionLineItem$Outbound> | undefined;
   lookup_key?: string | undefined;
   metadata?: { [k: string]: string } | undefined;
   parent_subscription_id?: string | undefined;
@@ -213,9 +201,6 @@ export const WebhookDtoSubscription$outboundSchema: z.ZodMiniType<
     endDate: z.optional(z.pipe(z.date(), z.transform(v => v.toISOString()))),
     id: z.optional(z.string()),
     invoicingCustomerId: z.optional(z.string()),
-    lineItems: z.optional(
-      z.array(WebhookDtoSubscriptionLineItem$outboundSchema),
-    ),
     lookupKey: z.optional(z.string()),
     metadata: z.optional(z.record(z.string(), z.string())),
     parentSubscriptionId: z.optional(z.string()),
@@ -242,7 +227,6 @@ export const WebhookDtoSubscription$outboundSchema: z.ZodMiniType<
       customerId: "customer_id",
       endDate: "end_date",
       invoicingCustomerId: "invoicing_customer_id",
-      lineItems: "line_items",
       lookupKey: "lookup_key",
       parentSubscriptionId: "parent_subscription_id",
       pauseStatus: "pause_status",

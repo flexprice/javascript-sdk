@@ -8,12 +8,6 @@ import { safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "./sdk-validation-error.js";
-import {
-  WebhookDtoPrice,
-  WebhookDtoPrice$inboundSchema,
-  WebhookDtoPrice$Outbound,
-  WebhookDtoPrice$outboundSchema,
-} from "./webhook-dto-price.js";
 
 export type WebhookDtoPlan = {
   description?: string | undefined;
@@ -21,7 +15,6 @@ export type WebhookDtoPlan = {
   lookupKey?: string | undefined;
   metadata?: { [k: string]: string } | undefined;
   name?: string | undefined;
-  prices?: Array<WebhookDtoPrice> | undefined;
 };
 
 /** @internal */
@@ -35,7 +28,6 @@ export const WebhookDtoPlan$inboundSchema: z.ZodMiniType<
     lookup_key: types.optional(types.string()),
     metadata: types.optional(z.record(z.string(), types.string())),
     name: types.optional(types.string()),
-    prices: types.optional(z.array(WebhookDtoPrice$inboundSchema)),
   }),
   z.transform((v) => {
     return remap$(v, {
@@ -50,7 +42,6 @@ export type WebhookDtoPlan$Outbound = {
   lookup_key?: string | undefined;
   metadata?: { [k: string]: string } | undefined;
   name?: string | undefined;
-  prices?: Array<WebhookDtoPrice$Outbound> | undefined;
 };
 
 /** @internal */
@@ -64,7 +55,6 @@ export const WebhookDtoPlan$outboundSchema: z.ZodMiniType<
     lookupKey: z.optional(z.string()),
     metadata: z.optional(z.record(z.string(), z.string())),
     name: z.optional(z.string()),
-    prices: z.optional(z.array(WebhookDtoPrice$outboundSchema)),
   }),
   z.transform((v) => {
     return remap$(v, {
