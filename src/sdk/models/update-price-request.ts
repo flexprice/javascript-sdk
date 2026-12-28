@@ -54,7 +54,7 @@ export type UpdatePriceRequest = {
    */
   priceUnitTiers?: Array<CreatePriceTier> | undefined;
   /**
-   * ProductID sets the price's product while it has none; once set it never changes.
+   * ProductID sets the price's product while it has none; change product moves it to another one.
    */
   productId?: string | undefined;
   tierMode?: BillingTier | undefined;
