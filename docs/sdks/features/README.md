@@ -29,6 +29,7 @@ async function run() {
     meter: {
       aggregation: {},
       eventName: "api_request",
+      filterExpression: "event.hour >= 18",
       name: "API Usage Meter",
       resetUsage: "NEVER",
     },
@@ -61,6 +62,7 @@ async function run() {
     meter: {
       aggregation: {},
       eventName: "api_request",
+      filterExpression: "event.hour >= 18",
       name: "API Usage Meter",
       resetUsage: "NEVER",
     },

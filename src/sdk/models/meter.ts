@@ -33,6 +33,13 @@ export type Meter = {
    */
   eventName?: string | undefined;
   /**
+   * FilterExpression is an optional CEL expression over the whole event that must be true, on top
+   *
+   * @remarks
+   * of the filters, for the event to count. For ex event.hour >= 18, in UTC
+   */
+  filterExpression?: string | undefined;
+  /**
    * Filters define the criteria for the meter to be applied on the events before aggregation
    *
    * @remarks
@@ -62,6 +69,7 @@ export const Meter$inboundSchema: z.ZodMiniType<Meter, unknown> = z.pipe(
     created_by: types.optional(types.string()),
     environment_id: types.optional(types.string()),
     event_name: types.optional(types.string()),
+    filter_expression: types.optional(types.string()),
     filters: types.optional(z.array(MeterFilter$inboundSchema)),
     id: types.optional(types.string()),
     name: types.optional(types.string()),
@@ -77,6 +85,7 @@ export const Meter$inboundSchema: z.ZodMiniType<Meter, unknown> = z.pipe(
       "created_by": "createdBy",
       "environment_id": "environmentId",
       "event_name": "eventName",
+      "filter_expression": "filterExpression",
       "reset_usage": "resetUsage",
       "tenant_id": "tenantId",
       "updated_at": "updatedAt",

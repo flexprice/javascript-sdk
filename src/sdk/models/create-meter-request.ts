@@ -19,6 +19,15 @@ import { ResetUsage, ResetUsage$outboundSchema } from "./reset-usage.js";
 export type CreateMeterRequest = {
   aggregation: MeterAggregation;
   eventName: string;
+  /**
+   * FilterExpression is a CEL expression that must be true for an event to count, on top of the filters.
+   *
+   * @remarks
+   * It reads event.hour and event.minute (both in UTC), event.timestamp, event.source, event.external_customer_id
+   * and event.property("name"), which is null when the event lacks the property.
+   * Property numbers are decimals, so do arithmetic on them with decimals: event.property("seconds") / 60.0 > 5.0.
+   */
+  filterExpression?: string | undefined;
   filters?: Array<MeterFilter> | undefined;
   name: string;
   resetUsage: ResetUsage;
@@ -28,6 +37,7 @@ export type CreateMeterRequest = {
 export type CreateMeterRequest$Outbound = {
   aggregation: MeterAggregation$Outbound;
   event_name: string;
+  filter_expression?: string | undefined;
   filters?: Array<MeterFilter$Outbound> | undefined;
   name: string;
   reset_usage: string;
@@ -41,6 +51,7 @@ export const CreateMeterRequest$outboundSchema: z.ZodMiniType<
   z.object({
     aggregation: MeterAggregation$outboundSchema,
     eventName: z.string(),
+    filterExpression: z.optional(z.string()),
     filters: z.optional(z.array(MeterFilter$outboundSchema)),
     name: z.string(),
     resetUsage: ResetUsage$outboundSchema,
@@ -48,6 +59,7 @@ export const CreateMeterRequest$outboundSchema: z.ZodMiniType<
   z.transform((v) => {
     return remap$(v, {
       eventName: "event_name",
+      filterExpression: "filter_expression",
       resetUsage: "reset_usage",
     });
   }),

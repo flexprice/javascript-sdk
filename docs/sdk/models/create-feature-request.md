@@ -9,6 +9,7 @@ let value: CreateFeatureRequest = {
   meter: {
     aggregation: {},
     eventName: "api_request",
+    filterExpression: "event.hour >= 18",
     name: "API Usage Meter",
     resetUsage: "BILLING_PERIOD",
   },

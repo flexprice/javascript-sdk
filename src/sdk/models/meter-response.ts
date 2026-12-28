@@ -19,6 +19,7 @@ export type MeterResponse = {
   aggregation?: MeterAggregation | undefined;
   createdAt?: Date | undefined;
   eventName?: string | undefined;
+  filterExpression?: string | undefined;
   filters?: Array<MeterFilter> | undefined;
   id?: string | undefined;
   name?: string | undefined;
@@ -37,6 +38,7 @@ export const MeterResponse$inboundSchema: z.ZodMiniType<
     aggregation: types.optional(MeterAggregation$inboundSchema),
     created_at: types.optional(types.date()),
     event_name: types.optional(types.string()),
+    filter_expression: types.optional(types.string()),
     filters: types.optional(z.array(MeterFilter$inboundSchema)),
     id: types.optional(types.string()),
     name: types.optional(types.string()),
@@ -49,6 +51,7 @@ export const MeterResponse$inboundSchema: z.ZodMiniType<
     return remap$(v, {
       "created_at": "createdAt",
       "event_name": "eventName",
+      "filter_expression": "filterExpression",
       "reset_usage": "resetUsage",
       "tenant_id": "tenantId",
       "updated_at": "updatedAt",

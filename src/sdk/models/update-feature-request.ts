@@ -23,6 +23,13 @@ import {
 export type UpdateFeatureRequest = {
   alertSettings?: AlertSettings | undefined;
   description?: string | undefined;
+  /**
+   * FilterExpression replaces the filter expression of the feature's meter for events processed from now on.
+   *
+   * @remarks
+   * Omit it to leave the expression unchanged, or send an empty string to remove it.
+   */
+  filterExpression?: string | undefined;
   filters?: Array<MeterFilter> | undefined;
   /**
    * GroupID is the id of the group to assign the feature to. Pass empty string to clear.
@@ -39,6 +46,7 @@ export type UpdateFeatureRequest = {
 export type UpdateFeatureRequest$Outbound = {
   alert_settings?: AlertSettings$Outbound | undefined;
   description?: string | undefined;
+  filter_expression?: string | undefined;
   filters?: Array<MeterFilter$Outbound> | undefined;
   group_id?: string | undefined;
   metadata?: { [k: string]: string } | undefined;
@@ -56,6 +64,7 @@ export const UpdateFeatureRequest$outboundSchema: z.ZodMiniType<
   z.object({
     alertSettings: z.optional(AlertSettings$outboundSchema),
     description: z.optional(z.string()),
+    filterExpression: z.optional(z.string()),
     filters: z.optional(z.array(MeterFilter$outboundSchema)),
     groupId: z.optional(z.string()),
     metadata: z.optional(z.record(z.string(), z.string())),
@@ -67,6 +76,7 @@ export const UpdateFeatureRequest$outboundSchema: z.ZodMiniType<
   z.transform((v) => {
     return remap$(v, {
       alertSettings: "alert_settings",
+      filterExpression: "filter_expression",
       groupId: "group_id",
       reportingUnit: "reporting_unit",
       unitPlural: "unit_plural",
