@@ -97,13 +97,6 @@ export type InvoiceLineItemResponse = {
   productId?: string | undefined;
   quantity?: string | undefined;
   quantityDisplay?: string | undefined;
-  /**
-   * round_off is what amount differs by from the unit price times the quantity, rounded, on a fixed charge.
-   *
-   * @remarks
-   * It makes up for the cents rounding adds or loses across the charge's invoices. Omitted when there is none.
-   */
-  roundOff?: string | undefined;
   status?: Status | undefined;
   subscriptionId?: string | undefined;
   /**
@@ -165,7 +158,6 @@ export const InvoiceLineItemResponse$inboundSchema: z.ZodMiniType<
     product_id: types.optional(types.string()),
     quantity: types.optional(types.string()),
     quantity_display: types.optional(types.string()),
-    round_off: types.optional(types.string()),
     status: types.optional(Status$inboundSchema),
     subscription_id: types.optional(types.string()),
     subscription_line_item_id: types.optional(types.string()),
@@ -208,7 +200,6 @@ export const InvoiceLineItemResponse$inboundSchema: z.ZodMiniType<
       "price_unit_id": "priceUnitId",
       "product_id": "productId",
       "quantity_display": "quantityDisplay",
-      "round_off": "roundOff",
       "subscription_id": "subscriptionId",
       "subscription_line_item_id": "subscriptionLineItemId",
       "tenant_id": "tenantId",
