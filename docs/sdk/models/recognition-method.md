@@ -13,5 +13,5 @@ let value: RecognitionMethod = "point_in_time";
 ## Values
 
 ```typescript
-"point_in_time" | "straight_line" | "as_consumed" | Unrecognized<string>
+"point_in_time" | "straight_line" | "as_consumed" | "as_invoiced" | Unrecognized<string>
 ```

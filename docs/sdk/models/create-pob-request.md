@@ -7,7 +7,7 @@ import { CreatePOBRequest } from "@flexprice/sdk/sdk/models";
 
 let value: CreatePOBRequest = {
   name: "<value>",
-  recognitionMethod: "as_consumed",
+  recognitionMethod: "as_invoiced",
   serviceStart: new Date("2025-02-03T09:11:46.573Z"),
 };
 ```

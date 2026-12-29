@@ -10,6 +10,7 @@ export const RecognitionMethod = {
   PointInTime: "point_in_time",
   StraightLine: "straight_line",
   AsConsumed: "as_consumed",
+  AsInvoiced: "as_invoiced",
 } as const;
 export type RecognitionMethod = OpenEnum<typeof RecognitionMethod>;
 
