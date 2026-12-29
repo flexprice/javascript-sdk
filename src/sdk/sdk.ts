@@ -20,6 +20,7 @@ import { CouponAssociations } from "./coupon-associations.js";
 import { Coupons } from "./coupons.js";
 import { CreditGrants } from "./credit-grants.js";
 import { CreditNotes } from "./credit-notes.js";
+import { CustomerPortal } from "./customer-portal.js";
 import { Customers } from "./customers.js";
 import { Entitlements } from "./entitlements.js";
 import { Environments } from "./environments.js";
@@ -142,6 +143,11 @@ export class Flexprice extends ClientSDK {
   private _creditNotes?: CreditNotes;
   get creditNotes(): CreditNotes {
     return (this._creditNotes ??= new CreditNotes(this._options));
+  }
+
+  private _customerPortal?: CustomerPortal;
+  get customerPortal(): CustomerPortal {
+    return (this._customerPortal ??= new CustomerPortal(this._options));
   }
 
   private _customers?: Customers;
