@@ -27,7 +27,7 @@ import { Result } from "../types/fp.js";
  * Get self-billing summary
  *
  * @remarks
- * Returns billing status, recent invoices, usage and a plan with charges. Charges use expanded subscription line-item prices, including overrides; without a current subscription they use the configured self-serve plan. Pricing terms are not an invoice total.
+ * Returns billing status, recent finalized invoices, usage and a plan with charges. Charges use expanded subscription line-item prices, including overrides; without a current subscription they use the configured self-serve plan. Pricing terms are not an invoice total.
  */
 export function selfBillingGetSelfBillingSummary(
   client: FlexpriceCore,
