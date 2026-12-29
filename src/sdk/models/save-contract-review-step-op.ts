@@ -18,10 +18,6 @@ export const Step = {
   Products: "products",
   Invoicing: "invoicing",
   Revenue: "revenue",
-  Customer: "customer",
-  Charges: "charges",
-  Promises: "promises",
-  Terms: "terms",
 } as const;
 /**
  * Review step

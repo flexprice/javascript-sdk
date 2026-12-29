@@ -151,7 +151,7 @@ export class Contracts extends ClientSDK {
    * Save contract review step
    *
    * @remarks
-   * Use to save one review step (overview, products, invoicing or revenue) of an uploaded contract: edited term values, confirmed terms, on overview the customer decision, on products the product decisions and added and removed charges, and on revenue the performance obligations. The older steps customer, charges, promises and terms still work. Refused once the contract is created.
+   * Use to save one review step (overview, products, invoicing or revenue) of an uploaded contract: edited term values, confirmed terms, on overview the customer decision, on products the product decisions and added and removed charges, and on revenue the performance obligations. Refused once the contract is created.
    */
   async saveContractReviewStep(
     id: string,

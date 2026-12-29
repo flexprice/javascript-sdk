@@ -20,7 +20,6 @@ export type ExtractionCustomer = {
   addressLine2?: ExtractionTerm | undefined;
   addressPostalCode?: ExtractionTerm | undefined;
   addressState?: ExtractionTerm | undefined;
-  billingAddress?: ExtractionTerm | undefined;
   billingEmail?: ExtractionTerm | undefined;
   legalName?: ExtractionTerm | undefined;
   primaryContact?: ExtractionTerm | undefined;
@@ -38,7 +37,6 @@ export const ExtractionCustomer$inboundSchema: z.ZodMiniType<
     address_line2: types.optional(ExtractionTerm$inboundSchema),
     address_postal_code: types.optional(ExtractionTerm$inboundSchema),
     address_state: types.optional(ExtractionTerm$inboundSchema),
-    billing_address: types.optional(ExtractionTerm$inboundSchema),
     billing_email: types.optional(ExtractionTerm$inboundSchema),
     legal_name: types.optional(ExtractionTerm$inboundSchema),
     primary_contact: types.optional(ExtractionTerm$inboundSchema),
@@ -51,7 +49,6 @@ export const ExtractionCustomer$inboundSchema: z.ZodMiniType<
       "address_line2": "addressLine2",
       "address_postal_code": "addressPostalCode",
       "address_state": "addressState",
-      "billing_address": "billingAddress",
       "billing_email": "billingEmail",
       "legal_name": "legalName",
       "primary_contact": "primaryContact",

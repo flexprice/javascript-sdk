@@ -526,7 +526,7 @@ run();
 
 ## saveContractReviewStep
 
-Use to save one review step (overview, products, invoicing or revenue) of an uploaded contract: edited term values, confirmed terms, on overview the customer decision, on products the product decisions and added and removed charges, and on revenue the performance obligations. The older steps customer, charges, promises and terms still work. Refused once the contract is created.
+Use to save one review step (overview, products, invoicing or revenue) of an uploaded contract: edited term values, confirmed terms, on overview the customer decision, on products the product decisions and added and removed charges, and on revenue the performance obligations. Refused once the contract is created.
 
 ### Example Usage
 
@@ -539,7 +539,7 @@ const flexprice = new Flexprice({
 });
 
 async function run() {
-  const result = await flexprice.contracts.saveContractReviewStep("<id>", "promises", {});
+  const result = await flexprice.contracts.saveContractReviewStep("<id>", "revenue", {});
 
   console.log(result);
 }
@@ -562,7 +562,7 @@ const flexprice = new FlexpriceCore({
 });
 
 async function run() {
-  const res = await contractsSaveContractReviewStep(flexprice, "<id>", "promises", {});
+  const res = await contractsSaveContractReviewStep(flexprice, "<id>", "revenue", {});
   if (res.ok) {
     const { value: result } = res;
     console.log(result);

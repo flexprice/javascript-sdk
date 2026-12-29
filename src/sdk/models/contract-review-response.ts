@@ -12,10 +12,6 @@ import {
   ContractProductMatch$inboundSchema,
 } from "./contract-product-match.js";
 import {
-  ContractReviewCheck,
-  ContractReviewCheck$inboundSchema,
-} from "./contract-review-check.js";
-import {
   ContractReviewCustomer,
   ContractReviewCustomer$inboundSchema,
 } from "./contract-review-customer.js";
@@ -34,10 +30,6 @@ import {
 import { SDKValidationError } from "./sdk-validation-error.js";
 
 export type ContractReviewResponse = {
-  /**
-   * Checks are what does not add up across the contract.
-   */
-  checks?: Array<ContractReviewCheck> | undefined;
   confirmed?: Array<string> | undefined;
   contractId?: string | undefined;
   customer?: ContractReviewCustomer | undefined;
@@ -50,10 +42,6 @@ export type ContractReviewResponse = {
    * Products holds the choices by charge path: saved, else the clear match, else new; an uncertain match has none.
    */
   products?: { [k: string]: ContractReviewProduct } | undefined;
-  /**
-   * Promises are the performance obligations: the saved ones, or one per charge until saved.
-   */
-  promises?: Array<ContractReviewPromise> | undefined;
   result?: ExtractionResult | undefined;
   /**
    * Revenue has one line per billed product: Ferry AI's, with the reviewer's changes from the revenue step.
@@ -71,7 +59,6 @@ export const ContractReviewResponse$inboundSchema: z.ZodMiniType<
   unknown
 > = z.pipe(
   z.object({
-    checks: types.optional(z.array(ContractReviewCheck$inboundSchema)),
     confirmed: types.optional(z.array(types.string())),
     contract_id: types.optional(types.string()),
     customer: types.optional(ContractReviewCustomer$inboundSchema),
@@ -82,7 +69,6 @@ export const ContractReviewResponse$inboundSchema: z.ZodMiniType<
     products: types.optional(
       z.record(z.string(), ContractReviewProduct$inboundSchema),
     ),
-    promises: types.optional(z.array(ContractReviewPromise$inboundSchema)),
     result: types.optional(ExtractionResult$inboundSchema),
     revenue: types.optional(z.array(ContractReviewPromise$inboundSchema)),
     suggested_promises: types.optional(

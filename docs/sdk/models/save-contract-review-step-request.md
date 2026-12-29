@@ -7,7 +7,7 @@ import { SaveContractReviewStepRequest } from "@flexprice/sdk/sdk/models";
 
 let value: SaveContractReviewStepRequest = {
   id: "<id>",
-  step: "terms",
+  step: "revenue",
   body: {},
 };
 ```

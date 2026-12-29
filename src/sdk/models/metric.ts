@@ -11,6 +11,7 @@ export const Metric = {
   EventCount: "event_count",
   EventsVolume: "events_volume",
   InvoiceTotal: "invoice_total",
+  ProductBilling: "product_billing",
   TotalReceivables: "total_receivables",
   ReceivablesAging: "receivables_aging",
   DaysToPay: "days_to_pay",
