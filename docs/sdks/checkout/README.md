@@ -26,7 +26,7 @@ const flexprice = new Flexprice({
 
 async function run() {
   const result = await flexprice.checkout.createCheckoutSession({
-    action: "pay_invoice",
+    action: "change_plan",
     customerExternalId: "<id>",
     paymentProvider: "razorpay",
   });
@@ -53,7 +53,7 @@ const flexprice = new FlexpriceCore({
 
 async function run() {
   const res = await checkoutCreateCheckoutSession(flexprice, {
-    action: "pay_invoice",
+    action: "change_plan",
     customerExternalId: "<id>",
     paymentProvider: "razorpay",
   });

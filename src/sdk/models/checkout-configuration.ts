@@ -10,6 +10,11 @@ import {
   AddAddonParams$outboundSchema,
 } from "./add-addon-params.js";
 import {
+  ChangePlanParams,
+  ChangePlanParams$Outbound,
+  ChangePlanParams$outboundSchema,
+} from "./change-plan-params.js";
+import {
   CreateSubscriptionParams,
   CreateSubscriptionParams$Outbound,
   CreateSubscriptionParams$outboundSchema,
@@ -33,6 +38,7 @@ import {
 export type CheckoutConfiguration = {
   addAddonBatchParams?: Array<AddAddonParams> | undefined;
   addAddonParams?: AddAddonParams | undefined;
+  changePlanParams?: ChangePlanParams | undefined;
   createSubscriptionParams?: CreateSubscriptionParams | undefined;
   modifySubscriptionParams?: ModifySubscriptionParams | undefined;
   payInvoiceParams?: PayInvoiceParams | undefined;
@@ -43,6 +49,7 @@ export type CheckoutConfiguration = {
 export type CheckoutConfiguration$Outbound = {
   add_addon_batch_params?: Array<AddAddonParams$Outbound> | undefined;
   add_addon_params?: AddAddonParams$Outbound | undefined;
+  change_plan_params?: ChangePlanParams$Outbound | undefined;
   create_subscription_params?: CreateSubscriptionParams$Outbound | undefined;
   modify_subscription_params?: ModifySubscriptionParams$Outbound | undefined;
   pay_invoice_params?: PayInvoiceParams$Outbound | undefined;
@@ -57,6 +64,7 @@ export const CheckoutConfiguration$outboundSchema: z.ZodMiniType<
   z.object({
     addAddonBatchParams: z.optional(z.array(AddAddonParams$outboundSchema)),
     addAddonParams: z.optional(AddAddonParams$outboundSchema),
+    changePlanParams: z.optional(ChangePlanParams$outboundSchema),
     createSubscriptionParams: z.optional(
       CreateSubscriptionParams$outboundSchema,
     ),
@@ -70,6 +78,7 @@ export const CheckoutConfiguration$outboundSchema: z.ZodMiniType<
     return remap$(v, {
       addAddonBatchParams: "add_addon_batch_params",
       addAddonParams: "add_addon_params",
+      changePlanParams: "change_plan_params",
       createSubscriptionParams: "create_subscription_params",
       modifySubscriptionParams: "modify_subscription_params",
       payInvoiceParams: "pay_invoice_params",

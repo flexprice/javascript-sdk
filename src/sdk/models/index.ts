@@ -137,6 +137,7 @@ export * from "./card-details.js";
 export * from "./change-customer-billing-entity-op.js";
 export * from "./change-customer-billing-entity-request.js";
 export * from "./change-customer-billing-entity-response.js";
+export * from "./change-plan-params.js";
 export * from "./change-product-op.js";
 export * from "./changed-addon-association-action.js";
 export * from "./changed-addon-association.js";

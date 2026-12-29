@@ -177,7 +177,7 @@ async function $do(
     | SDKValidationError
   >(
     M.json(200, models.SubscriptionChangeV2Response$inboundSchema),
-    M.jsonErr([400, 404], models.ErrorsErrorResponse$inboundSchema),
+    M.jsonErr([400, 404, 409], models.ErrorsErrorResponse$inboundSchema),
     M.jsonErr(500, models.ErrorsErrorResponse$inboundSchema),
     M.fail("4XX"),
     M.fail("5XX"),

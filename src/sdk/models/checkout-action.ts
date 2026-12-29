@@ -12,6 +12,7 @@ export const CheckoutAction = {
   WalletTopup: "wallet_topup",
   AddAddon: "add_addon",
   PayInvoice: "pay_invoice",
+  ChangePlan: "change_plan",
 } as const;
 export type CheckoutAction = OpenEnum<typeof CheckoutAction>;
 
