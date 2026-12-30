@@ -29,13 +29,13 @@ import { Result } from "../types/fp.js";
 /**
  * Start a Nylas mailbox connection
  */
-export function connectionsStartEmailSenderOAuth(
+export function connectionsStartMailboxOAuth(
   client: FlexpriceCore,
-  request: models.StartEmailSenderOAuthRequest,
+  request: models.StartMailboxOAuthRequest,
   options?: RequestOptions,
 ): APIPromise<
   Result<
-    models.StartEmailSenderOAuthResponse,
+    models.StartMailboxOAuthResponse,
     | models.ErrorsErrorResponse
     | FlexPriceError
     | ResponseValidationError
@@ -56,12 +56,12 @@ export function connectionsStartEmailSenderOAuth(
 
 async function $do(
   client: FlexpriceCore,
-  request: models.StartEmailSenderOAuthRequest,
+  request: models.StartMailboxOAuthRequest,
   options?: RequestOptions,
 ): Promise<
   [
     Result<
-      models.StartEmailSenderOAuthResponse,
+      models.StartMailboxOAuthResponse,
       | models.ErrorsErrorResponse
       | FlexPriceError
       | ResponseValidationError
@@ -77,8 +77,7 @@ async function $do(
 > {
   const parsed = safeParse(
     request,
-    (value) =>
-      z.parse(models.StartEmailSenderOAuthRequest$outboundSchema, value),
+    (value) => z.parse(models.StartMailboxOAuthRequest$outboundSchema, value),
     "Input validation failed",
   );
   if (!parsed.ok) {
@@ -87,7 +86,7 @@ async function $do(
   const payload = parsed.value;
   const body = encodeJSON("body", payload, { explode: true });
 
-  const path = pathToFunc("/connections/email-sender/oauth/start")();
+  const path = pathToFunc("/connections/mailbox/oauth/start")();
 
   const headers = new Headers(compactMap({
     "Content-Type": "application/json",
@@ -101,7 +100,7 @@ async function $do(
   const context = {
     options: client._options,
     baseURL: options?.serverURL ?? client._baseURL ?? "",
-    operationID: "startEmailSenderOAuth",
+    operationID: "startMailboxOAuth",
     oAuth2Scopes: null,
 
     resolvedSecurity: requestSecurity,
@@ -145,7 +144,7 @@ async function $do(
   };
 
   const [result] = await M.match<
-    models.StartEmailSenderOAuthResponse,
+    models.StartMailboxOAuthResponse,
     | models.ErrorsErrorResponse
     | FlexPriceError
     | ResponseValidationError
@@ -156,7 +155,7 @@ async function $do(
     | UnexpectedClientError
     | SDKValidationError
   >(
-    M.json(200, models.StartEmailSenderOAuthResponse$inboundSchema),
+    M.json(200, models.StartMailboxOAuthResponse$inboundSchema),
     M.jsonErr(400, models.ErrorsErrorResponse$inboundSchema),
     M.jsonErr(500, models.ErrorsErrorResponse$inboundSchema),
     M.fail("4XX"),

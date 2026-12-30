@@ -12,24 +12,24 @@ import {
 } from "./mailbox-connect-result.js";
 import { SDKValidationError } from "./sdk-validation-error.js";
 
-export type CompleteEmailSenderOAuthResponse = {
+export type CompleteMailboxOAuthResponse = {
   result?: MailboxConnectResult | undefined;
 };
 
 /** @internal */
-export const CompleteEmailSenderOAuthResponse$inboundSchema: z.ZodMiniType<
-  CompleteEmailSenderOAuthResponse,
+export const CompleteMailboxOAuthResponse$inboundSchema: z.ZodMiniType<
+  CompleteMailboxOAuthResponse,
   unknown
 > = z.object({
   result: types.optional(MailboxConnectResult$inboundSchema),
 });
 
-export function completeEmailSenderOAuthResponseFromJSON(
+export function completeMailboxOAuthResponseFromJSON(
   jsonString: string,
-): SafeParseResult<CompleteEmailSenderOAuthResponse, SDKValidationError> {
+): SafeParseResult<CompleteMailboxOAuthResponse, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => CompleteEmailSenderOAuthResponse$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'CompleteEmailSenderOAuthResponse' from JSON`,
+    (x) => CompleteMailboxOAuthResponse$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CompleteMailboxOAuthResponse' from JSON`,
   );
 }

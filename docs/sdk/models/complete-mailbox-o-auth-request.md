@@ -1,13 +1,13 @@
-# CompleteEmailSenderOAuthRequest
+# CompleteMailboxOAuthRequest
 
 ## Example Usage
 
 ```typescript
-import { CompleteEmailSenderOAuthRequest } from "@flexprice/sdk/sdk/models";
+import { CompleteMailboxOAuthRequest } from "@flexprice/sdk/sdk/models";
 
-let value: CompleteEmailSenderOAuthRequest = {
+let value: CompleteMailboxOAuthRequest = {
   code: "<value>",
-  state: "Alabama",
+  state: "Massachusetts",
 };
 ```
 

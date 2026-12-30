@@ -29,13 +29,13 @@ import { Result } from "../types/fp.js";
 /**
  * Complete a Nylas mailbox connection
  */
-export function connectionsCompleteEmailSenderOAuth(
+export function connectionsCompleteMailboxOAuth(
   client: FlexpriceCore,
-  request: models.CompleteEmailSenderOAuthRequest,
+  request: models.CompleteMailboxOAuthRequest,
   options?: RequestOptions,
 ): APIPromise<
   Result<
-    models.CompleteEmailSenderOAuthResponse,
+    models.CompleteMailboxOAuthResponse,
     | models.ErrorsErrorResponse
     | FlexPriceError
     | ResponseValidationError
@@ -56,12 +56,12 @@ export function connectionsCompleteEmailSenderOAuth(
 
 async function $do(
   client: FlexpriceCore,
-  request: models.CompleteEmailSenderOAuthRequest,
+  request: models.CompleteMailboxOAuthRequest,
   options?: RequestOptions,
 ): Promise<
   [
     Result<
-      models.CompleteEmailSenderOAuthResponse,
+      models.CompleteMailboxOAuthResponse,
       | models.ErrorsErrorResponse
       | FlexPriceError
       | ResponseValidationError
@@ -78,7 +78,7 @@ async function $do(
   const parsed = safeParse(
     request,
     (value) =>
-      z.parse(models.CompleteEmailSenderOAuthRequest$outboundSchema, value),
+      z.parse(models.CompleteMailboxOAuthRequest$outboundSchema, value),
     "Input validation failed",
   );
   if (!parsed.ok) {
@@ -87,7 +87,7 @@ async function $do(
   const payload = parsed.value;
   const body = encodeJSON("body", payload, { explode: true });
 
-  const path = pathToFunc("/connections/email-sender/oauth/complete")();
+  const path = pathToFunc("/connections/mailbox/oauth/complete")();
 
   const headers = new Headers(compactMap({
     "Content-Type": "application/json",
@@ -101,7 +101,7 @@ async function $do(
   const context = {
     options: client._options,
     baseURL: options?.serverURL ?? client._baseURL ?? "",
-    operationID: "completeEmailSenderOAuth",
+    operationID: "completeMailboxOAuth",
     oAuth2Scopes: null,
 
     resolvedSecurity: requestSecurity,
@@ -145,7 +145,7 @@ async function $do(
   };
 
   const [result] = await M.match<
-    models.CompleteEmailSenderOAuthResponse,
+    models.CompleteMailboxOAuthResponse,
     | models.ErrorsErrorResponse
     | FlexPriceError
     | ResponseValidationError
@@ -156,7 +156,7 @@ async function $do(
     | UnexpectedClientError
     | SDKValidationError
   >(
-    M.json(200, models.CompleteEmailSenderOAuthResponse$inboundSchema),
+    M.json(200, models.CompleteMailboxOAuthResponse$inboundSchema),
     M.jsonErr([400, 403], models.ErrorsErrorResponse$inboundSchema),
     M.fail("4XX"),
     M.fail("5XX"),

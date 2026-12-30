@@ -1,12 +1,12 @@
-# StartEmailSenderOAuthRequest
+# StartMailboxOAuthRequest
 
 ## Example Usage
 
 ```typescript
-import { StartEmailSenderOAuthRequest } from "@flexprice/sdk/sdk/models";
+import { StartMailboxOAuthRequest } from "@flexprice/sdk/sdk/models";
 
-let value: StartEmailSenderOAuthRequest = {
-  provider: "microsoft",
+let value: StartMailboxOAuthRequest = {
+  provider: "google",
 };
 ```
 

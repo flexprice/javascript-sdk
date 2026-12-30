@@ -1,11 +1,11 @@
-# CompleteEmailSenderOAuthResponse
+# CompleteMailboxOAuthResponse
 
 ## Example Usage
 
 ```typescript
-import { CompleteEmailSenderOAuthResponse } from "@flexprice/sdk/sdk/models";
+import { CompleteMailboxOAuthResponse } from "@flexprice/sdk/sdk/models";
 
-let value: CompleteEmailSenderOAuthResponse = {};
+let value: CompleteMailboxOAuthResponse = {};
 ```
 
 ## Fields

@@ -9,13 +9,13 @@ import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import { SDKValidationError } from "./sdk-validation-error.js";
 
-export type StartEmailSenderOAuthResponse = {
+export type StartMailboxOAuthResponse = {
   authorizationUrl?: string | undefined;
 };
 
 /** @internal */
-export const StartEmailSenderOAuthResponse$inboundSchema: z.ZodMiniType<
-  StartEmailSenderOAuthResponse,
+export const StartMailboxOAuthResponse$inboundSchema: z.ZodMiniType<
+  StartMailboxOAuthResponse,
   unknown
 > = z.pipe(
   z.object({
@@ -28,12 +28,12 @@ export const StartEmailSenderOAuthResponse$inboundSchema: z.ZodMiniType<
   }),
 );
 
-export function startEmailSenderOAuthResponseFromJSON(
+export function startMailboxOAuthResponseFromJSON(
   jsonString: string,
-): SafeParseResult<StartEmailSenderOAuthResponse, SDKValidationError> {
+): SafeParseResult<StartMailboxOAuthResponse, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => StartEmailSenderOAuthResponse$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'StartEmailSenderOAuthResponse' from JSON`,
+    (x) => StartMailboxOAuthResponse$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'StartMailboxOAuthResponse' from JSON`,
   );
 }
