@@ -30,7 +30,7 @@ import { Result } from "../types/fp.js";
  * Get ARR waterfall
  *
  * @remarks
- * Use when showing ARR or MRR movement across periods (month, week, or day): opening, new, expansion, contraction, churn, closing, unit counts, and NDR, with optional paged per-customer or per-customer-product items.
+ * Use when showing ARR or MRR movement across periods (month, week, or day): opening, new, expansion, contraction, churn, closing, unit counts, and NDR, with optional paged rows (each customer or product with its ARR in every period).
  */
 export function revenueReportsGetArrWaterfall(
   client: FlexpriceCore,

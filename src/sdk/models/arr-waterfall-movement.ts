@@ -3,8 +3,7 @@
  */
 
 import * as z from "zod/v4-mini";
-import * as openEnums from "../../types/enums.js";
-import { OpenEnum } from "../../types/enums.js";
+import { ClosedEnum } from "../../types/enums.js";
 
 export const ARRWaterfallMovement = {
   New: "new",
@@ -12,15 +11,9 @@ export const ARRWaterfallMovement = {
   Contraction: "contraction",
   Churn: "churn",
 } as const;
-export type ARRWaterfallMovement = OpenEnum<typeof ARRWaterfallMovement>;
+export type ARRWaterfallMovement = ClosedEnum<typeof ARRWaterfallMovement>;
 
 /** @internal */
-export const ARRWaterfallMovement$inboundSchema: z.ZodMiniType<
-  ARRWaterfallMovement,
-  unknown
-> = openEnums.inboundSchema(ARRWaterfallMovement);
-/** @internal */
-export const ARRWaterfallMovement$outboundSchema: z.ZodMiniType<
-  string,
-  ARRWaterfallMovement
-> = openEnums.outboundSchema(ARRWaterfallMovement);
+export const ARRWaterfallMovement$outboundSchema: z.ZodMiniEnum<
+  typeof ARRWaterfallMovement
+> = z.enum(ARRWaterfallMovement);

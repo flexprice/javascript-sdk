@@ -8,36 +8,31 @@ import { safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import {
-  ARRWaterfallMovement,
-  ARRWaterfallMovement$inboundSchema,
-} from "./arr-waterfall-movement.js";
+  ArrWaterfallRowPeriod,
+  ArrWaterfallRowPeriod$inboundSchema,
+} from "./arr-waterfall-row-period.js";
 import { SDKValidationError } from "./sdk-validation-error.js";
 
-export type ArrWaterfallItem = {
-  change?: string | undefined;
-  closing?: string | undefined;
+export type ArrWaterfallRow = {
   customerId?: string | undefined;
   customerName?: string | undefined;
-  movement?: ARRWaterfallMovement | undefined;
-  opening?: string | undefined;
-  periodStart?: Date | undefined;
+  periods?: Array<ArrWaterfallRowPeriod> | undefined;
+  /**
+   * empty for ARR without a product
+   */
   productId?: string | undefined;
   productName?: string | undefined;
 };
 
 /** @internal */
-export const ArrWaterfallItem$inboundSchema: z.ZodMiniType<
-  ArrWaterfallItem,
+export const ArrWaterfallRow$inboundSchema: z.ZodMiniType<
+  ArrWaterfallRow,
   unknown
 > = z.pipe(
   z.object({
-    change: types.optional(types.string()),
-    closing: types.optional(types.string()),
     customer_id: types.optional(types.string()),
     customer_name: types.optional(types.string()),
-    movement: types.optional(ARRWaterfallMovement$inboundSchema),
-    opening: types.optional(types.string()),
-    period_start: types.optional(types.date()),
+    periods: types.optional(z.array(ArrWaterfallRowPeriod$inboundSchema)),
     product_id: types.optional(types.string()),
     product_name: types.optional(types.string()),
   }),
@@ -45,19 +40,18 @@ export const ArrWaterfallItem$inboundSchema: z.ZodMiniType<
     return remap$(v, {
       "customer_id": "customerId",
       "customer_name": "customerName",
-      "period_start": "periodStart",
       "product_id": "productId",
       "product_name": "productName",
     });
   }),
 );
 
-export function arrWaterfallItemFromJSON(
+export function arrWaterfallRowFromJSON(
   jsonString: string,
-): SafeParseResult<ArrWaterfallItem, SDKValidationError> {
+): SafeParseResult<ArrWaterfallRow, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => ArrWaterfallItem$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'ArrWaterfallItem' from JSON`,
+    (x) => ArrWaterfallRow$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ArrWaterfallRow' from JSON`,
   );
 }

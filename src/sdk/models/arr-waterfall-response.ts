@@ -8,13 +8,13 @@ import { safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import {
-  ArrWaterfallItem,
-  ArrWaterfallItem$inboundSchema,
-} from "./arr-waterfall-item.js";
-import {
   ArrWaterfallPeriodTotal,
   ArrWaterfallPeriodTotal$inboundSchema,
 } from "./arr-waterfall-period-total.js";
+import {
+  ArrWaterfallRow,
+  ArrWaterfallRow$inboundSchema,
+} from "./arr-waterfall-row.js";
 import {
   ARRWaterfallStatus,
   ARRWaterfallStatus$inboundSchema,
@@ -29,8 +29,8 @@ export type ArrWaterfallResponse = {
   asOf?: string | undefined;
   currencies?: Array<string> | undefined;
   currency?: string | undefined;
-  items?: Array<ArrWaterfallItem> | undefined;
   pagination?: PaginationResponse | undefined;
+  rows?: Array<ArrWaterfallRow> | undefined;
   status?: ARRWaterfallStatus | undefined;
   totals?: Array<ArrWaterfallPeriodTotal> | undefined;
 };
@@ -44,8 +44,8 @@ export const ArrWaterfallResponse$inboundSchema: z.ZodMiniType<
     as_of: types.optional(types.string()),
     currencies: types.optional(z.array(types.string())),
     currency: types.optional(types.string()),
-    items: types.optional(z.array(ArrWaterfallItem$inboundSchema)),
     pagination: types.optional(PaginationResponse$inboundSchema),
+    rows: types.optional(z.array(ArrWaterfallRow$inboundSchema)),
     status: types.optional(ARRWaterfallStatus$inboundSchema),
     totals: types.optional(z.array(ArrWaterfallPeriodTotal$inboundSchema)),
   }),

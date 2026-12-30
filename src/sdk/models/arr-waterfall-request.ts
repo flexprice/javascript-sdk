@@ -40,7 +40,10 @@ export type ArrWaterfallRequest = {
    */
   endDate?: string | undefined;
   granularity?: ARRWaterfallGranularity | undefined;
-  includeItems?: boolean | undefined;
+  /**
+   * one row per customer or product with its ARR in every period
+   */
+  includeRows?: boolean | undefined;
   limit?: number | undefined;
   metric?: ARRWaterfallMetric | undefined;
   movement?: ARRWaterfallMovement | undefined;
@@ -62,7 +65,7 @@ export type ArrWaterfallRequest$Outbound = {
   discounts?: string | undefined;
   end_date?: string | undefined;
   granularity?: string | undefined;
-  include_items?: boolean | undefined;
+  include_rows?: boolean | undefined;
   limit?: number | undefined;
   metric?: string | undefined;
   movement?: string | undefined;
@@ -85,7 +88,7 @@ export const ArrWaterfallRequest$outboundSchema: z.ZodMiniType<
     discounts: z.optional(ARRWaterfallDiscounts$outboundSchema),
     endDate: z.optional(z.string()),
     granularity: z.optional(ARRWaterfallGranularity$outboundSchema),
-    includeItems: z.optional(z.boolean()),
+    includeRows: z.optional(z.boolean()),
     limit: z.optional(z.int()),
     metric: z.optional(ARRWaterfallMetric$outboundSchema),
     movement: z.optional(ARRWaterfallMovement$outboundSchema),
@@ -100,7 +103,7 @@ export const ArrWaterfallRequest$outboundSchema: z.ZodMiniType<
       customerIds: "customer_ids",
       customerView: "customer_view",
       endDate: "end_date",
-      includeItems: "include_items",
+      includeRows: "include_rows",
       planIds: "plan_ids",
       productIds: "product_ids",
       startDate: "start_date",
