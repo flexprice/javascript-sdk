@@ -8,6 +8,10 @@ import { safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import * as types from "../../types/primitives.js";
 import {
+  ReminderEmailExtras,
+  ReminderEmailExtras$inboundSchema,
+} from "./reminder-email-extras.js";
+import {
   ReminderEmailStatus,
   ReminderEmailStatus$inboundSchema,
 } from "./reminder-email-status.js";
@@ -33,16 +37,20 @@ export type InvoiceReminderResponse = {
   daysOverdue?: number | undefined;
   dueDate?: Date | undefined;
   /**
-   * Edited is true when the mail differs from what the system wrote; the Original fields then hold the system's version.
+   * Edited is true when a person changed the tone, subject or body from what the system wrote.
    */
   edited?: boolean | undefined;
   email?: ReminderEmailStatus | undefined;
+  /**
+   * EmailExtras is what the email adds around its text, one entry per invoice it covers; only
+   *
+   * @remarks
+   * GET /collections/reminders/{id} returns it.
+   */
+  emailExtras?: Array<ReminderEmailExtras> | undefined;
   id?: string | undefined;
   invoiceId?: string | undefined;
   invoiceNumber?: string | undefined;
-  originalBody?: string | undefined;
-  originalSubject?: string | undefined;
-  originalTone?: ReminderTone | undefined;
   status?: ReminderStatus | undefined;
   statusReason?: string | undefined;
   subject?: string | undefined;
@@ -72,12 +80,10 @@ export const InvoiceReminderResponse$inboundSchema: z.ZodMiniType<
     due_date: types.optional(types.date()),
     edited: types.optional(types.boolean()),
     email: types.optional(ReminderEmailStatus$inboundSchema),
+    email_extras: types.optional(z.array(ReminderEmailExtras$inboundSchema)),
     id: types.optional(types.string()),
     invoice_id: types.optional(types.string()),
     invoice_number: types.optional(types.string()),
-    original_body: types.optional(types.string()),
-    original_subject: types.optional(types.string()),
-    original_tone: types.optional(ReminderTone$inboundSchema),
     status: types.optional(ReminderStatus$inboundSchema),
     status_reason: types.optional(types.string()),
     subject: types.optional(types.string()),
@@ -94,11 +100,9 @@ export const InvoiceReminderResponse$inboundSchema: z.ZodMiniType<
       "customer_name": "customerName",
       "days_overdue": "daysOverdue",
       "due_date": "dueDate",
+      "email_extras": "emailExtras",
       "invoice_id": "invoiceId",
       "invoice_number": "invoiceNumber",
-      "original_body": "originalBody",
-      "original_subject": "originalSubject",
-      "original_tone": "originalTone",
       "status_reason": "statusReason",
       "tone_reason": "toneReason",
       "updated_at": "updatedAt",

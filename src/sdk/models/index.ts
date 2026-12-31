@@ -831,6 +831,7 @@ export * from "./refund-target.js";
 export * from "./register-marketplace-agreement-request.js";
 export * from "./register-marketplace-agreement-response.js";
 export * from "./rejected-event-reason.js";
+export * from "./reminder-email-extras.js";
 export * from "./reminder-email-status.js";
 export * from "./reminder-status.js";
 export * from "./reminder-summary.js";
