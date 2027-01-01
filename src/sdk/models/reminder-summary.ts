@@ -19,6 +19,11 @@ export type ReminderSummary = {
   held?: number | undefined;
   invoiceCount?: number | undefined;
   overdueTotals?: Array<CollectionsCurrencyTotal> | undefined;
+  replies?: number | undefined;
+  /**
+   * RepliesAnswered counts the invoices whose customer replied and was answered since: Replies' progress.
+   */
+  repliesAnswered?: number | undefined;
   skipped?: number | undefined;
   toReview?: number | undefined;
 };
@@ -36,6 +41,8 @@ export const ReminderSummary$inboundSchema: z.ZodMiniType<
     overdue_totals: types.optional(
       z.array(CollectionsCurrencyTotal$inboundSchema),
     ),
+    replies: types.optional(types.number()),
+    replies_answered: types.optional(types.number()),
     skipped: types.optional(types.number()),
     to_review: types.optional(types.number()),
   }),
@@ -44,6 +51,7 @@ export const ReminderSummary$inboundSchema: z.ZodMiniType<
       "customer_count": "customerCount",
       "invoice_count": "invoiceCount",
       "overdue_totals": "overdueTotals",
+      "replies_answered": "repliesAnswered",
       "to_review": "toReview",
     });
   }),

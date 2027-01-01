@@ -7,6 +7,7 @@ import { collectionsGetCollectionsBoardColumn } from "../funcs/collections-get-c
 import { collectionsGetCollectionsBoard } from "../funcs/collections-get-collections-board.js";
 import { collectionsGetReminderDraft } from "../funcs/collections-get-reminder-draft.js";
 import { collectionsListReminderDrafts } from "../funcs/collections-list-reminder-drafts.js";
+import { collectionsListReminderEmailThreads } from "../funcs/collections-list-reminder-email-threads.js";
 import { collectionsUpdateReminderDraft } from "../funcs/collections-update-reminder-draft.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import { unwrapAsync } from "../types/fp.js";
@@ -111,6 +112,20 @@ export class Collections extends ClientSDK {
     options?: RequestOptions,
   ): Promise<models.InvoiceReminderResponse> {
     return unwrapAsync(collectionsGetReminderDraft(
+      this,
+      id,
+      options,
+    ));
+  }
+
+  /**
+   * List email conversations for a reminder
+   */
+  async listReminderEmailThreads(
+    id: string,
+    options?: RequestOptions,
+  ): Promise<models.EmailThreadsResponse> {
+    return unwrapAsync(collectionsListReminderEmailThreads(
       this,
       id,
       options,

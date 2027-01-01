@@ -10,6 +10,7 @@ export const CollectionsColumnKey = {
   NotDue: "not_due",
   Overdue: "overdue",
   Chasing: "chasing",
+  Replied: "replied",
   Held: "held",
   PaidThisWeek: "paid_this_week",
 } as const;

@@ -27,10 +27,12 @@ export type CollectionsItem = {
   dueInDays?: number | undefined;
   invoiceId?: string | undefined;
   invoiceNumber?: string | undefined;
+  lastReplyAt?: Date | undefined;
   paidAt?: Date | undefined;
   reminderStatus?: ReminderStatus | undefined;
   reminderStatusReason?: string | undefined;
   reminderTone?: ReminderTone | undefined;
+  replyCount?: number | undefined;
 };
 
 /** @internal */
@@ -48,10 +50,12 @@ export const CollectionsItem$inboundSchema: z.ZodMiniType<
     due_in_days: types.optional(types.number()),
     invoice_id: types.optional(types.string()),
     invoice_number: types.optional(types.string()),
+    last_reply_at: types.optional(types.date()),
     paid_at: types.optional(types.date()),
     reminder_status: types.optional(ReminderStatus$inboundSchema),
     reminder_status_reason: types.optional(types.string()),
     reminder_tone: types.optional(ReminderTone$inboundSchema),
+    reply_count: types.optional(types.number()),
   }),
   z.transform((v) => {
     return remap$(v, {
@@ -62,10 +66,12 @@ export const CollectionsItem$inboundSchema: z.ZodMiniType<
       "due_in_days": "dueInDays",
       "invoice_id": "invoiceId",
       "invoice_number": "invoiceNumber",
+      "last_reply_at": "lastReplyAt",
       "paid_at": "paidAt",
       "reminder_status": "reminderStatus",
       "reminder_status_reason": "reminderStatusReason",
       "reminder_tone": "reminderTone",
+      "reply_count": "replyCount",
     });
   }),
 );

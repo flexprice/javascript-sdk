@@ -51,6 +51,8 @@ export type InvoiceReminderResponse = {
   id?: string | undefined;
   invoiceId?: string | undefined;
   invoiceNumber?: string | undefined;
+  lastReplyAt?: Date | undefined;
+  replyCount?: number | undefined;
   status?: ReminderStatus | undefined;
   statusReason?: string | undefined;
   subject?: string | undefined;
@@ -84,6 +86,8 @@ export const InvoiceReminderResponse$inboundSchema: z.ZodMiniType<
     id: types.optional(types.string()),
     invoice_id: types.optional(types.string()),
     invoice_number: types.optional(types.string()),
+    last_reply_at: types.optional(types.date()),
+    reply_count: types.optional(types.number()),
     status: types.optional(ReminderStatus$inboundSchema),
     status_reason: types.optional(types.string()),
     subject: types.optional(types.string()),
@@ -103,6 +107,8 @@ export const InvoiceReminderResponse$inboundSchema: z.ZodMiniType<
       "email_extras": "emailExtras",
       "invoice_id": "invoiceId",
       "invoice_number": "invoiceNumber",
+      "last_reply_at": "lastReplyAt",
+      "reply_count": "replyCount",
       "status_reason": "statusReason",
       "tone_reason": "toneReason",
       "updated_at": "updatedAt",

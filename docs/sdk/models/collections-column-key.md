@@ -13,5 +13,5 @@ let value: CollectionsColumnKey = "overdue";
 ## Values
 
 ```typescript
-"not_due" | "overdue" | "chasing" | "held" | "paid_this_week" | Unrecognized<string>
+"not_due" | "overdue" | "chasing" | "replied" | "held" | "paid_this_week" | Unrecognized<string>
 ```
