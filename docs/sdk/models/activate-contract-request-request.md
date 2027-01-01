@@ -8,7 +8,7 @@ import { ActivateContractRequestRequest } from "@flexprice/sdk/sdk/models";
 let value: ActivateContractRequestRequest = {
   id: "<id>",
   body: {
-    termStart: new Date("2024-05-17T19:28:31.237Z"),
+    termStart: new Date("2025-05-18T16:27:27.267Z"),
   },
 };
 ```

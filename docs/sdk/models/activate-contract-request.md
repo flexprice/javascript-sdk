@@ -6,7 +6,7 @@
 import { ActivateContractRequest } from "@flexprice/sdk/sdk/models";
 
 let value: ActivateContractRequest = {
-  termStart: new Date("2026-07-22T20:07:43.984Z"),
+  termStart: new Date("2027-07-22T23:40:47.503Z"),
 };
 ```
 

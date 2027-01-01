@@ -8,7 +8,7 @@ import { ActivateSubscriptionRequest } from "@flexprice/sdk/sdk/models";
 let value: ActivateSubscriptionRequest = {
   id: "<id>",
   body: {
-    startDate: new Date("2026-06-29T06:09:29.151Z"),
+    startDate: new Date("2027-06-29T10:13:31.697Z"),
   },
 };
 ```

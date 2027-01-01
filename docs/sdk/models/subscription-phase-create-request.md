@@ -6,7 +6,7 @@
 import { SubscriptionPhaseCreateRequest } from "@flexprice/sdk/sdk/models";
 
 let value: SubscriptionPhaseCreateRequest = {
-  startDate: new Date("2026-07-11T06:03:26.109Z"),
+  startDate: new Date("2027-07-11T09:51:43.001Z"),
 };
 ```
 

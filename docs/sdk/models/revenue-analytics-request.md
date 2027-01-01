@@ -6,7 +6,7 @@
 import { RevenueAnalyticsRequest } from "@flexprice/sdk/sdk/models";
 
 let value: RevenueAnalyticsRequest = {
-  startTime: new Date("2026-04-10T05:25:48.901Z"),
+  startTime: new Date("2027-04-10T11:15:00.407Z"),
 };
 ```
 

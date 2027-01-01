@@ -11,7 +11,7 @@ let value: CreateCommitmentRequest = {
   scope: {
     entityType: "meter",
   },
-  startDate: new Date("2024-12-29T15:58:41.181Z"),
+  startDate: new Date("2025-12-30T08:00:52.640Z"),
   type: "quantity",
 };
 ```

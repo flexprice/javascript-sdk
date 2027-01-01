@@ -1150,7 +1150,7 @@ const flexprice = new Flexprice({
 
 async function run() {
   const result = await flexprice.subscriptions.activateSubscription("<id>", {
-    startDate: new Date("2026-02-04T05:02:31.632Z"),
+    startDate: new Date("2027-02-04T12:17:08.500Z"),
   });
 
   console.log(result);
@@ -1175,7 +1175,7 @@ const flexprice = new FlexpriceCore({
 
 async function run() {
   const res = await subscriptionsActivateSubscription(flexprice, "<id>", {
-    startDate: new Date("2026-02-04T05:02:31.632Z"),
+    startDate: new Date("2027-02-04T12:17:08.500Z"),
   });
   if (res.ok) {
     const { value: result } = res;

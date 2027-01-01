@@ -7,7 +7,7 @@ import { ChangePlanParams } from "@flexprice/sdk/sdk/models";
 
 let value: ChangePlanParams = {
   addonBehaviour: "add",
-  effectiveAt: new Date("2025-09-02T01:16:58.969Z"),
+  effectiveAt: new Date("2026-09-02T11:55:27.163Z"),
   fromPlanId: "<id>",
   lineItemIdsByPriceId: {
     "key": "<id>",

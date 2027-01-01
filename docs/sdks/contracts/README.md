@@ -250,7 +250,7 @@ const flexprice = new Flexprice({
 
 async function run() {
   const result = await flexprice.contracts.activateContract("<id>", {
-    termStart: new Date("2024-06-18T06:24:00.908Z"),
+    termStart: new Date("2025-06-19T02:41:37.258Z"),
   });
 
   console.log(result);
@@ -275,7 +275,7 @@ const flexprice = new FlexpriceCore({
 
 async function run() {
   const res = await contractsActivateContract(flexprice, "<id>", {
-    termStart: new Date("2024-06-18T06:24:00.908Z"),
+    termStart: new Date("2025-06-19T02:41:37.258Z"),
   });
   if (res.ok) {
     const { value: result } = res;

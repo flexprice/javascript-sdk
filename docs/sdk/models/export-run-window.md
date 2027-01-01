@@ -6,8 +6,8 @@
 import { ExportRunWindow } from "@flexprice/sdk/sdk/models";
 
 let value: ExportRunWindow = {
-  endTime: new Date("2025-04-17T06:57:44.101Z"),
-  startTime: new Date("2024-10-30T17:48:06.113Z"),
+  endTime: new Date("2026-04-17T20:37:12.473Z"),
+  startTime: new Date("2025-10-31T11:09:01.509Z"),
 };
 ```
 

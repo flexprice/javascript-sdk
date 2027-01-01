@@ -37,7 +37,7 @@ async function run() {
     scope: {
       entityType: "group",
     },
-    startDate: new Date("2025-03-05T22:53:12.661Z"),
+    startDate: new Date("2026-03-06T13:28:18.507Z"),
     type: "quantity",
   });
 
@@ -68,7 +68,7 @@ async function run() {
     scope: {
       entityType: "group",
     },
-    startDate: new Date("2025-03-05T22:53:12.661Z"),
+    startDate: new Date("2026-03-06T13:28:18.507Z"),
     type: "quantity",
   });
   if (res.ok) {
@@ -124,7 +124,7 @@ async function run() {
     scope: {
       entityType: "meter",
     },
-    startDate: new Date("2024-11-23T11:41:25.905Z"),
+    startDate: new Date("2025-11-24T04:31:09.403Z"),
     type: "amount",
   });
 
@@ -155,7 +155,7 @@ async function run() {
     scope: {
       entityType: "meter",
     },
-    startDate: new Date("2024-11-23T11:41:25.905Z"),
+    startDate: new Date("2025-11-24T04:31:09.403Z"),
     type: "amount",
   });
   if (res.ok) {

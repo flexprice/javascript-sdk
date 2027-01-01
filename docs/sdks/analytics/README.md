@@ -264,7 +264,7 @@ const flexprice = new Flexprice({
 
 async function run() {
   const result = await flexprice.analytics.getRevenueAnalytics({
-    startTime: new Date("2026-09-19T08:36:56.747Z"),
+    startTime: new Date("2027-09-19T10:53:06.987Z"),
   });
 
   console.log(result);
@@ -289,7 +289,7 @@ const flexprice = new FlexpriceCore({
 
 async function run() {
   const res = await analyticsGetRevenueAnalytics(flexprice, {
-    startTime: new Date("2026-09-19T08:36:56.747Z"),
+    startTime: new Date("2027-09-19T10:53:06.987Z"),
   });
   if (res.ok) {
     const { value: result } = res;
